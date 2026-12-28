@@ -6,7 +6,12 @@ import Link from 'next/link';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Users, UserRound, GraduationCap, Pause, Play, Instagram, Linkedin } from 'lucide-react';
 import Reveal from '@/components/motion/Reveal';
-import { CATEGORY_ACCENT, type Club, type ClubEvent, type ClubMemoryImage } from '@/lib/clubs';
+import { categoryAccent, type Club, type ClubEvent, type ClubMemoryImage } from '@/lib/clubs';
+import type { CLUBS_DETAIL } from '@/lib/content/pages/clubs-data';
+
+type Content = typeof CLUBS_DETAIL;
+
+const withClub = (text: string, club: Club) => text.split('{club}').join(club.shortName);
 
 // ─── Shared section-header bits — same pattern used across the clubs pages ────
 
@@ -90,7 +95,7 @@ function LitParagraph({
 
 // ─── About — What / Why / What we do ───────────────────────────────────────────
 
-function AboutSection({ club }: { club: Club }) {
+function AboutSection({ club, content }: { club: Club; content: Content }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -113,7 +118,7 @@ function AboutSection({ club }: { club: Club }) {
       )}
       <div>
         <h3 className="font-sans font-extrabold text-white text-[1.15rem] mb-3">
-          {club.about ? `What is ${club.shortName}?` : 'About the club'}
+          {club.about ? withClub(content.whatHeading, club) : content.plainAboutHeading}
         </h3>
         <LitParagraph
           text={whatText}
@@ -126,7 +131,7 @@ function AboutSection({ club }: { club: Club }) {
       </div>
       {club.about && (
         <div>
-          <h3 className="font-sans font-extrabold text-white text-[1.15rem] mb-3">Why {club.shortName}?</h3>
+          <h3 className="font-sans font-extrabold text-white text-[1.15rem] mb-3">{withClub(content.whyHeading, club)}</h3>
           <LitParagraph
             text={whyText}
             startIdx={whatWords}
@@ -146,7 +151,7 @@ function AboutSection({ club }: { club: Club }) {
       <div ref={containerRef} className="bg-ink relative" style={{ height: '400vh' }}>
         <div className="sticky top-0 h-screen flex items-center overflow-hidden">
           <div className="w-full px-4 md:px-10 lg:px-16 max-w-[900px] mx-auto py-8 md:py-24">
-            <Eyebrow>About the club</Eyebrow>
+            <Eyebrow>{content.aboutEyebrow}</Eyebrow>
             <div className="mt-6">
               {litContent}
             </div>
@@ -158,11 +163,12 @@ function AboutSection({ club }: { club: Club }) {
       {club.about && (
         <section className="bg-ink border-t border-white/06">
           <div className="w-full px-4 md:px-10 lg:px-16 max-w-[900px] mx-auto py-8 md:py-24 space-y-8 md:space-y-14">
+            {club.about.activities.length > 0 && (
             <Reveal>
-              <h3 className="font-sans font-extrabold text-white text-[1.15rem] mb-6">What do they do?</h3>
+              <h3 className="font-sans font-extrabold text-white text-[1.15rem] mb-6">{content.activitiesHeading}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 {club.about.activities.map((a, i) => (
-                  <Reveal key={a.title} delay={0.05 * i}>
+                  <Reveal key={i} delay={0.05 * i}>
                     <div className="rounded-xl border border-white/10 p-5" style={{ backgroundColor: '#16161a' }}>
                       <h4 className="font-sans font-bold text-white text-[0.95rem] mb-1.5">{a.title}</h4>
                       <p className="text-white/50 text-[0.85rem] leading-relaxed">{a.description}</p>
@@ -171,10 +177,11 @@ function AboutSection({ club }: { club: Club }) {
                 ))}
               </div>
             </Reveal>
+            )}
 
             {club.about.recognition && (
               <Reveal className="pt-6 md:pt-10 border-t border-white/10">
-                <h3 className="font-sans font-extrabold text-white text-[1.15rem] mb-2">Achievements &amp; recognition</h3>
+                <h3 className="font-sans font-extrabold text-white text-[1.15rem] mb-2">{content.recognitionHeading}</h3>
                 <p className="text-white/70 leading-relaxed" style={{ fontSize: 'clamp(1rem, 1.2vw, 1.15rem)' }}>
                   {club.about.recognition}
                 </p>
@@ -208,7 +215,7 @@ function AboutSection({ club }: { club: Club }) {
 
 // ─── Event posters — placeholder artwork, hover reveals what the event was ───
 
-function EventPosterTile({ ev }: { ev: ClubEvent }) {
+function EventPosterTile({ ev, content: copy }: { ev: ClubEvent; content: Content }) {
   const content = (
     <>
       {/* Base face — real poster art if we have it, otherwise a placeholder */}
@@ -249,11 +256,11 @@ function EventPosterTile({ ev }: { ev: ClubEvent }) {
           {ev.link ? (
             <span className="inline-flex items-center gap-1.5 font-mono text-[0.5rem] font-bold tracking-[0.14em] uppercase text-white/35 mt-4">
               <Instagram className="w-3 h-3" aria-hidden />
-              View post
+              {copy.viewPostLabel}
             </span>
           ) : (
             <span className="font-mono text-[0.5rem] font-bold tracking-[0.14em] uppercase text-white/25 mt-4">
-              Sample poster
+              {copy.samplePosterLabel}
             </span>
           )}
         </div>
@@ -286,7 +293,7 @@ function EventPosterTile({ ev }: { ev: ClubEvent }) {
         {ev.link && (
           <span className="inline-flex items-center gap-1.5 font-mono text-[0.56rem] font-bold tracking-[0.12em] uppercase text-white/50 mt-2.5">
             <Instagram className="w-3.5 h-3.5" aria-hidden />
-            View on Instagram
+            {copy.viewInstagramLabel}
           </span>
         )}
       </div>
@@ -312,33 +319,34 @@ function EventPosterTile({ ev }: { ev: ClubEvent }) {
   );
 }
 
-function EventPosters({ club }: { club: Club }) {
+function EventPosters({ club, content }: { club: Club; content: Content }) {
   if (!club.events?.length) return null;
   const hasRealArt = club.events.some((ev) => ev.posterImage);
   const hasRealLinks = club.events.some((ev) => ev.link);
   return (
     <section className="bg-ink border-t border-white/06">
       <div className="w-full px-4 md:px-10 lg:px-16 max-w-[1320px] mx-auto py-8 md:py-24">
-        <Reveal preset="right" className="mb-3"><Eyebrow>Event posters</Eyebrow></Reveal>
+        <Reveal preset="right" className="mb-3"><Eyebrow>{content.eventsEyebrow}</Eyebrow></Reveal>
         <Reveal delay={0.05} className="mb-2">
           <SectionHeading>
-            On the <span className="font-display italic font-medium text-warm">floor</span>
+            {content.eventsHeading}{' '}
+            <span className="font-display italic font-medium text-warm">{content.eventsHeadingAccent}</span>
           </SectionHeading>
         </Reveal>
         <Reveal delay={0.08} className="mb-6 md:mb-10">
           <p className="text-white/40 text-[0.85rem]">
             {hasRealArt
-              ? 'Hover a poster for details, or click through to the real recap.'
+              ? content.eventsNote
               : hasRealLinks
-                ? 'Placeholder artwork for now — hover a poster for details, or click through to the real recap.'
-                : 'Sample posters for now — real event artwork drops in here soon. Hover a poster for details.'}
+                ? content.eventsNoteNoPosters
+                : content.eventsNoteNoLinks}
           </p>
         </Reveal>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
           {club.events.map((ev, i) => (
             <Reveal key={ev.id} delay={0.05 * i}>
-              <EventPosterTile ev={ev} />
+              <EventPosterTile ev={ev} content={content} />
             </Reveal>
           ))}
         </div>
@@ -402,7 +410,7 @@ function MarqueeRow({
   );
 }
 
-function MemoryLane({ images, clubShortName }: { images: ClubMemoryImage[]; clubShortName: string }) {
+function MemoryLane({ images, clubShortName, content }: { images: ClubMemoryImage[]; clubShortName: string; content: Content }) {
   const [paused, setPaused] = useState(false);
   if (images.length === 0) return null;
 
@@ -412,10 +420,11 @@ function MemoryLane({ images, clubShortName }: { images: ClubMemoryImage[]; club
   return (
     <section className="bg-ink border-t border-white/06">
       <div className="w-full px-4 md:px-10 lg:px-16 max-w-[1320px] mx-auto py-8 md:py-24">
-        <Reveal preset="right" className="mb-3"><Eyebrow>Memory lane</Eyebrow></Reveal>
+        <Reveal preset="right" className="mb-3"><Eyebrow>{content.memoryEyebrow}</Eyebrow></Reveal>
         <Reveal delay={0.05} className="mb-6 md:mb-10">
           <SectionHeading>
-            Moments from <span className="font-display italic font-medium text-warm">{clubShortName}</span>
+            {content.memoryHeading}{' '}
+            <span className="font-display italic font-medium text-warm">{clubShortName}</span>
           </SectionHeading>
         </Reveal>
 
@@ -441,64 +450,9 @@ function MemoryLane({ images, clubShortName }: { images: ClubMemoryImage[]; club
   );
 }
 
-// ─── Built-tool showcase — e.g. CodeStats ──────────────────────────────────────
-
-function BuiltToolSection({ club }: { club: Club }) {
-  const tool = club.builtTool;
-  if (!tool) return null;
-
-  return (
-    <section className="border-t border-white/06" style={{ backgroundColor: '#16161a' }}>
-      <div className="w-full px-4 md:px-10 lg:px-16 max-w-[1100px] mx-auto py-8 md:py-24">
-        <Reveal preset="right" className="mb-3">
-          <Eyebrow>Built by {club.shortName}</Eyebrow>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <SectionHeading>
-            {tool.name}{' '}
-            <span className="font-display italic font-medium text-warm">{tool.tagline}</span>
-          </SectionHeading>
-        </Reveal>
-
-        <Reveal delay={0.1} className="mt-6 max-w-[720px]">
-          <p className="text-white/65 leading-relaxed" style={{ fontSize: 'clamp(1rem, 1.2vw, 1.15rem)' }}>
-            {tool.description}
-          </p>
-        </Reveal>
-
-        {tool.stats && tool.stats.length > 0 && (
-          <Reveal delay={0.15} className="mt-6 md:mt-10 flex flex-wrap gap-x-6 md:gap-x-10 gap-y-4 md:gap-y-5">
-            {tool.stats.map((s) => (
-              <div key={s.label}>
-                <div className="font-sans font-black text-white text-[1.6rem] leading-none">{s.value}</div>
-                <div className="font-mono text-[0.62rem] font-bold tracking-[0.14em] uppercase text-white/40 mt-1.5">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </Reveal>
-        )}
-
-        <Reveal delay={0.2} className="mt-6 md:mt-10">
-          <a
-            href={tool.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-sans font-bold text-[0.9rem] text-white transition-colors hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-            style={{ backgroundColor: CATEGORY_ACCENT[club.category] }}
-          >
-            Visit {tool.name}
-            <ArrowUpRight className="w-4 h-4" aria-hidden />
-          </a>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 // ─── Floating "Join" CTA — persistent, bottom-right ────────────────────────────
 
-function JoinFloatingButton({ url, external, clubShortName }: { url: string; external: boolean; clubShortName: string }) {
+function JoinFloatingButton({ url, external, label }: { url: string; external: boolean; label: string }) {
   return (
     <a
       href={url}
@@ -512,7 +466,7 @@ function JoinFloatingButton({ url, external, clubShortName }: { url: string; ext
         boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
       }}
     >
-      Join {clubShortName}
+      {label}
       <ArrowUpRight className="w-4 h-4" aria-hidden />
     </a>
   );
@@ -520,22 +474,24 @@ function JoinFloatingButton({ url, external, clubShortName }: { url: string; ext
 
 // ─── Page root ──────────────────────────────────────────────────────────────
 
-export default function ClubDetail({ club }: { club: Club }) {
-  const accent = CATEGORY_ACCENT[club.category];
+export default function ClubDetail({ club, content }: { club: Club; content: Content }) {
+  const accent = categoryAccent(club.category);
 
   return (
     <>
       {/* ── Hero ── */}
       <section className="relative bg-ink overflow-hidden" style={{ height: 'min(560px, 68vh)' }}>
-        <Image
-          src={club.image}
-          alt={club.name}
-          fill
-          priority
-          className="object-cover opacity-40"
-          sizes="100vw"
-          quality={75}
-        />
+        {club.image && (
+          <Image
+            src={club.image}
+            alt={club.name}
+            fill
+            priority
+            className="object-cover opacity-40"
+            sizes="100vw"
+            quality={75}
+          />
+        )}
         <div
           aria-hidden
           className="absolute inset-0"
@@ -560,7 +516,7 @@ export default function ClubDetail({ club }: { club: Club }) {
               <Reveal preset="fade" delay={0.7}>
                 <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] font-bold tracking-[0.1em] uppercase text-white/60">
                   <Users className="w-4 h-4" aria-hidden style={{ color: accent }} />
-                  {club.members} members
+                  {club.members} {content.membersWord}
                 </span>
               </Reveal>
             )}
@@ -574,7 +530,7 @@ export default function ClubDetail({ club }: { club: Club }) {
               className="inline-flex items-center gap-2 font-mono text-[0.7rem] font-bold tracking-[0.18em] uppercase text-white/55 hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden />
-              All Clubs &amp; Societies
+              {content.allClubsLabel}
             </Link>
           </Reveal>
 
@@ -607,7 +563,7 @@ export default function ClubDetail({ club }: { club: Club }) {
                 className="col-start-2 row-start-2 font-display italic font-medium text-warm leading-[0.94]"
                 style={{ fontSize: 'clamp(4.2rem, 10vw, 8.4rem)' }}
               >
-                Club
+                {content.titleWord}
               </motion.p>
             </div>
           </div>
@@ -616,7 +572,7 @@ export default function ClubDetail({ club }: { club: Club }) {
             {club.members && !club.logo && (
               <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] font-bold tracking-[0.1em] uppercase text-white/60">
                 <Users className="w-4 h-4" aria-hidden style={{ color: accent }} />
-                {club.members} members
+                {club.members} {content.membersWord}
               </span>
             )}
             {club.facultyCoordinator && (
@@ -635,12 +591,11 @@ export default function ClubDetail({ club }: { club: Club }) {
         </div>
       </section>
 
-      <AboutSection club={club} />
-      <EventPosters club={club} />
+      <AboutSection club={club} content={content} />
+      <EventPosters club={club} content={content} />
       {club.memoryLane && club.memoryLane.length > 0 && (
-        <MemoryLane images={club.memoryLane} clubShortName={club.shortName} />
+        <MemoryLane images={club.memoryLane} clubShortName={club.shortName} content={content} />
       )}
-      <BuiltToolSection club={club} />
 
       {/* ── Closing CTA ── */}
       <section className="bg-ink border-t border-white/06">
@@ -651,24 +606,23 @@ export default function ClubDetail({ club }: { club: Club }) {
                 className="font-sans font-black tracking-tighter-2 leading-[1.05] text-white"
                 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.4rem)' }}
               >
-                Want in?{' '}
+                {content.closingHeading}{' '}
                 <span className="font-display italic font-medium text-warm">
-                  Reach out to {club.shortName}.
+                  {withClub(content.closingHeadingAccent, club)}
                 </span>
               </h2>
               <p className="mt-4 text-white/45 leading-relaxed max-w-[480px]">
-                Drop by a session, follow the club on campus, or ask your student
-                coordinator how to join.
+                {content.closingText}
               </p>
             </div>
             <Link
-              href={club.joinUrl ?? '/student-life'}
+              href={club.joinUrl ?? content.exploreLink}
               target={club.joinUrl ? '_blank' : undefined}
               rel={club.joinUrl ? 'noopener noreferrer' : undefined}
               className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border font-sans font-bold text-[0.9rem] text-white hover:bg-white/06 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white flex-shrink-0"
               style={{ borderColor: 'rgba(255,255,255,0.14)' }}
             >
-              {club.joinUrl ? `Join ${club.shortName}` : 'Explore student life'}
+              {club.joinUrl ? withClub(content.joinLabel, club) : content.exploreLabel}
               <ArrowUpRight className="w-4 h-4" aria-hidden />
             </Link>
           </div>
@@ -676,9 +630,9 @@ export default function ClubDetail({ club }: { club: Club }) {
       </section>
 
       <JoinFloatingButton
-        url={club.joinUrl ?? '/student-life'}
+        url={club.joinUrl ?? content.exploreLink}
         external={Boolean(club.joinUrl)}
-        clubShortName={club.shortName}
+        label={withClub(content.joinLabel, club)}
       />
     </>
   );

@@ -6,8 +6,6 @@ export type NavItem = {
   label: string;
   href?: string;
   cols?: NavDropdownCol[];
-  /** Minimum column width in px for this dropdown. Defaults to 180. */
-  colMinWidth?: number;
 };
 
 export type NavDropdownCol = {
@@ -62,7 +60,6 @@ export const NAV_PRIMARY: NavItem[] = [
   },
   {
     label: 'Life at MLR',
-    colMinWidth: 200,
     cols: [
       {
         heading: 'Explore',

@@ -1,96 +1,37 @@
 'use client';
 
 
-import { asText } from '@/lib/content/sections';import { useState, useEffect, useRef } from 'react';
+import { asText } from '@/lib/content/values';import { Fragment, useState, useEffect, useRef } from 'react';
 import { useBrochureUrl } from '@/lib/content/documents-client';
 import Link from 'next/link';
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
-import AdmissionsQuickNav from '@/components/AdmissionsQuickNav';
+import type { ADMISSIONS_OVERVIEW } from '@/lib/content/pages/admissions-data';
 
 
-const STEPS = [
-  {
-    num: 1,
-    title: 'Choose Your Programme',
-    desc: 'Explore our 10 B.Tech branches, M.Tech specialisations and MBA — find the one that aligns with your passion and career goals.',
-  },
-  {
-    num: 2,
-    title: 'Check Eligibility',
-    desc: 'Review TS EAMCET / ICET / PGECET cutoffs and minimum qualifying marks. Most UG programmes accept TS EAMCET scores.',
-  },
-  {
-    num: 3,
-    title: 'Apply Online',
-    desc: 'Download the application form from the MLRIT admissions office or apply during state counselling. Walk-in admissions are also welcome.',
-  },
-  {
-    num: 4,
-    title: 'Attend Counselling',
-    desc: 'Receive your counselling schedule. Bring originals of all documents — mark sheets, TC, caste certificate, photographs.',
-  },
-  {
-    num: 5,
-    title: 'Secure Your Seat',
-    desc: 'Pay the semester fee, collect your allotment letter and student ID. Your MLRIT journey begins here.',
-  },
-];
+type Data = typeof ADMISSIONS_OVERVIEW;
 
-// Row 1 — pill · photo · pill · photo · pill · photo · pill · photo · pill
-const ROW1 = [
-  { type: 'pill',  label: 'Integrity',        bg: '#f5e8ea', color: '#3d1f24' },
-  { type: 'photo', src: '/images/students/p1.png', pos: 'center 18%' },
-  { type: 'pill',  label: 'Inclusivity',      bg: '#e8edf5', color: '#1f2d4a' },
-  { type: 'photo', src: '/images/students/p2.png', pos: 'center 15%' },
-  { type: 'pill',  label: 'Empathy',          bg: '#f5e8ea', color: '#3d1f24' },
-  { type: 'photo', src: '/images/students/p3.png', pos: 'center 12%' },
-  { type: 'pill',  label: 'Excellence',       bg: '#e8edf5', color: '#1f2d4a' },
-  { type: 'photo', src: '/images/students/p4.png', pos: 'center 18%' },
-  { type: 'pill',  label: 'Innovation',       bg: '#edf5ea', color: '#1f3d20' },
-];
-
-// Row 2 — photo · pill · photo · pill · photo · pill · photo · pill
-const ROW2 = [
-  { type: 'photo', src: '/images/students/p5.png', pos: 'center 12%' },
-  { type: 'pill',  label: 'Learning for Life', bg: '#e8edf5', color: '#1f2d4a' },
-  { type: 'photo', src: '/images/students/p6.png', pos: 'center 10%' },
-  { type: 'pill',  label: 'Leadership',        bg: '#f5e8ea', color: '#3d1f24' },
-  { type: 'photo', src: '/images/students/p7.png', pos: 'center 18%' },
-  { type: 'pill',  label: 'Research',          bg: '#edf5ea', color: '#1f3d20' },
-  { type: 'photo', src: '/images/students/p8.png', pos: 'center 15%' },
-  { type: 'pill',  label: 'Community',         bg: '#e8edf5', color: '#1f2d4a' },
-];
-
-const SCHOLARSHIPS = [
-  {
-    type: 'Sports',
-    sub: 'State · National · International athletes',
-    img: '/images/sports/football-team.png',
-    href: '/admissions/scholarships',
-  },
-  {
-    type: 'Industry & External',
-    sub: 'Cybage Khushboo Trust · Partner schemes',
-    img: '/placements/drives/drive-seminar.jpg',
-    href: '/admissions/scholarships',
-  },
-  {
-    type: 'SC / ST / EWS',
-    sub: 'Full fee reimbursement via state ePass',
-    img: '/images/students/students-laughing.png',
-    href: '/admissions/scholarships',
-  },
-];
-
-const STATS = [
-  { value: '10+',      label: 'Programmes Offered',  sub: 'B.Tech · M.Tech · MBA' },
-  { value: '621',      label: 'Placement Offers',     sub: '2025–26 season' },
-  { value: '200+',     label: 'Hiring Partners',      sub: 'Campus recruiters' },
-  { value: '₹51 LPA',  label: 'Top Package',          sub: 'Highest offer 2025–26' },
-];
+const FIRST_ROW_STYLE = {
+  pills: [
+    { bg: '#f5e8ea', color: '#3d1f24' },
+    { bg: '#e8edf5', color: '#1f2d4a' },
+    { bg: '#f5e8ea', color: '#3d1f24' },
+    { bg: '#e8edf5', color: '#1f2d4a' },
+    { bg: '#edf5ea', color: '#1f3d20' },
+  ],
+  photoPositions: ['center 18%', 'center 15%', 'center 12%', 'center 18%'],
+};
+const SECOND_ROW_STYLE = {
+  pills: [
+    { bg: '#e8edf5', color: '#1f2d4a' },
+    { bg: '#f5e8ea', color: '#3d1f24' },
+    { bg: '#edf5ea', color: '#1f3d20' },
+    { bg: '#e8edf5', color: '#1f2d4a' },
+  ],
+  photoPositions: ['center 12%', 'center 10%', 'center 18%', 'center 15%'],
+};
 
 // ── Scroll-driven values marquee ─────────────────────────────────────────────
-function ValuesMarquee({ gradientText }: { gradientText: React.CSSProperties }) {
+function ValuesMarquee({ gradientText, data }: { gradientText: React.CSSProperties; data: Data }) {
   const sectionRef  = useRef<HTMLElement>(null);
   const row1Ref     = useRef<HTMLDivElement>(null);
   const row2Ref     = useRef<HTMLDivElement>(null);
@@ -134,7 +75,12 @@ function ValuesMarquee({ gradientText }: { gradientText: React.CSSProperties }) 
     };
   }, []);
 
-  const renderRow = (items: typeof ROW1, ref: React.RefObject<HTMLDivElement | null>) => (
+  const renderRow = (
+    items: Data['valuesFirstRow'],
+    style: typeof FIRST_ROW_STYLE,
+    photoFirst: boolean,
+    ref: React.RefObject<HTMLDivElement | null>,
+  ) => (
     <div className="relative overflow-hidden mb-5">
       <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-40 z-10"
         style={{ background: 'linear-gradient(to right, white 0%, transparent 100%)' }} />
@@ -146,36 +92,38 @@ function ValuesMarquee({ gradientText }: { gradientText: React.CSSProperties }) 
         style={{ width: 'max-content', willChange: 'transform' }}
       >
         {/* Render items twice for seamless visual density */}
-        {[...items, ...items].map((item, i) =>
-          item.type === 'pill' ? (
+        {[...items, ...items].map((item, i) => {
+          const at = i % items.length;
+          const pill = style.pills[at % style.pills.length];
+          const word = item.word && (
             <div
-              key={i}
               className="shrink-0 px-5 py-3 md:px-9 md:py-5 font-sans font-bold text-[1.05rem] md:text-[1.35rem] select-none"
               style={{
-                background: item.bg,
-                color: item.color,
+                background: pill.bg,
+                color: pill.color,
                 borderRadius: '999px',
                 boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
               }}
             >
-              {item.label}
+              {item.word}
             </div>
-          ) : (
+          );
+          const photo = item.photo && (
             <div
-              key={i}
               className="shrink-0 w-[140px] h-[140px] rounded-full overflow-hidden border-4 border-white"
               style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.12)' }}
             >
               <img
-                src={item.src!}
-                alt="MLRIT student"
+                src={item.photo}
+                alt={data.valuesPhotoAlt}
                 className="w-full h-full object-cover"
-                style={{ objectPosition: item.pos ?? 'center 20%' }}
+                style={{ objectPosition: style.photoPositions[at % style.photoPositions.length] }}
                 onError={(e) => { (e.target as HTMLImageElement).src = '/images/about/milestone-2005.jpg'; }}
               />
             </div>
-          )
-        )}
+          );
+          return <Fragment key={i}>{photoFirst ? <>{photo}{word}</> : <>{word}{photo}</>}</Fragment>;
+        })}
       </div>
     </div>
   );
@@ -184,18 +132,18 @@ function ValuesMarquee({ gradientText }: { gradientText: React.CSSProperties }) 
     <section ref={sectionRef} className="bg-white py-10 md:py-14 overflow-hidden">
       <div className="w-full px-6 md:px-10 lg:px-12 mb-8 md:mb-14">
         <div className="text-center">
-          <span className="font-mono text-[0.68rem] tracking-[0.2em] uppercase text-secondary font-bold">Our Foundation</span>
+          <span className="font-mono text-[0.68rem] tracking-[0.2em] uppercase text-secondary font-bold">{data.valuesEyebrow}</span>
           <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-[clamp(2rem,3.5vw,3rem)] leading-[1.04] text-foreground">
-            Values that guide <span className="font-display italic font-medium" style={gradientText}>every decision.</span>
+            {data.valuesTitle} <span className="font-display italic font-medium" style={gradientText}>{data.valuesTitleItalic}</span>
           </h2>
           <p className="mt-4 text-muted text-[1rem] max-w-[480px] mx-auto leading-relaxed">
-            These aren&apos;t just words on a wall — they shape how we teach, hire and welcome every student.
+            {data.valuesText}
           </p>
         </div>
       </div>
 
-      {renderRow(ROW1, row1Ref)}
-      {renderRow(ROW2, row2Ref)}
+      {renderRow(data.valuesFirstRow, FIRST_ROW_STYLE, false, row1Ref)}
+      {renderRow(data.valuesSecondRow, SECOND_ROW_STYLE, true, row2Ref)}
     </section>
   );
 }
@@ -206,10 +154,11 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-export default function AdmissionsPageView({ content }: { content: Record<string, unknown> }) {
+export default function AdmissionsPageView({ content, data }: { content: Record<string, unknown>; data: Data }) {
   const copy = (key: string, fallback: string) => asText(content[key], fallback);
   const brochureUrl = useBrochureUrl();
 
+  const { steps } = data;
   const stepRefs  = useRef<(HTMLDivElement | null)[]>([]);
   const [activeStep, setActiveStep] = useState(0);
 
@@ -257,7 +206,7 @@ export default function AdmissionsPageView({ content }: { content: Record<string
         {/* Ghost display word */}
         <div aria-hidden className="absolute -left-4 md:-left-8 lg:-left-12 pointer-events-none select-none z-[0] hidden md:block" style={{ top: '50%', transform: 'translateY(-50%)' }}>
           <div className="ph-ghost font-sans font-black leading-[0.78] tracking-tighter-3 whitespace-nowrap" style={{ fontSize: 'clamp(14rem, 28vw, 36rem)', color: 'rgba(255,255,255,0.05)' }}>
-            ADMISSIONS
+            {data.heroBackgroundWord}
           </div>
         </div>
 
@@ -285,14 +234,11 @@ export default function AdmissionsPageView({ content }: { content: Record<string
               </div>
 
               <h1 className="ph-title font-sans font-black tracking-tighter-3 leading-[0.98] text-white" style={{ fontSize: 'clamp(2.5rem, 6vw, 5.5rem)' }}>
-                {['You\'re', 'more', 'than'].map((word, i) => (
+                {data.heroTitle.split(/\s+/).map((word, i) => (
                   <span key={i} className="ph-word inline-block" style={{ marginRight: '0.28em', animationDelay: `${0.2 + i * 0.06}s` }}>{word}</span>
                 ))}
-                {['a', 'score.'].map((word, i) => (
-                  <span key={i} className="ph-word inline-block" style={{ marginRight: '0.28em', animationDelay: `${0.38 + i * 0.06}s` }}>{word}</span>
-                ))}
                 <span className="block font-display italic font-medium mt-2" style={{ color: '#01741f', fontSize: '0.86em', lineHeight: 1.05 }}>
-                    {['We', 'are', 'more', 'than', 'a', 'college.'].map((word, i) => (
+                    {data.heroTitleItalic.split(/\s+/).map((word, i) => (
                     <span key={i} className="ph-word inline-block" style={{ marginRight: '0.24em', animationDelay: `${0.56 + i * 0.05}s` }}>{word}</span>
                   ))}
                 </span>
@@ -304,12 +250,12 @@ export default function AdmissionsPageView({ content }: { content: Record<string
 
               <div className="ph-dek mt-10 flex flex-wrap gap-4">
                 <Link
-                  href="/admissions/why-mlrit"
+                  href={data.whyMlritLink}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-foreground font-bold text-sm hover:bg-warm-light transition-all hover:scale-105"
                 >{copy('whyMlrit', 'Why MLRIT')}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </Link>
                 <Link
-                  href="/admissions/b-category"
+                  href={data.bCategoryLink}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary-hover transition-all hover:scale-105"
                   style={{ boxShadow: '0 0 0 2px rgba(232,93,4,0.35)' }}
                 >{copy('bCategory', 'B-Category')}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -327,8 +273,8 @@ export default function AdmissionsPageView({ content }: { content: Record<string
 
             {/* Right: stats grid */}
             <div className="ph-dek grid grid-cols-2 gap-4" style={{ animationDelay: '0.5s' }}>
-              {STATS.map((s, i) => (
-                <div key={s.label} className="relative rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-md p-5 md:p-6 hover:bg-white/[0.09] transition-colors">
+              {data.stats.map((s, i) => (
+                <div key={i} className="relative rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-md p-5 md:p-6 hover:bg-white/[0.09] transition-colors">
                   <div className="font-mono text-[0.6rem] font-bold tracking-[0.2em] text-white/35 mb-2">
                     {String(i + 1).padStart(2, '0')}
                   </div>
@@ -359,8 +305,8 @@ export default function AdmissionsPageView({ content }: { content: Record<string
             <div className="lg:sticky lg:top-28 lg:w-[420px] shrink-0">
               <div className="relative rounded-2xl overflow-hidden shadow-card-strong aspect-[4/5]">
                 <img
-                  src="/images/admin/admin-block.jpg"
-                  alt="MLRIT Administrative Office corridor"
+                  src={data.stepsImage}
+                  alt={data.stepsImageAlt}
                   className="absolute inset-0 w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -368,19 +314,19 @@ export default function AdmissionsPageView({ content }: { content: Record<string
                   <div className="bg-white/95 backdrop-blur-sm rounded-xl px-5 py-4">
                     <div className="flex items-center justify-between mb-2">
                       <p className="font-mono text-[0.62rem] tracking-[0.15em] uppercase text-muted">
-                        Step {activeStep + 1} of {STEPS.length}
+                        {data.stepWord} {activeStep + 1} {data.stepOfWord} {steps.length}
                       </p>
                       <span className="font-mono text-[0.62rem] text-secondary font-bold">
-                        {Math.round(((activeStep + 1) / STEPS.length) * 100)}%
+                        {Math.round(((activeStep + 1) / steps.length) * 100)}%
                       </span>
                     </div>
                     <p className="font-sans font-bold text-foreground text-[0.95rem]">
-                      {STEPS[activeStep].title}
+                      {steps[activeStep]?.title}
                     </p>
                     <div className="mt-3 h-1.5 rounded-full bg-border overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500"
-                        style={{ width: `${((activeStep + 1) / STEPS.length) * 100}%`, background: '#1F6B24' }}
+                        style={{ width: `${((activeStep + 1) / steps.length) * 100}%`, background: '#1F6B24' }}
                       />
                     </div>
                   </div>
@@ -390,14 +336,14 @@ export default function AdmissionsPageView({ content }: { content: Record<string
 
             {/* Scroll-driven steps */}
             <div className="flex-1">
-              {STEPS.map((s, i) => (
+              {steps.map((s, i) => (
                 <div
-                  key={s.num}
+                  key={i}
                   ref={el => { stepRefs.current[i] = el; }}
                   className="relative flex gap-3 md:gap-5 pb-4 last:pb-0"
                 >
                   {/* Vertical connector */}
-                  {i < STEPS.length - 1 && (
+                  {i < steps.length - 1 && (
                     <div
                       className="absolute left-[22px] top-[52px] bottom-0 w-0.5 transition-colors duration-500"
                       style={{ background: activeStep > i ? '#01741f' : '#d1cec9' }}
@@ -419,7 +365,7 @@ export default function AdmissionsPageView({ content }: { content: Record<string
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
                         <path d="M2.5 7l3 3 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
-                    ) : s.num}
+                    ) : i + 1}
                   </div>
 
                   {/* Card — full highlighted when active */}
@@ -437,7 +383,7 @@ export default function AdmissionsPageView({ content }: { content: Record<string
                       className="font-mono text-[0.62rem] font-bold tracking-[0.2em] uppercase mb-2 transition-colors duration-500"
                       style={{ color: activeStep === i ? '#01741f' : '#9ca3af' }}
                     >
-                      Step {s.num}
+                      {data.stepWord} {i + 1}
                     </div>
                     <h3
                       className="font-sans font-extrabold text-[1rem] md:text-[1.2rem] leading-snug transition-colors duration-500"
@@ -449,7 +395,7 @@ export default function AdmissionsPageView({ content }: { content: Record<string
                       className="mt-2 text-[0.95rem] leading-relaxed transition-colors duration-500"
                       style={{ color: activeStep === i ? '#374151' : '#9ca3af' }}
                     >
-                      {s.desc}
+                      {s.description}
                     </p>
                   </div>
                 </div>
@@ -457,14 +403,14 @@ export default function AdmissionsPageView({ content }: { content: Record<string
 
               <div className="mt-6 md:mt-10 ml-[3.75rem] flex flex-wrap gap-4">
                 <Link
-                  href="/admissions/how-to-apply"
+                  href={data.checkDetailsLink}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary-hover transition-all shadow-primary-glow hover:scale-105"
                 >{copy('checkDetails', 'Check Details')}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </Link>
                 <Link
-                  href="/admissions/b-category"
+                  href={data.bCatDetailsLink}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all hover:scale-105"
                 >{copy('bCatDetails', 'B-Cat Details')}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -488,19 +434,19 @@ export default function AdmissionsPageView({ content }: { content: Record<string
           </Reveal>
 
           <Stagger className="grid md:grid-cols-3 gap-4 md:gap-6">
-            {SCHOLARSHIPS.map(s => (
-              <StaggerItem key={s.type}>
-                <Link href={s.href} className="group block">
+            {data.scholarshipCards.map((s, i) => (
+              <StaggerItem key={i}>
+                <Link href={s.link} className="group block">
                   <div className="rounded-2xl overflow-hidden border border-border shadow-card-soft aspect-[4/3] relative">
-                    <img
-                      src={s.img}
-                      alt={s.type}
+                    {s.image && <img
+                      src={s.image}
+                      alt={s.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    />}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                   </div>
                   <div className="mt-4 px-1">
-                    <h3 className="font-sans font-bold text-foreground text-[1.05rem]">{s.type}</h3>
+                    <h3 className="font-sans font-bold text-foreground text-[1.05rem]">{s.title}</h3>
                     <p className="mt-1 text-muted text-[0.88rem]">{s.sub}</p>
                     <span className="mt-4 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-foreground text-white text-[0.8rem] font-semibold group-hover:bg-primary transition-colors">{copy('exploreMore', 'Explore More')}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
                         <path d="M2 6h8M6 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -515,7 +461,7 @@ export default function AdmissionsPageView({ content }: { content: Record<string
       </section>
 
       {/* ── VALUES — scroll-driven: row1 moves left, row2 moves right on scroll */}
-      <ValuesMarquee gradientText={gradientText} />
+      <ValuesMarquee gradientText={gradientText} data={data} />
 
       {/* ── FEES & SCHOLARSHIPS — brand card with overlapping image */}
       <section className="py-10 md:py-14 bg-warm-light">
@@ -540,11 +486,11 @@ export default function AdmissionsPageView({ content }: { content: Record<string
                   <p className="mt-5 text-white/75 text-[1rem] leading-relaxed max-w-[420px]">{copy('weBelieveNoStudent', 'We believe no student should miss out on quality education for financial reasons. MLRIT disburses scholarships across merit, need, sports and SC/ST categories every year.')}</p>
                   <div className="mt-5 md:mt-8 flex flex-wrap gap-4">
                     <Link
-                      href="/admissions/fees"
+                      href={data.viewFeeStructureLink}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-foreground font-bold text-sm hover:bg-warm-light transition-colors"
                     >{copy('viewFeeStructure', 'View Fee Structure')}</Link>
                     <Link
-                      href="/admissions/scholarships"
+                      href={data.exploreScholarshipsLink}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition-colors"
                     >{copy('exploreScholarships', 'Explore Scholarships')}</Link>
                   </div>
@@ -554,8 +500,8 @@ export default function AdmissionsPageView({ content }: { content: Record<string
                 <div className="relative mt-auto">
                   <div className="mx-auto w-full max-w-[320px] md:ml-auto md:mr-0 md:max-w-[360px] aspect-[3/4] max-h-[360px] rounded-t-2xl overflow-hidden shadow-card-strong bg-[#145326]">
                     <img
-                      src="/images/about/milestone-2025.jpg"
-                      alt="MLRIT students"
+                      src={data.feesImage}
+                      alt={data.feesImageAlt}
                       className="w-full h-full object-cover"
                       style={{ objectPosition: '68% center' }}
                     />

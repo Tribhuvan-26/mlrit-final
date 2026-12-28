@@ -8,6 +8,18 @@ import Programs from '@/components/sections/Programs';
 import Placements from '@/components/sections/Placements';
 import Events from '@/components/sections/Events';
 import Testimonials from '@/components/sections/Testimonials';
+import type { AutoData } from '@/lib/content/auto';
+import type { SectionKey } from '@/lib/content/sections';
+import {
+  HOME_ACHIEVEMENTS,
+  HOME_EVENTS,
+  HOME_HERO,
+  HOME_PLACEMENTS,
+  HOME_PROGRAMS,
+  HOME_STATS,
+  HOME_TESTIMONIALS,
+  HOME_WHY,
+} from '@/lib/content/pages/site-data-home';
 
 const isFilled = (value: unknown): value is string =>
   typeof value === 'string' && value.trim().length > 0;
@@ -73,6 +85,16 @@ async function getListField(page: string, section: string, field: string): Promi
   }
 }
 
+/** The rest of a section's copy; the bundled text when the CMS cannot be loaded. */
+async function getText<T extends AutoData>(key: SectionKey, data: T): Promise<T> {
+  try {
+    const { getPageData } = await import('@/lib/content/page-data');
+    return await getPageData(key, data);
+  } catch {
+    return data;
+  }
+}
+
 const HEADLINE_FIELDS = ['headlineLead', 'headlineAccent', 'body'] as const;
 
 export const revalidate = 60;
@@ -91,6 +113,14 @@ export default async function HomePage() {
     placementStats,
     placementHeadline,
     eventSlides,
+    heroText,
+    statsText,
+    achievementsText,
+    whyText,
+    programsText,
+    placementsText,
+    testimonialsText,
+    eventsText,
   ] = await Promise.all([
     getSectionCopy('hero', HEADLINE_FIELDS, ['film', 'poster'] as const),
     getSectionCopy('achievements', HEADLINE_FIELDS, [], ['logos', 'ranks'] as const),
@@ -125,22 +155,30 @@ export default async function HomePage() {
     // Headline figure lives on the same section but is plain text, not a list.
     getSectionCopy('placements', [] as const, ['highest', 'highestUnit'] as const),
     getListField('home', 'events', 'slides'),
+    getText('home/hero', HOME_HERO),
+    getText('home/stats', HOME_STATS),
+    getText('home/achievements', HOME_ACHIEVEMENTS),
+    getText('home/why-mlrit', HOME_WHY),
+    getText('home/programs', HOME_PROGRAMS),
+    getText('home/placements', HOME_PLACEMENTS),
+    getText('home/testimonials', HOME_TESTIMONIALS),
+    getText('home/events', HOME_EVENTS),
   ]);
 
   return (
     <>
       {/* Media resolves here for the server render; the components resolve
           again for live-preview drafts, which is idempotent. */}
-      <Hero {...hero} film={resolveAssetUrl(hero.film)} poster={resolveAssetUrl(hero.poster)} />
-      <Stats stats={stats} />
+      <Hero text={heroText} {...hero} film={resolveAssetUrl(hero.film)} poster={resolveAssetUrl(hero.poster)} />
+      <Stats text={statsText} stats={stats} />
       {/* New order: Accreditations → Why MLRIT → Success Stories THEN Programs */}
-      <Achievements {...achievements} />
-      <WhyMLRIT {...whyMlrit} />
+      <Achievements text={achievementsText} {...achievements} />
+      <WhyMLRIT text={whyText} {...whyMlrit} />
       <SuccessStories {...successStories} />
-      <Programs {...programs} />
-      <Placements logos={recruiterLogos} stats={placementStats} {...placementHeadline} />
-      <Testimonials {...testimonials} />
-      <Events slides={eventSlides} />
+      <Programs text={programsText} {...programs} />
+      <Placements text={placementsText} logos={recruiterLogos} stats={placementStats} {...placementHeadline} />
+      <Testimonials text={testimonialsText} {...testimonials} />
+      <Events text={eventsText} slides={eventSlides} />
     </>
   );
 }

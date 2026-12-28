@@ -39,6 +39,7 @@ export default function DocActions({
   viewLabel = 'View',
   downloadLabel = 'Download',
 }: DocActionsProps) {
+  if (!href) return null;
   const isLocal = !external && !href.startsWith('http');
 
   return (

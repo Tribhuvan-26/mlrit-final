@@ -1,44 +1,22 @@
 'use client';
 
+import { createContext, useContext } from 'react';
 import Link from 'next/link';
+
+import { ABOUT_NAV, jumpLinksFor } from '@/lib/content/pages/about-data-nav';
 import { useHideOnScroll } from '@/lib/useHideOnScroll';
 
-const ABOUT_NAV = [
-  {
-    label: 'Overview',
-    href: '/about',
-    sections: [
-      { id: 'story',   label: 'Our Story'   },
-      { id: 'pillars', label: 'Six Pillars' },
-    ],
-  },
-  {
-    label: 'Vision & Mission',
-    href: '/about/vision-mission/vision-mission',
-    sections: [
-      { id: 'vision',  label: 'Vision'      },
-      { id: 'mission', label: 'Mission'     },
-      { id: 'values',  label: 'Core Values' },
-    ],
-  },
-  { label: 'Legacy',              href: '/about/legacy',              sections: [] },
-  { label: 'Timeline',            href: '/about/timeline',            sections: [] },
-  {
-    label: 'Rankings & Awards',
-    href: '/about/rankings-awards',
-    sections: [
-      { id: 'stats',  label: 'Accreditations' },
-      { id: 'awards', label: 'Awards'         },
-    ],
-  },
-  { label: 'Internal Governance', href: '/about/internal-governance', sections: [] },
-  { label: 'Composition',         href: '/about/composition',         sections: [] },
-];
+const NavContext = createContext(ABOUT_NAV);
+
+/** Set in about/layout.tsx: some pages render the nav from a client component. */
+export function AboutNavProvider({ value, children }: { value: typeof ABOUT_NAV; children: React.ReactNode }) {
+  return <NavContext.Provider value={value}>{children}</NavContext.Provider>;
+}
 
 export default function AboutQuickNav({ active }: { active: string }) {
   const hidden = useHideOnScroll();
-  const activeItem = ABOUT_NAV.find((l) => l.href === active);
-  const activeSections = activeItem?.sections ?? [];
+  const nav = useContext(NavContext);
+  const activeSections = jumpLinksFor(nav, active);
 
   return (
     <nav
@@ -51,9 +29,9 @@ export default function AboutQuickNav({ active }: { active: string }) {
       <div className="w-full px-4 md:px-10 lg:px-12">
         {/* Mobile / tablet — compact pills, wraps so every option is visible without scrolling */}
         <div className="flex flex-wrap gap-1 py-1.5 lg:hidden">
-          {ABOUT_NAV.map((l) => (
+          {nav.tabs.map((l, i) => (
             <Link
-              key={l.href}
+              key={i}
               href={l.href}
               className={`px-2.5 py-1 rounded-full text-[0.7rem] leading-tight font-medium border transition-colors whitespace-nowrap ${
                 l.href === active
@@ -67,9 +45,9 @@ export default function AboutQuickNav({ active }: { active: string }) {
         </div>
         {activeSections.length > 0 && (
           <div className="flex flex-wrap gap-1 pb-1.5 border-t border-border/50 pt-1 lg:hidden">
-            {activeSections.map((s) => (
+            {activeSections.map((s, i) => (
               <a
-                key={s.id}
+                key={i}
                 href={`#${s.id}`}
                 className="px-2 py-0.5 rounded-full text-[0.65rem] leading-tight font-medium bg-orange-50 text-primary border border-primary/20 hover:bg-primary/10 transition-colors whitespace-nowrap"
               >
@@ -81,11 +59,11 @@ export default function AboutQuickNav({ active }: { active: string }) {
 
         {/* Desktop — premium underline tabs with pulsing dot */}
         <div className="hidden lg:flex items-center gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-          {ABOUT_NAV.map((l) => {
+          {nav.tabs.map((l, i) => {
             const isActive = l.href === active;
             return (
               <Link
-                key={l.href}
+                key={i}
                 href={l.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={`group relative shrink-0 px-4 py-4 font-sans text-[0.9rem] whitespace-nowrap transition-all duration-300 ${

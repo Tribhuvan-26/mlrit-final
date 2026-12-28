@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Stagger, StaggerItem } from '@/components/motion/Reveal';
-import { asNumber, asRepeaterItems, asText } from '@/lib/content/sections';
+import { asNumber, asRepeaterItems, asText } from '@/lib/content/values';
+import type { HOME_STATS } from '@/lib/content/pages/site-data-home';
 import { sectionDomId, useMergedSection } from '@/lib/preview/context';
 
 type Stat = { target: number; suffix: string; label: string; caption: string; footnote: string };
@@ -19,6 +20,7 @@ const STATS: Stat[] = [
 ];
 
 type StatsProps = {
+  text: typeof HOME_STATS;
   /** Repeater rows from home/stats; falls back to the bundled counters. */
   stats?: unknown;
 };
@@ -45,7 +47,7 @@ function statsFrom(value: unknown): Stat[] {
   }));
 }
 
-export default function Stats(props: StatsProps) {
+export default function Stats({ text, ...props }: StatsProps) {
   // Live-preview draft wins over the saved props; the fallback is unchanged.
   const { stats } = useMergedSection('home/stats', props);
   const items = statsFrom(stats);
@@ -60,7 +62,7 @@ export default function Stats(props: StatsProps) {
           Hidden on mobile: at min clamp size (12rem) it overwhelms a
           phone-width viewport and bleeds into the stat text. */}
       <div aria-hidden className="ghost-numeral top-16 right-8 md:right-16 hidden md:block">
-        01
+        {text.ghostNumber}
       </div>
 
       <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12 pt-10 md:pt-0 pb-6 md:pb-10">

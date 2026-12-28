@@ -7,21 +7,21 @@ import {
   useEffect,
 } from 'react';
 import { motion, useReducedMotion, type PanInfo } from 'framer-motion';
+import type { CODE } from '@/lib/content/pages/clubs-data-pages';
 
-// ─── Asset config ─────────────────────────────────────────────────────────────
-// Same mock memoryLane entries as lib/clubs.ts's `code` club — real club
-// photos haven't been supplied yet, so these are the placeholder shots used
-// elsewhere on the site until real ones land.
-const MEMORIES = [
-  { src: '/images/students/faculty-seminar.png',          label: 'In Session',    caption: 'A CODE Club session in progress.',         category: 'Session',    rotation: -3,   oy: 8  },
-  { src: '/images/students/reel-cse.png',                  label: 'CSE Coding',    caption: 'CSE students at a coding session.',        category: 'Session',    rotation: 2.5,  oy: -6 },
-  { src: '/images/students/classroom-chat.png',            label: 'Talking It Out', caption: 'Students in a technical discussion.',     category: 'Discussion', rotation: -1.5, oy: 10 },
-  { src: '/images/facilities/campus/library-wide-1.jpg',   label: 'The Library',   caption: 'Campus library.',                          category: 'Workspace',  rotation: 3,    oy: -4 },
-  { src: '/images/students/lecture-hall.png',               label: 'Lecture Hall',  caption: 'A lecture hall session.',                  category: 'Session',    rotation: -2,   oy: 6  },
-  { src: '/images/students/students-laughing.png',         label: 'Between Sets',  caption: 'Students bonding on campus.',              category: 'Community',  rotation: 1.5,  oy: -10 },
-  { src: '/images/students/campus-group.png',              label: 'The Club',      caption: 'A CODE Club group photo.',                 category: 'Community',  rotation: -2.5, oy: 7  },
-  { src: '/images/students/club-event.png',                label: 'On Campus',     caption: 'Students at a club event.',                category: 'Event',      rotation: 2,    oy: -8 },
-] as const;
+type Content = typeof CODE;
+
+// How each card sits on the table, repeated when there are more cards.
+const TILTS = [
+  { rotation: -3, oy: 8 },
+  { rotation: 2.5, oy: -6 },
+  { rotation: -1.5, oy: 10 },
+  { rotation: 3, oy: -4 },
+  { rotation: -2, oy: 6 },
+  { rotation: 1.5, oy: -10 },
+  { rotation: -2.5, oy: 7 },
+  { rotation: 2, oy: -8 },
+];
 
 // ─── DNA Carousel constants ───────────────────────────────────────────────────
 // Reference: horizontal fan, two prominent front cards, cards spread like
@@ -85,7 +85,7 @@ function PolaroidCard({
   dist,
   onClick,
 }: {
-  memory: typeof MEMORIES[number];
+  memory: Content['memories'][number] & (typeof TILTS)[number];
   dist: number;
   onClick: () => void;
 }) {
@@ -137,7 +137,7 @@ function PolaroidCard({
         <div style={{ width: '100%', aspectRatio: String(CARD_W / (CARD_W * CARD_H_RATIO)), background: '#d4cbbf', position: 'relative', overflow: 'hidden' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={memory.src}
+            src={memory.image || undefined}
             alt={memory.caption}
             className="absolute inset-0 w-full h-full object-cover"
             draggable={false}
@@ -185,8 +185,8 @@ function PolaroidCard({
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
-export default function CodeMemoryLane() {
-  const count       = MEMORIES.length;
+export default function CodeMemoryLane({ content }: { content: Content }) {
+  const count       = content.memories.length;
   const reduced     = useReducedMotion();
   const autoSpeed   = reduced ? 0 : AUTO_SPEED;
 
@@ -277,13 +277,13 @@ export default function CodeMemoryLane() {
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 mb-20">
         <div className="flex items-center gap-3 mb-5">
           <span aria-hidden className="h-px w-6 bg-white/20" />
-          <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase text-white/35">Memory Lane</span>
+          <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase text-white/35">{content.memoryEyebrow}</span>
         </div>
         <h2 className="font-sans font-black text-white leading-[1.05] mb-4" style={{ fontSize: 'clamp(2.2rem, 5vw, 4.5rem)' }}>
-          Moments from CODE
+          {content.memoryHeading}
         </h2>
         <p className="font-sans italic text-white/40" style={{ fontSize: 'clamp(1rem, 2vw, 1.4rem)' }}>
-          Every moment, a story.
+          {content.memoryIntro}
         </p>
       </div>
 
@@ -291,7 +291,7 @@ export default function CodeMemoryLane() {
       <div
         style={{ perspective: PERSPECTIVE, perspectiveOrigin: '50% 50%' }}
         aria-live="polite"
-        aria-label={`Memory ${activeIdx + 1} of ${count}: ${MEMORIES[activeIdx].caption}`}
+        aria-label={`Memory ${activeIdx + 1} of ${count}: ${content.memories[activeIdx].caption}`}
       >
         <motion.div
           drag="x"
@@ -303,12 +303,12 @@ export default function CodeMemoryLane() {
           className="relative flex items-center justify-center cursor-grab active:cursor-grabbing"
           style={{ height: CARD_W * CARD_H_RATIO + 80, touchAction: 'pan-y' }}
         >
-          {MEMORIES.map((memory, i) => {
+          {content.memories.map((memory, i) => {
             const dist = shortDist(i, displayPos, count);
             return (
               <PolaroidCard
-                key={memory.label}
-                memory={memory}
+                key={i}
+                memory={{ ...memory, ...TILTS[i % TILTS.length] }}
                 dist={dist}
                 onClick={() => {
                   const d = shortDist(i, displayPos, count);
@@ -324,11 +324,11 @@ export default function CodeMemoryLane() {
       <div className="mt-16 flex flex-col items-center gap-5">
         {/* Dots */}
         <div className="flex items-center gap-2" role="tablist">
-          {MEMORIES.map((m, i) => {
+          {content.memories.map((m, i) => {
             const isA = i === activeIdx;
             return (
               <button
-                key={m.label}
+                key={i}
                 role="tab"
                 aria-selected={isA}
                 aria-label={m.label}

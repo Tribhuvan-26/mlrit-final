@@ -13,6 +13,9 @@ export const SECTION_KEYS = Object.keys(CONTENT_SECTIONS) as SectionKey[];
  */
 export const toGlobalSlug = (sectionKey: string): string => sectionKey.replace('/', '-');
 
+/** Cache tag of one section's saved content. */
+export const sectionTag = (slug: string): string => `section:${slug}`;
+
 const BY_SLUG = new Map<string, { page: string; section: string }>();
 
 for (const key of SECTION_KEYS) {

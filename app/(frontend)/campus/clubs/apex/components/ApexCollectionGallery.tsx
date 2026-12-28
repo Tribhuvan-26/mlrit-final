@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import type { APEX } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof APEX;
 
 const VANTA    = '#080808';
 const FROST    = '#f2f5f7';
@@ -8,55 +11,6 @@ const PARALLAX = 9;   // image travels ±9% vertically
 // Bar fades out when section progress exceeds this threshold
 const FADE_START = 0.65;
 
-interface CollectionItem {
-  id:      string;
-  number:  string;
-  label:   string;
-  count:   string;
-  quote:   string;
-  video:   string;
-  poster?: string;
-}
-
-const ITEMS: CollectionItem[] = [
-  {
-    id:      'genesis',
-    number:  '01',
-    label:   'Genesis',
-    count:   'Workshop · Gameathon',
-    quote:   "A Unity intensive where\nmentors guided teams that\nshipped full games.",
-    video:   '/videos/apex-genesis.mp4',
-    poster:  '/images/clubs/apex/events/genesis.jpg',
-  },
-  {
-    id:      'vcc',
-    number:  '02',
-    label:   'VCC',
-    count:   'Tournament · Valorant',
-    quote:   "MLRIT's Valorant Campus\nChampionship — intense 5v5\nrounds, campus-wide.",
-    video:   '/videos/apex-vcc.mp4',
-    poster:  '/images/clubs/apex/events/vcc.jpg',
-  },
-  {
-    id:      'esports',
-    number:  '03',
-    label:   'Interdept Esports',
-    count:   'Championship · BGMI+Val',
-    quote:   "First-ever Interdepartmental\nEsports Championship —\n180+ gamers, 17 depts.",
-    video:   '/videos/apex-esports.mp4',
-    poster:  '/images/clubs/apex/events/interdept.jpg',
-  },
-  {
-    id:      'highlights',
-    number:  '04',
-    label:   'APEX Highlights',
-    count:   'Community · All Events',
-    quote:   "The people, the games,\nthe energy that defines\nthe club.",
-    video:   '/videos/apex-vid.mp4',
-  },
-];
-
-const TOTAL = ITEMS.length;
 
 type LenisScrollArg = { scroll: number };
 type LenisInstance  = {
@@ -64,7 +18,9 @@ type LenisInstance  = {
   off: (event: string, cb: (s: LenisScrollArg) => void) => void;
 };
 
-export default function ApexCollectionGallery() {
+export default function ApexCollectionGallery({ content }: { content: Content }) {
+  const items = content.collection;
+  const total = items.length;
   const containerRef  = useRef<HTMLDivElement>(null);
   const videoRefs     = useRef<(HTMLVideoElement | null)[]>([]);
   const barRefs       = useRef<(HTMLDivElement | null)[]>([]);
@@ -72,7 +28,7 @@ export default function ApexCollectionGallery() {
   const leftColRefs   = useRef<(HTMLDivElement | null)[]>([]);
 
   // 2-second dwell timer: only play video if user stays on a section ≥2s
-  const dwellTimers  = useRef<(ReturnType<typeof setTimeout> | null)[]>(Array(TOTAL).fill(null));
+  const dwellTimers  = useRef<(ReturnType<typeof setTimeout> | null)[]>(Array(total).fill(null));
   const lastActive   = useRef(-1);
 
   useEffect(() => {
@@ -101,7 +57,7 @@ export default function ApexCollectionGallery() {
       const height   = container!.offsetHeight;
       const rawProg  = (scroll - top) / height;
       const progress = Math.max(0, Math.min(1, rawProg));
-      const activeIdx = Math.min(TOTAL - 1, Math.floor(progress * TOTAL));
+      const activeIdx = Math.min(total - 1, Math.floor(progress * total));
 
       // Dwell / video control
       if (activeIdx !== lastActive.current) {
@@ -110,14 +66,14 @@ export default function ApexCollectionGallery() {
         startDwell(activeIdx);
       }
 
-      for (let i = 0; i < TOTAL; i++) {
+      for (let i = 0; i < total; i++) {
         const bar   = barRefs.current[i];
         const label = labelRefs.current[i];
         const video = videoRefs.current[i];
         if (!bar || !label || !video) continue;
 
         // sectionProgress: 0 = this section's scroll start, 1 = its scroll end
-        const sp = Math.max(0, Math.min(1, progress * TOTAL - i));
+        const sp = Math.max(0, Math.min(1, progress * total - i));
 
         // Image / video parallax: 0% at entry, -9% at exit (continuous linear)
         const yPct      = -(sp * PARALLAX);
@@ -156,7 +112,7 @@ export default function ApexCollectionGallery() {
       window.removeEventListener('scroll', handleNative);
       dwellTimers.current.forEach(t => t && clearTimeout(t));
     };
-  }, []);
+  }, [total]);
 
   return (
     <>
@@ -164,13 +120,13 @@ export default function ApexCollectionGallery() {
       <div className="relative z-10 border-t border-white/10">
         <div className="px-6 pb-16 pt-24 sm:px-10 sm:pt-32">
           <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/30">
-            02
+            {content.collectionNumber}
           </span>
           <h2
             className="mt-2 font-semibold leading-none tracking-[-0.035em] text-white"
             style={{ fontSize: 'clamp(2rem,5vw,3.75rem)' }}
           >
-            Collection
+            {content.collectionHeading}
           </h2>
         </div>
       </div>
@@ -179,11 +135,11 @@ export default function ApexCollectionGallery() {
       <div
         ref={containerRef}
         className="relative z-10"
-        style={{ height: `${TOTAL * 100}svh` }}
+        style={{ height: `${total * 100}svh` }}
       >
-        {ITEMS.map((item, i) => (
+        {items.map((item, i) => (
           <section
-            key={item.id}
+            key={i}
             className="sticky top-0 h-svh overflow-hidden"
             style={{ backgroundColor: VANTA }}
             aria-label={item.label}
@@ -191,7 +147,7 @@ export default function ApexCollectionGallery() {
             {/* Full-bleed parallax video */}
             <video
               ref={el => { videoRefs.current[i] = el; }}
-              poster={item.poster}
+              poster={item.poster || undefined}
               muted
               loop
               playsInline
@@ -203,7 +159,7 @@ export default function ApexCollectionGallery() {
                 willChange: 'transform',
               }}
             >
-              <source src={item.video} type="video/mp4" />
+              {item.video && <source src={item.video} type="video/mp4" />}
             </video>
 
             {/* Gradient vignette */}
@@ -223,7 +179,7 @@ export default function ApexCollectionGallery() {
                 {/* Static left: number + quote */}
                 <div ref={el => { leftColRefs.current[i] = el; }} className="shrink-0 pl-6 sm:pl-10">
                   <p className="font-mono text-xs tabular-nums" style={{ color: `${VANTA}72` }}>
-                    {item.number}
+                    {String(i + 1).padStart(2, '0')}
                   </p>
                   <p className="mt-5 whitespace-pre-line font-mono text-[0.7rem] uppercase leading-[1.7] tracking-[0.06em]">
                     {item.quote}
@@ -257,7 +213,7 @@ export default function ApexCollectionGallery() {
               className="absolute bottom-8 right-6 sm:right-10 font-mono text-[0.66rem] uppercase tracking-[0.2em]"
               style={{ color: `${FROST}99` }}
             >
-              {item.number} / {String(TOTAL).padStart(2, '0')}
+              {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </p>
           </section>
         ))}

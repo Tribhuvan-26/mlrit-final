@@ -14,17 +14,17 @@ export function Bold({ children }: { children: string }) {
 
 /**
  * Stacked link rows. An item with no href is shown as a muted, non-clickable
- * row ("Coming soon") instead of a dead link, so the list can be published
+ * row (`comingSoon`) instead of a dead link, so the list can be published
  * before every document or form URL is available.
  */
-export function LinkList({ items }: { items: LinkItem[] }) {
+export function LinkList({ items, comingSoon }: { items: LinkItem[]; comingSoon: string }) {
   const row = 'flex items-center justify-between gap-4 rounded-xl border bg-white px-4 py-3.5 md:px-5 md:py-4';
   return (
     <ul className="mt-4 md:mt-6 grid gap-3 max-w-[720px]">
-      {items.map((it) => {
+      {items.map((it, i) => {
         const external = /^https?:\/\//.test(it.href);
         return (
-          <li key={it.label}>
+          <li key={i}>
             {it.href ? (
               external ? (
                 <a href={it.href} target="_blank" rel="noopener noreferrer" className={`${row} border-border hover:border-secondary transition-colors`}>
@@ -40,7 +40,7 @@ export function LinkList({ items }: { items: LinkItem[] }) {
             ) : (
               <div className={`${row} border-border/70 bg-warm-light/40`}>
                 <span className="font-sans font-semibold text-muted text-[0.97rem]">{it.label}</span>
-                <span className="font-mono text-[0.62rem] font-bold tracking-[0.18em] uppercase text-muted">Coming soon</span>
+                <span className="font-mono text-[0.62rem] font-bold tracking-[0.18em] uppercase text-muted">{comingSoon}</span>
               </div>
             )}
           </li>

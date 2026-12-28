@@ -22,17 +22,13 @@ export interface Testimonial {
 
 // Default clips (public/videos/voice-*.mp4). Captions are generic until the
 // speakers' names are confirmed — edit them in the admin.
-const DEFAULT_TESTIMONIALS: Testimonial[] = [
+export const DEFAULT_TESTIMONIALS: Testimonial[] = [
   {
     name: 'Shravya',
     title: 'Placed at Infosys · MLRIT Placements',
     description:
       'Practised on CodeChef and LeetCode, built strong fundamentals in DBMS, Java and OS, and backed it with hands-on projects — including a stock market predictor using machine learning.',
     videoUrl: '/videos/voice-1.mp4',
-    linkedinUrl: '#',
-    twitterUrl: '#',
-    youtubeUrl: '#',
-    githubUrl: '#',
   },
   {
     name: 'CSE Student',
@@ -40,10 +36,6 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     description:
       'Selected for a bank-sponsored apprenticeship programme, thanks to the Training & Placement Cell’s resume building and mock interviews, and supportive CSE faculty. “MLRIT has provided the perfect balance between academics and career preparation.”',
     videoUrl: '/videos/voice-2.mp4',
-    linkedinUrl: '#',
-    twitterUrl: '#',
-    youtubeUrl: '#',
-    githubUrl: '#',
   },
   {
     name: 'Placed Student',
@@ -51,19 +43,15 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     description:
       'Credits the Training & Placement Cell and the department for the intensive training that led to this opportunity.',
     videoUrl: '/videos/voice-3.mp4',
-    linkedinUrl: '#',
-    twitterUrl: '#',
-    youtubeUrl: '#',
-    githubUrl: '#',
   },
 ];
 
 export interface TestimonialCarouselProps {
   className?: string;
-  testimonials?: Testimonial[];
+  testimonials: Testimonial[];
 }
 
-export function TestimonialCarousel({ className, testimonials = DEFAULT_TESTIMONIALS }: TestimonialCarouselProps) {
+export function TestimonialCarousel({ className, testimonials }: TestimonialCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [muted, setMuted] = useState(true);
   const desktopVid = useRef<HTMLVideoElement | null>(null);

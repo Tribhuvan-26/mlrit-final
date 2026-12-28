@@ -1,12 +1,13 @@
 
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
-import { getRows } from '@/lib/content/rows';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 import PageHeader from '@/components/PageHeader';
 import PlacementHeadContact from '@/components/placements/PlacementHeadContact';
 import PlacementsQuickNav from '@/components/PlacementsQuickNav';
-import { type Mou, MOUS } from '@/lib/placements';
+import { getPageData } from '@/lib/content/page-data';
+import { PLACEMENTS_MOUS } from '@/lib/content/pages/placements-data';
+import { getMous } from '../saved';
 import SideQuickNav from '@/components/SideQuickNav';
 
 const gradientText: React.CSSProperties = {
@@ -16,26 +17,18 @@ const gradientText: React.CSSProperties = {
 };
 
 
-const NAV_ITEMS = [
-  { id: 'mous', label: 'MoUs & Partnerships' },
-];
-
-// `type` drives which of the two lists a MoU lands in, and the CMS stores it
-// as free text — narrowed on read so a typo files the row under MoU Partner
-// instead of making it vanish from both.
 export const revalidate = 60;
 
 export default async function PlacementsMoUsPage() {
   const row = await getSection('placements', 'mous').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
-
-  const saved_mous = await getRows('placements', 'mous', 'mous');
-  const MOUS_LIVE: Mou[] = saved_mous.length > 0 ? saved_mous.map((r) => ({ name: asText(r.name), domain: asText(r.domain), package: asText(r.package), type: asText(r.type) === 'Centre of Excellence' ? 'Centre of Excellence' : 'MoU Partner', docs: asText(r.docFile) ? [{ label: asText(r.docLabel), file: asText(r.docFile) }] : [] })) : MOUS;
+  const d = await getPageData('placements/mous', PLACEMENTS_MOUS);
+  const mous = await getMous();
 
   // Derived after the CMS read, or an edit would never reach these two lists.
-  const coes = MOUS_LIVE.filter((m) => m.type === 'Centre of Excellence');
-  const partners = MOUS_LIVE.filter((m) => m.type === 'MoU Partner');
+  const coes = mous.filter((m) => m.type === 'Centre of Excellence');
+  const partners = mous.filter((m) => m.type === 'MoU Partner');
 
   return (
     <>
@@ -53,7 +46,7 @@ export default async function PlacementsMoUsPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'mous', label: d.sideNavLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -67,8 +60,8 @@ export default async function PlacementsMoUsPage() {
             </h2>
           </Reveal>
           <Stagger className="grid md:grid-cols-2 gap-5" delay={0.07}>
-            {coes.map((m) => (
-              <StaggerItem key={m.name}>
+            {coes.map((m, i) => (
+              <StaggerItem key={i}>
                 <div className="rounded-2xl border border-border bg-warm-light p-4 md:p-7 h-full hover:border-primary hover:-translate-y-1 transition-all">
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <h3 className="font-sans font-extrabold text-foreground text-lg">{m.name}</h3>
@@ -77,7 +70,7 @@ export default async function PlacementsMoUsPage() {
                   <p className="text-muted leading-relaxed text-[0.95rem]">{m.domain}</p>
                   {m.package && (
                     <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-border font-mono text-[0.72rem] font-semibold tracking-wide text-foreground">
-                      Package · {m.package}
+                      {d.packagePrefix} {m.package}
                     </div>
                   )}
                   {m.docs && m.docs.length > 0 && (
@@ -116,8 +109,8 @@ export default async function PlacementsMoUsPage() {
             </h2>
           </Reveal>
           <Stagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-5" delay={0.07}>
-            {partners.map((m) => (
-              <StaggerItem key={m.name}>
+            {partners.map((m, i) => (
+              <StaggerItem key={i}>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 md:p-7 h-full hover:border-warm/40 hover:bg-white/[0.07] transition-all">
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <h3 className="font-sans font-extrabold text-white text-lg">{m.name}</h3>

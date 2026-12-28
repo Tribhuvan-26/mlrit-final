@@ -17,7 +17,11 @@ import { SYLLABUS_DATA } from '@/lib/syllabus-data';
 import { RESEARCH_NAV } from '@/lib/research';
 import { RECRUITERS, YEAR_STATS } from '@/lib/placements';
 import { BUS_ROUTES } from '@/lib/transport-routes';
+import { isLink } from '@/lib/content/menu';
+import type { SITE_SEARCH } from '@/lib/content/pages/site-data';
 import { cn } from '@/lib/utils';
+
+export type SearchText = typeof SITE_SEARCH;
 
 // ─── Utility helpers (inlined — ChroniclesClient is not a separate file yet) ─
 
@@ -90,15 +94,6 @@ const TYPE_CONFIG = {
   },
 } as const;
 
-const QUICK_LINKS = [
-  { label: 'Admissions', href: '/admissions' },
-  { label: 'Placements', href: '/placements' },
-  { label: 'Academics', href: '/academics' },
-  { label: 'MLRIT Chronicles', href: '/chronicles' },
-];
-
-const NO_RESULTS_SUGGESTIONS = ['Admissions', 'Departments', 'Placements', 'Faculty'];
-
 // ─── Ranking ─────────────────────────────────────────────────────────────────
 // This RE-ORDERS the full match set — it never removes a relevant result.
 // getTier is a pure function of (item, query): every item the search finds
@@ -156,9 +151,11 @@ const FUSE_OPTIONS = {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function SearchOverlay({
+  text,
   isOpen,
   onClose,
 }: {
+  text: SearchText;
   isOpen: boolean;
   onClose: () => void;
 }) {
@@ -580,7 +577,7 @@ export default function SearchOverlay({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search pages, departments, news…"
+                placeholder={text.placeholder}
                 className="flex-1 bg-transparent border-none outline-none text-foreground text-[1rem] placeholder:text-muted/50"
                 autoComplete="off"
                 autoCorrect="off"
@@ -616,12 +613,12 @@ export default function SearchOverlay({
                         : 'text-muted hover:bg-border/40'
                     )}
                   >
-                    {f === 'all' ? 'All' : f === 'page' ? 'Pages' : f === 'department' ? 'Depts' : f === 'faculty' ? 'Faculty' : f === 'lab' ? 'Labs' : 'News'}
+                    {f === 'all' ? text.filterAll : f === 'page' ? text.filterPages : f === 'department' ? text.filterDepartments : f === 'faculty' ? text.filterFaculty : f === 'lab' ? text.filterLabs : text.filterNews}
                   </button>
                 ))}
                 {results.length > 0 && (
                   <span className="ml-auto text-[10px] text-muted font-mono">
-                    {results.length} result{results.length !== 1 ? 's' : ''}
+                    {results.length} {results.length !== 1 ? text.resultPlural : text.resultSingular}
                   </span>
                 )}
               </div>
@@ -675,15 +672,15 @@ export default function SearchOverlay({
                   <div className="w-12 h-12 rounded-full bg-border/40 flex items-center justify-center mx-auto mb-3">
                     <Search className="w-5 h-5 text-muted" />
                   </div>
-                  <p className="text-muted font-medium">No results found</p>
-                  <p className="text-muted/60 text-sm mt-1 mb-4">No matches for &ldquo;{query}&rdquo;</p>
+                  <p className="text-muted font-medium">{text.emptyTitle}</p>
+                  <p className="text-muted/60 text-sm mt-1 mb-4">{text.emptyText} &ldquo;{query}&rdquo;</p>
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted mb-2.5">
-                    Try searching for
+                    {text.suggestionsTitle}
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-2 px-6">
-                    {NO_RESULTS_SUGGESTIONS.map((s) => (
+                    {text.suggestions.map((s, i) => (
                       <button
-                        key={s}
+                        key={i}
                         onClick={() => handleSuggestionClick(s)}
                         className="text-[12px] font-medium bg-border/30 hover:bg-green-50 hover:text-green-700 text-foreground/80 px-3 py-1.5 rounded-full transition-colors"
                       >
@@ -700,12 +697,12 @@ export default function SearchOverlay({
                   {/* Quick links */}
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted mb-2.5 block">
-                      Quick Links
+                      {text.quickLinksTitle}
                     </span>
                     <div className="grid grid-cols-2 gap-2">
-                      {QUICK_LINKS.map((link) => (
+                      {text.quickLinks.filter((link) => link.label && isLink(link.href)).map((link, i) => (
                         <Link
-                          key={link.label}
+                          key={i}
                           href={link.href}
                           onClick={onClose}
                           className="flex items-center justify-center text-center p-3 rounded-xl border border-border hover:border-green-300 hover:bg-green-50 transition-all"
@@ -718,7 +715,7 @@ export default function SearchOverlay({
 
                   {/* Tip */}
                   <div className="flex items-center gap-2 text-[11px] text-muted/60 border-t border-border/40 pt-3">
-                    <span>Use <kbd className="font-mono bg-border/40 px-1 rounded">↑↓</kbd> to navigate, <kbd className="font-mono bg-border/40 px-1 rounded">Enter</kbd> to open, <kbd className="font-mono bg-border/40 px-1 rounded">Esc</kbd> to close</span>
+                    <span>{text.tipLead} <kbd className="font-mono bg-border/40 px-1 rounded">↑↓</kbd> {text.tipNavigate} <kbd className="font-mono bg-border/40 px-1 rounded">Enter</kbd> {text.tipOpen} <kbd className="font-mono bg-border/40 px-1 rounded">Esc</kbd> {text.tipClose}</span>
                   </div>
                 </div>
               )}

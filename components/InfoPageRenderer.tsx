@@ -168,8 +168,8 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
             </h3>
           )}
           <ul className="space-y-3.5">
-            {block.items.map((item) => (
-              <li key={item} className="flex items-start gap-3.5 text-foreground/85 leading-[1.7] text-[1.02rem]">
+            {block.items.map((item, k) => (
+              <li key={k} className="flex items-start gap-3.5 text-foreground/85 leading-[1.7] text-[1.02rem]">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
                 {item}
               </li>
@@ -181,15 +181,15 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
     case 'bullet-groups':
       return (
         <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5" delay={0.06}>
-          {block.items.map((g) => (
-            <StaggerItem key={g.title}>
+          {block.items.map((g, k) => (
+            <StaggerItem key={k}>
               <div className="rounded-2xl border border-border bg-white p-4 md:p-7 h-full">
                 <h3 className="font-sans font-extrabold text-foreground text-[1.05rem] tracking-tight mb-3 md:mb-4">
                   {g.title}
                 </h3>
                 <ul className="space-y-3">
-                  {g.items.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-foreground/85 leading-[1.6] text-[0.92rem]">
+                  {g.items.map((item, k) => (
+                    <li key={k} className="flex items-start gap-3 text-foreground/85 leading-[1.6] text-[0.92rem]">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
                       {item}
                     </li>
@@ -204,8 +204,8 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
     case 'stat-grid':
       return (
         <Stagger className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6" delay={0.06}>
-          {block.items.map((s) => (
-            <StaggerItem key={s.label}>
+          {block.items.map((s, k) => (
+            <StaggerItem key={k}>
               <div className="rounded-2xl border border-border bg-cream p-4 md:p-7 hover:-translate-y-1 hover:shadow-card-soft transition-all duration-300 h-full">
                 <div className="font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2rem,3vw,2.6rem)] leading-none">
                   {s.num}
@@ -222,7 +222,7 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
     case 'cards':
       return (
         <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5" delay={0.06}>
-          {block.items.map((c) => {
+          {block.items.map((c, k) => {
             const inner = (
               <motion.div
                 whileHover={{ y: -4 }}
@@ -241,7 +241,7 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
               </motion.div>
             );
             return (
-              <StaggerItem key={c.title}>
+              <StaggerItem key={k}>
                 {c.href ? (
                   <Link href={c.href} className="block h-full">
                     {inner}
@@ -315,9 +315,9 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
               green ? 'bg-green-hero' : 'bg-ink'
             }`}
           >
-            {block.items.map((s) => (
+            {block.items.map((s, k) => (
               <div
-                key={s.label}
+                key={k}
                 className="flex-1 px-6 py-5 md:py-7 md:px-8 border-b sm:border-b-0 sm:border-r last:border-0 border-white/10"
               >
                 <div className="font-sans font-black tracking-tighter-2 text-white text-[clamp(1.8rem,2.6vw,2.4rem)] leading-none">
@@ -342,7 +342,7 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
           : 'lg:grid-cols-2';
       return (
         <Stagger className={`grid sm:grid-cols-2 ${cols} gap-3 md:gap-5`} delay={0.06}>
-          {block.items.map((c) => {
+          {block.items.map((c, k) => {
             const inner = (
               <div className="group rounded-2xl border border-border bg-white p-4 md:p-7 h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-card-soft">
                 <span className="inline-flex w-12 h-12 rounded-xl bg-secondary/10 text-secondary items-center justify-center transition-colors group-hover:bg-secondary group-hover:text-white">
@@ -360,7 +360,7 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
               </div>
             );
             return (
-              <StaggerItem key={c.title}>
+              <StaggerItem key={k}>
                 {c.href ? (
                   <Link href={c.href} className="block h-full">
                     {inner}
@@ -379,7 +379,7 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
       return (
         <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5" delay={0.06}>
           {block.items.map((c, i) => (
-            <StaggerItem key={c.title}>
+            <StaggerItem key={i}>
               <div className="rounded-2xl border border-border bg-white p-4 md:p-7 h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-card-soft">
                 <span className="font-mono text-[0.72rem] font-bold tracking-[0.2em] text-primary">
                   {String(i + 1).padStart(2, '0')}
@@ -397,8 +397,8 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
     case 'ranking-cards':
       return (
         <Stagger className="grid sm:grid-cols-2 gap-3 md:gap-5" delay={0.06}>
-          {block.items.map((c) => (
-            <StaggerItem key={c.title}>
+          {block.items.map((c, k) => (
+            <StaggerItem key={k}>
               <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-4 md:p-6 h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-card-soft">
                 <span className="inline-flex w-11 h-11 rounded-xl bg-secondary/10 text-secondary items-center justify-center flex-shrink-0">
                   <Ico name={c.icon} className="w-5 h-5" />
@@ -432,10 +432,10 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
     case 'pillars':
       return (
         <Stagger className="grid md:grid-cols-2 gap-4 md:gap-6" delay={0.1}>
-          {block.items.map((p) => {
+          {block.items.map((p, k) => {
             const green = p.variant === 'green';
             return (
-              <StaggerItem key={p.title}>
+              <StaggerItem key={k}>
                 <div
                   className={`rounded-3xl p-5 md:p-10 h-full border ${
                     green
@@ -471,9 +471,9 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
                   )}
                   {p.bullets && (
                     <ul className="mt-4 md:mt-5 space-y-3">
-                      {p.bullets.map((b) => (
+                      {p.bullets.map((b, k) => (
                         <li
-                          key={b}
+                          key={k}
                           className={`flex items-start gap-3 leading-relaxed ${
                             green ? 'text-white/85' : 'text-foreground/85'
                           }`}
@@ -498,10 +498,10 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
     case 'leadership':
       return (
         <Stagger className="grid md:grid-cols-2 gap-4 md:gap-6" delay={0.08}>
-          {block.items.map((l) => {
+          {block.items.map((l, k) => {
             const orange = l.accent === 'orange';
             return (
-              <StaggerItem key={l.name}>
+              <StaggerItem key={k}>
                 <div className="relative rounded-2xl border border-border bg-white p-5 md:p-8 h-full overflow-hidden">
                   <span className={`absolute top-0 inset-x-0 h-1 ${orange ? 'bg-primary' : 'bg-secondary'}`} />
                   <div className="flex items-center gap-4">
@@ -546,8 +546,8 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
     case 'chips':
       return (
         <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-3.5" delay={0.04}>
-          {block.items.map((c) => (
-            <StaggerItem key={c.label}>
+          {block.items.map((c, k) => (
+            <StaggerItem key={k}>
               <div className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 md:px-5 md:py-4 h-full">
                 <span className="w-2 h-2 rounded-full bg-secondary flex-shrink-0" />
                 <div className="min-w-0">
@@ -588,8 +588,8 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
                 className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 max-w-[880px] mx-auto"
                 delay={0.05}
               >
-                {block.items.map((it) => (
-                  <StaggerItem key={it.label}>
+                {block.items.map((it, k) => (
+                  <StaggerItem key={k}>
                     <div className="rounded-full bg-white/95 hover:bg-white transition-colors aspect-[1.7/1] flex items-center justify-center text-center px-4 shadow-lg">
                       <span className="font-sans font-extrabold text-foreground text-[0.92rem] md:text-[0.98rem] tracking-tight leading-tight">
                         {it.label}
@@ -640,9 +640,9 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
       return (
         <Reveal>
           <div className="flex flex-wrap gap-3">
-            {block.items.map((b) => (
+            {block.items.map((b, k) => (
               <a
-                key={b.label}
+                key={k}
                 href={b.href}
                 target={b.external ? '_blank' : undefined}
                 rel={b.external ? 'noopener noreferrer' : undefined}
@@ -662,10 +662,10 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
     case 'roster':
       return (
         <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" delay={0.04}>
-          {block.items.map((m) => {
+          {block.items.map((m, k) => {
             const accent = /chairman|principal/i.test(m.tag || '');
             return (
-              <StaggerItem key={m.name}>
+              <StaggerItem key={k}>
                 <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-card-soft">
                   {m.photo ? (
                     <img
@@ -705,9 +705,9 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
             <table className={`w-full border-collapse text-left ${block.fitMobile ? 'md:min-w-[640px]' : 'min-w-[640px]'}`}>
               <thead>
                 <tr className="bg-cream-2 border-b border-border">
-                  {block.columns.map((c) => (
+                  {block.columns.map((c, k) => (
                     <th
-                      key={c}
+                      key={k}
                       className={`${block.fitMobile ? 'px-2.5 first:pl-3.5 md:first:pl-5' : 'px-3'} py-3 md:px-5 md:py-4 font-mono text-[0.62rem] font-bold tracking-[0.16em] uppercase text-muted whitespace-nowrap`}
                     >
                       {c}
@@ -766,7 +766,7 @@ function Block({ block, index }: { block: InfoBlock; index: number }) {
               {block.items.map((t, i) => {
                 const isRight = i % 2 === 1;
                 return (
-                  <StaggerItem key={t.y}>
+                  <StaggerItem key={i}>
                     <div className="relative md:grid md:grid-cols-2 md:items-center md:gap-x-16">
                       <div
                         className={`pl-12 md:pl-0 ${

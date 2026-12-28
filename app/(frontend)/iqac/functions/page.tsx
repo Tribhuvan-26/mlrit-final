@@ -2,21 +2,18 @@ import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import { getRows } from '@/lib/content/rows';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 import { Section, H2 } from '@/components/PageSection';
 import Reveal from '@/components/motion/Reveal';
 import IQACQuickNav from '@/components/IQACQuickNav';
 import SideQuickNav from '@/components/SideQuickNav';
+import { getPageData } from '@/lib/content/page-data';
+import { FUNCTIONS_PAGE } from '@/lib/content/pages/iqac-data';
 
 export const metadata: Metadata = {
   title: 'Functions — IQAC — MLRIT',
   description: 'Key functions and quality assurance process flow of the Internal Quality Assurance Cell at MLR Institute of Technology.',
 };
-
-const NAV_ITEMS = [
-  { id: 'functions', label: 'Key Functions' },
-  { id: 'process-flow', label: 'Process Flow' },
-];
 
 /** Fallback, used until the CMS section is saved. */
 const FALLBACK_FUNCTIONS = [
@@ -55,6 +52,7 @@ const FALLBACK_PROCESS_FLOW_STEPS = [
 export const revalidate = 60;
 
 export default async function FunctionsPage() {
+  const d = await getPageData('iqac/functions', FUNCTIONS_PAGE);
   const row = await getSection('iqac', 'functions').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
@@ -63,6 +61,11 @@ export default async function FunctionsPage() {
   const FUNCTIONS = saved_functions.length > 0 ? saved_functions.map((r) => asText(r.text)).filter(Boolean) : FALLBACK_FUNCTIONS;
   const saved_steps = await getRows('iqac', 'functions', 'steps');
   const PROCESS_FLOW_STEPS = saved_steps.length > 0 ? saved_steps.map((r) => ({ n: asText(r.n), label: asText(r.label) })) : FALLBACK_PROCESS_FLOW_STEPS;
+
+  const navItems = [
+    { id: 'functions', label: copy('keyFunctions', 'Key Functions') },
+    { id: 'process-flow', label: d.navProcessFlow },
+  ];
 
   return (
     <>
@@ -79,7 +82,7 @@ export default async function FunctionsPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={navItems} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -103,7 +106,7 @@ export default async function FunctionsPage() {
           <Section compact id="process-flow">
             <H2 italic="">{copy('iqacProcessFlow', 'IQAC Process Flow')}</H2>
             <Reveal preset="right">
-              <p className="mt-4 text-muted leading-relaxed text-[1rem]">{copy('theIqacFollowsThe', 'The IQAC follows the')}<strong className="text-foreground">Plan–Do–Check–Act (PDCA)</strong>{copy('methodologyAndAlignsInstitutional', 'methodology and aligns institutional quality initiatives with the requirements of NAAC, NBA, AICTE, UGC, JNTUH, NIRF, AISHE, and other statutory and regulatory bodies.')}</p>
+              <p className="mt-4 text-muted leading-relaxed text-[1rem]">{copy('theIqacFollowsThe', 'The IQAC follows the')}<strong className="text-foreground">{d.methodologyName}</strong>{copy('methodologyAndAlignsInstitutional', 'methodology and aligns institutional quality initiatives with the requirements of NAAC, NBA, AICTE, UGC, JNTUH, NIRF, AISHE, and other statutory and regulatory bodies.')}</p>
               <p className="mt-3 text-muted leading-relaxed text-[1rem]">{copy('theQualityAssuranceProcess', 'The quality assurance process is participative, involving all stakeholders, including management, faculty, students, alumni, employers, parents, and industry experts.')}</p>
             </Reveal>
             <Reveal preset="up" delay={0.1}>
@@ -117,7 +120,7 @@ export default async function FunctionsPage() {
                       const isFirst = i === 0;
                       const isLast = i === PROCESS_FLOW_STEPS.length - 1;
                       return (
-                        <li key={step.n} className="pl-6 pb-5 last:pb-0 relative">
+                        <li key={i} className="pl-6 pb-5 last:pb-0 relative">
                           <span className={[
                             'absolute -left-[13px] top-0.5 w-6 h-6 rounded-full flex items-center justify-center font-mono text-[0.6rem] font-bold',
                             isFirst || isLast

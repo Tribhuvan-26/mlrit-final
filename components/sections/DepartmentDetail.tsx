@@ -19,31 +19,28 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Department } from '@/lib/departments';
-import { DEPT_DATA, type DeptData } from '@/lib/dept-data';
+import type { DeptData } from '@/lib/dept-data';
+import type { DeptCurriculum, DeptLabels } from '@/lib/content/pages/departments-data';
+import type { SyllabusDocuments } from '@/lib/content/pages/departments-data-syllabus';
 import type { FacultyProfile } from '@/lib/faculty';
 import { hasProfile } from '@/lib/faculty-shared';
 import DepartmentHero from '@/components/sections/DepartmentHero';
 import DeptIntakeChart from '@/components/DeptIntakeChart';
-import { getSyllabusCourses } from '@/lib/syllabus-data';
+import { fillText } from '@/lib/fill-text';
+import type { ProgramSyllabus } from '@/lib/syllabus-store';
 import { useHideOnScroll } from '@/lib/useHideOnScroll';
 
-type Props = { department: Department; faculty: FacultyProfile[] };
-type PanelProps = { d: Department; data: DeptData };
+type CurriculumProps = {
+  curriculum: DeptCurriculum;
+  documents: SyllabusDocuments;
+  /** Programme -> regulation -> semester -> subjects, only for what this page shows. */
+  syllabus: Record<string, ProgramSyllabus>;
+};
+type Props = CurriculumProps & { department: Department; data: DeptData; faculty: FacultyProfile[]; labels: DeptLabels };
+type PanelProps = { d: Department; data: DeptData; t: DeptLabels };
+type PublicPanelProps = Omit<PanelProps, 'd'>;
 type FacultyPanelProps = PanelProps & { faculty: FacultyProfile[] };
 
-const FALLBACK_DATA: DeptData = {
-  vision: '',
-  mission: [],
-  history: '',
-  introduction: '',
-  hodMessage: '',
-  teachingMethodology:
-    'The department follows an active-learning pedagogy integrating project-based learning, flipped classrooms, and industry-mentored hackathons. Regular guest lectures from industry professionals complement the curriculum.',
-  peos: [],
-  labs: [],
-  faculty: [],
-  studentAchievements: [],
-};
 type TabId =
   | 'overview'
   | 'objectives'
@@ -55,70 +52,64 @@ type TabId =
   | 'mous'
   | 'committees';
 
-const TABS: { id: TabId; label: string }[] = [
-  { id: 'overview',     label: 'Overview' },
-  { id: 'objectives',   label: 'Objectives and Outcomes' },
-  { id: 'faculty',      label: 'Faculty Profiles' },
-  { id: 'academics',    label: 'Curriculum' },
-  { id: 'achievements', label: 'Achievements' },
-  { id: 'publications', label: 'Publications and Research' },
-  { id: 'placements',   label: 'Internships and Placements' },
-  { id: 'mous',         label: 'MOUs' },
-  { id: 'committees',   label: 'Committees' },
+const tabsFrom = (t: DeptLabels): { id: TabId; label: string }[] => [
+  { id: 'overview',     label: t.tabOverview },
+  { id: 'objectives',   label: t.tabObjectives },
+  { id: 'faculty',      label: t.tabFaculty },
+  { id: 'academics',    label: t.tabCurriculum },
+  { id: 'achievements', label: t.tabAchievements },
+  { id: 'publications', label: t.tabPublications },
+  { id: 'placements',   label: t.tabPlacements },
+  { id: 'mous',         label: t.tabMous },
+  { id: 'committees',   label: t.tabCommittees },
 ];
 
-const QUICK_NAV: Record<TabId, { id: string; label: string }[]> = {
+const quickNavFrom = (t: DeptLabels): Record<TabId, { id: string; label: string }[]> => ({
   overview: [
-    { id: 'intro',     label: 'Introduction' },
-    { id: 'vm',        label: 'Vision & Mission' },
-    { id: 'teaching',  label: 'Teaching' },
-    { id: 'history',   label: 'History' },
-    { id: 'labs',      label: 'Labs' },
+    { id: 'intro',     label: t.navIntroduction },
+    { id: 'vm',        label: t.navVision },
+    { id: 'teaching',  label: t.navTeaching },
+    { id: 'history',   label: t.navHistory },
+    { id: 'labs',      label: t.navLabs },
   ],
   objectives: [
-    { id: 'peos',     label: 'PEOs' },
-    { id: 'obe',      label: 'OBE' },
-    { id: 'handbook', label: 'Handbook' },
+    { id: 'peos',     label: t.navPeos },
+    { id: 'obe',      label: t.navObe },
+    { id: 'handbook', label: t.navHandbook },
   ],
   faculty: [
-    { id: 'all-faculty', label: 'All Faculty' },
+    { id: 'all-faculty', label: t.navFaculty },
   ],
   academics: [
-    { id: 'syllabus-pdfs', label: 'Syllabus PDFs' },
-    { id: 'catalog',       label: 'Course Catalog' },
-    { id: 'explorer',      label: 'Syllabus Explorer' },
+    { id: 'syllabus-pdfs', label: t.navSyllabusPdfs },
+    { id: 'catalog',       label: t.navCatalog },
+    { id: 'explorer',      label: t.navExplorer },
   ],
   achievements: [
-    { id: 'achieve', label: 'Achievements' },
-    { id: 'honour',  label: 'Roll of Honour' },
+    { id: 'achieve', label: t.navAchievements },
+    { id: 'honour',  label: t.navHonour },
   ],
   publications: [
-    { id: 'pubs', label: 'Publications' },
+    { id: 'pubs', label: t.navPublications },
   ],
   placements: [
-    { id: 'placement-stats', label: 'Placement Highlights' },
-    { id: 'intern-stats',    label: 'Internships' },
+    { id: 'placement-stats', label: t.navPlacements },
+    { id: 'intern-stats',    label: t.navInternships },
   ],
   mous: [
-    { id: 'mous', label: 'MOUs' },
+    { id: 'mous', label: t.navMous },
   ],
   committees: [
-    { id: 'dac',     label: 'DAC' },
-    { id: 'pac',     label: 'PAC' },
-    { id: 'experts', label: 'Domain Experts' },
+    { id: 'dac',     label: t.navDac },
+    { id: 'pac',     label: t.navPac },
+    { id: 'experts', label: t.navExperts },
   ],
-};
+});
 
-export default function DepartmentDetail({ department: d, faculty }: Props) {
+export default function DepartmentDetail({ department: d, data, faculty, labels: t, curriculum, documents, syllabus }: Props) {
   const [tab, setTab] = useState<TabId>('overview');
   const [activeNav, setActiveNav] = useState<string>('intro');
   const navHidden = useHideOnScroll();
-  const data: DeptData = DEPT_DATA[d.slug] ?? {
-    ...FALLBACK_DATA,
-    vision: d.vision,
-    mission: d.mission,
-    peos: d.peos.map((p) => ({ id: p.id, text: p.text })),
-  };
 
   // Some departments (e.g. the shared first-year foundation) have no
   // placements/internships or industry MoUs — hide those tabs rather than
@@ -130,10 +121,10 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
     data.internList?.length
   );
   const showMous = !!(data.mous?.length || data.mouNote);
-  const visibleTabs = TABS.filter((t) => {
-    if (t.id === 'placements') return showPlacements;
-    if (t.id === 'mous') return showMous;
-    if (t.id === 'academics') return d.level !== 'pg' || d.slug === 'mba';
+  const visibleTabs = tabsFrom(t).filter(({ id }) => {
+    if (id === 'placements') return showPlacements;
+    if (id === 'mous') return showMous;
+    if (id === 'academics') return d.level !== 'pg' || d.slug === 'mba';
     return true;
   });
 
@@ -143,12 +134,12 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
   const quickNavItems: { id: string; label: string }[] =
     tab === 'academics' && d.slug === 'hs'
       ? [
-          { id: 'syllabus-pdfs',   label: 'Syllabus PDF' },
-          { id: 'syllabus-inline', label: 'Year 1 Syllabus' },
+          { id: 'syllabus-pdfs',   label: t.navFirstYearPdf },
+          { id: 'syllabus-inline', label: t.navFirstYear },
         ]
       : tab === 'academics' && d.slug === 'mba'
-        ? [{ id: 'syllabus-pdfs', label: 'Syllabus' }]
-        : QUICK_NAV[tab];
+        ? [{ id: 'syllabus-pdfs', label: t.navMbaSyllabus }]
+        : quickNavFrom(t)[tab];
 
   // Scroll-spy — highlight nav item matching the section in view.
   // quickNavItems is derived synchronously from tab — listing tab alone is correct.
@@ -183,7 +174,7 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
   return (
     <>
       {/* ── HERO — editorial chapter cover ─────────────────── */}
-      <DepartmentHero department={d} reels={d.reels ?? []} />
+      <DepartmentHero department={d} reels={d.reels ?? []} labels={t} />
 
       {/* ── STICKY TAB BAR ─────────────────────────────────── */}
       <nav
@@ -196,14 +187,14 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
             The whole bar slides away on scroll-down and back on scroll-up, same as the main
             navbar — but only below lg (the lg:translate-y-0 override keeps desktop static). */}
         <div className="flex flex-wrap gap-1 max-w-[1600px] mx-auto pl-4 pr-14 py-1.5 lg:hidden">
-          {visibleTabs.map((t) => {
-            const active = t.id === tab;
+          {visibleTabs.map(({ id, label }) => {
+            const active = id === tab;
             return (
               <button
-                key={t.id}
+                key={id}
                 type="button"
                 onClick={() => {
-                  setTab(t.id);
+                  setTab(id);
                   window.scrollTo({
                     top: Math.max(0, window.scrollY),
                     behavior: 'auto',
@@ -215,7 +206,7 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
                     : 'bg-white text-muted border-border hover:border-primary hover:text-foreground'
                 }`}
               >
-                {t.label}
+                {label}
               </button>
             );
           })}
@@ -223,14 +214,14 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
 
         {/* Desktop — original horizontal underline tabs, unchanged */}
         <div className="hidden lg:flex items-center gap-1 max-w-[1600px] mx-auto px-2 md:px-6 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-          {visibleTabs.map((t) => {
-            const active = t.id === tab;
+          {visibleTabs.map(({ id, label }) => {
+            const active = id === tab;
             return (
               <button
-                key={t.id}
+                key={id}
                 type="button"
                 onClick={() => {
-                  setTab(t.id);
+                  setTab(id);
                   window.scrollTo({
                     top: Math.max(0, window.scrollY),
                     behavior: 'auto',
@@ -242,7 +233,7 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
                     : 'text-muted hover:text-foreground border-transparent hover:border-primary'
                 }`}
               >
-                {t.label}
+                {label}
               </button>
             );
           })}
@@ -255,7 +246,7 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
           {/* Sidebar */}
           <aside className="lg:sticky lg:self-start lg:top-[calc(var(--subnav-top)+80px)] transition-[top] duration-300 ease-out-quart">
             <div className="font-mono text-[0.62rem] font-extrabold tracking-[0.22em] uppercase text-secondary mb-4">
-              Quick Nav
+              {t.navHeading}
             </div>
             <nav className="flex flex-col gap-0.5">
               {quickNavItems.map((n) => {
@@ -285,15 +276,15 @@ export default function DepartmentDetail({ department: d, faculty }: Props) {
 
           {/* Panels */}
           <div className="min-w-0">
-            {tab === 'overview'     && <OverviewPanel d={d} data={data} faculty={faculty} />}
-            {tab === 'objectives'   && <ObjectivesPanel d={d} data={data} />}
-            {tab === 'faculty'      && <FacultyPanel d={d} data={data} faculty={faculty} />}
-            {tab === 'academics'    && <AcademicsPanel d={d} data={data} />}
-            {tab === 'achievements' && <AchievementsPanel d={d} data={data} />}
-            {tab === 'publications' && <PublicationsPanel data={data} />}
-            {tab === 'placements'   && <PlacementsPanel data={data} />}
-            {tab === 'mous'         && <MousPanel data={data} />}
-            {tab === 'committees'   && <CommitteesPanel data={data} />}
+            {tab === 'overview'     && <OverviewPanel t={t} d={d} data={data} faculty={faculty} />}
+            {tab === 'objectives'   && <ObjectivesPanel t={t} d={d} data={data} />}
+            {tab === 'faculty'      && <FacultyPanel t={t} d={d} data={data} faculty={faculty} />}
+            {tab === 'academics'    && <AcademicsPanel d={d} curriculum={curriculum} documents={documents} syllabus={syllabus} />}
+            {tab === 'achievements' && <AchievementsPanel t={t} data={data} />}
+            {tab === 'publications' && <PublicationsPanel t={t} data={data} />}
+            {tab === 'placements'   && <PlacementsPanel t={t} data={data} />}
+            {tab === 'mous'         && <MousPanel t={t} data={data} />}
+            {tab === 'committees'   && <CommitteesPanel t={t} data={data} />}
           </div>
         </div>
       </div>
@@ -420,18 +411,16 @@ function getInitials(name: string): string {
     .toUpperCase();
 }
 
-function OverviewPanel({ d, data, faculty: allFaculty }: FacultyPanelProps) {
+function OverviewPanel({ d, data, t, faculty: allFaculty }: FacultyPanelProps) {
   const hods = allFaculty.filter((f) => f.isHod);
   const primaryHod = hods[0];
   const hodPhoto = primaryHod?.image ?? data.faculty.find((f) => /head|hod/i.test(f.role))?.photo;
   const initials = getInitials(d.hod.name);
-  const message =
-    data.hodMessage ||
-    `${d.tagline} Our team delivers an industry-aligned curriculum, runs well-resourced labs, and mentors every student from foundation to final-year capstone.`;
+  const message = data.hodMessage;
 
   return (
     <div className="space-y-2">
-      <PanelHeading id="intro">Introduction</PanelHeading>
+      <PanelHeading id="intro">{t.introHeading}</PanelHeading>
 
       {/* ── HOD Message — editorial section ─────────────────────────────────── */}
       <div className="mt-8 space-y-4">
@@ -474,14 +463,14 @@ function OverviewPanel({ d, data, faculty: allFaculty }: FacultyPanelProps) {
                   className="font-mono text-[0.62rem] font-extrabold tracking-[0.2em] uppercase"
                   style={{ color: 'var(--primary)' }}
                 >
-                  From the HOD&apos;s Desk
+                  {t.hodCaption}
                 </div>
 
                 <blockquote
                   className="font-display italic leading-[1.85] text-foreground/82"
                   style={{ fontSize: 'clamp(0.97rem, 1.3vw, 1.1rem)' }}
                 >
-                  &ldquo;{hodFaculty.hodMessage || (idx === 0 ? message : (data.hod2Message ?? hodFaculty.description ?? message))}&rdquo;
+                  &ldquo;{hodFaculty.hodMessage || (idx === 0 ? message : (data.hod2Message || hodFaculty.description || message))}&rdquo;
                 </blockquote>
 
                 <div className="flex items-center gap-3 pt-1">
@@ -533,7 +522,7 @@ function OverviewPanel({ d, data, faculty: allFaculty }: FacultyPanelProps) {
                   className="font-mono text-[0.62rem] font-extrabold tracking-[0.2em] uppercase"
                   style={{ color: 'var(--primary)' }}
                 >
-                  From the HOD&apos;s Desk
+                  {t.hodCaption}
                 </div>
                 <blockquote
                   className="font-display italic leading-[1.85] text-foreground/82"
@@ -562,15 +551,15 @@ function OverviewPanel({ d, data, faculty: allFaculty }: FacultyPanelProps) {
       )}
 
       {/* Vision and Mission */}
-      <SubHeading id="vm">Vision and Mission</SubHeading>
+      <SubHeading id="vm">{t.visionMissionHeading}</SubHeading>
       <div className="grid md:grid-cols-2 gap-6">
-        <AccentCard title="Vision">
-          <p className="text-foreground/85 leading-[1.75] text-[0.96rem]">{data.vision || d.vision}</p>
+        <AccentCard title={t.visionTitle}>
+          <p className="text-foreground/85 leading-[1.75] text-[0.96rem]">{data.vision}</p>
         </AccentCard>
-        <AccentCard title="Mission">
+        <AccentCard title={t.missionTitle}>
           <ul className="space-y-2.5">
-            {(data.mission.length ? data.mission : d.mission).map((m) => (
-              <li key={m} className="flex items-start gap-3 text-foreground/85 leading-[1.7] text-[0.95rem]">
+            {data.mission.map((m, i) => (
+              <li key={i} className="flex items-start gap-3 text-foreground/85 leading-[1.7] text-[0.95rem]">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
                 {m}
               </li>
@@ -580,30 +569,29 @@ function OverviewPanel({ d, data, faculty: allFaculty }: FacultyPanelProps) {
       </div>
 
       {/* Innovative Teaching */}
-      <SubHeading id="teaching">Innovative Teaching Methodology</SubHeading>
+      <SubHeading id="teaching">{t.teachingHeading}</SubHeading>
       <p className="text-foreground/80 leading-[1.85] text-[0.96rem] max-w-[860px]">
         {data.teachingMethodology}
       </p>
 
       {/* History */}
       <div className="mt-12 space-y-3">
-        <Accordion id="history" title="History of the Department" autoToggle>
+        <Accordion id="history" title={t.historyHeading} autoToggle>
           <p className="text-foreground/80 leading-[1.75] text-[0.94rem]">
-            {data.history ||
-              `The Department of ${d.short} was established as part of MLRIT's founding commitment to engineering excellence. Intake has expanded steadily as demand from industry and PG programmes grew.`}
+            {data.history}
           </p>
           {data.intakeGrowth && data.intakeGrowth.length > 0 && (
-            <DeptIntakeChart data={data.intakeGrowth} />
+            <DeptIntakeChart data={data.intakeGrowth} title={t.intakeTitle} tagline={t.intakeTagline} unit={t.intakeUnit} />
           )}
         </Accordion>
 
         {/* Labs */}
         {data.labs.length > 0 && (
-          <Accordion id="labs" title={`Academic Laboratories (${data.labs.length} Labs)`} autoToggle>
+          <Accordion id="labs" title={fillText(t.labsHeading, { count: data.labs.length })} autoToggle>
             <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-              {data.labs.map((lab) => (
+              {data.labs.map((lab, i) => (
                 <div
-                  key={lab.name}
+                  key={i}
                   className="rounded-lg p-4 border-l-[3px] border-secondary hover:border-primary hover:-translate-y-1 hover:shadow-card-soft transition-all duration-300"
                   style={{ backgroundColor: '#f9f8f5' }}
                 >
@@ -623,15 +611,14 @@ function OverviewPanel({ d, data, faculty: allFaculty }: FacultyPanelProps) {
    Panel 2 — OBJECTIVES
    ═════════════════════════════════════════════════════════ */
 
-function ObjectivesPanel({ d, data }: PanelProps) {
-  const peos = data.peos.length ? data.peos : d.peos.map((p) => ({ id: p.id, text: p.text }));
+function ObjectivesPanel({ d, data, t }: PanelProps) {
   return (
     <div>
-      <PanelHeading id="peos">Programme Educational Objectives</PanelHeading>
+      <PanelHeading id="peos">{t.peosHeading}</PanelHeading>
       <div className="mt-8 grid md:grid-cols-3 gap-5">
-        {peos.map((p) => (
+        {data.peos.map((p, i) => (
           <div
-            key={p.id}
+            key={i}
             className="rounded-xl bg-white p-7 shadow-card-soft border-t-[3px] border-t-secondary hover:border-t-primary hover:-translate-y-1 hover:shadow-card-strong transition-all duration-300 text-center"
           >
             <div className="font-mono font-extrabold text-[0.7rem] tracking-[0.14em] uppercase text-secondary mb-3">
@@ -642,47 +629,36 @@ function ObjectivesPanel({ d, data }: PanelProps) {
         ))}
       </div>
 
-      <SubHeading id="obe">Outcome Based Education (OBE)</SubHeading>
+      <SubHeading id="obe">{t.obeHeading}</SubHeading>
       <div className="grid md:grid-cols-2 gap-10">
-        {(['B.Tech', 'M.Tech'] as const).filter((level) =>
-          d.level === 'pg' ? level === 'M.Tech' : level === 'B.Tech'
-        ).map((level) => (
-          <div key={level}>
-            <h4 className="font-sans font-extrabold text-[0.82rem] tracking-[0.08em] uppercase text-secondary mb-3">
-              {level}
-            </h4>
-            <ul className="space-y-0">
-              {[
-                'Educational Objectives and Outcomes',
-                'OBE Process Manual',
-                'Course Outcomes Description Booklets',
-                'Course Outcomes (COs) Attainment',
-                'Program Outcomes (POs) Attainment',
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="group py-2.5 pl-5 border-b border-foreground/[0.06] text-foreground/85 text-[0.92rem] relative cursor-default transition-all duration-200 hover:translate-x-1.5 hover:text-foreground"
-                >
-                  <span
-                    aria-hidden
-                    className="absolute left-0 top-[18px] w-1.5 h-1.5 rounded-full bg-primary transition-transform duration-200 group-hover:scale-150"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div>
+          <h4 className="font-sans font-extrabold text-[0.82rem] tracking-[0.08em] uppercase text-secondary mb-3">
+            {d.level === 'pg' ? t.obePgTitle : t.obeUgTitle}
+          </h4>
+          <ul className="space-y-0">
+            {t.obeItems.map((item, i) => (
+              <li
+                key={i}
+                className="group py-2.5 pl-5 border-b border-foreground/[0.06] text-foreground/85 text-[0.92rem] relative cursor-default transition-all duration-200 hover:translate-x-1.5 hover:text-foreground"
+              >
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-[18px] w-1.5 h-1.5 rounded-full bg-primary transition-transform duration-200 group-hover:scale-150"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
-      <SubHeading id="handbook">Handbook</SubHeading>
+      <SubHeading id="handbook">{t.handbookHeading}</SubHeading>
       <div className="max-w-[500px] rounded-xl bg-white p-7 shadow-card-soft">
-        <h3 className="font-sans font-extrabold text-foreground text-xl mb-2">Programme Handbook</h3>
+        <h3 className="font-sans font-extrabold text-foreground text-xl mb-2">{t.handbookTitle}</h3>
         <p className="text-muted leading-relaxed text-[0.94rem]">
-          Comprehensive document covering curriculum, regulations, attendance, evaluation, code of conduct and all
-          programme-level information.
+          {t.handbookBody}
         </p>
-        <p className="mt-4 text-sm text-muted">Available from the department office. Contact your HOD or email <a href="mailto:info@mlrinstitutions.ac.in" className="text-primary hover:underline">info@mlrinstitutions.ac.in</a>.</p>
+        <p className="mt-4 text-sm text-muted">{t.handbookContact} <a href={`mailto:${t.handbookEmail}`} className="text-primary hover:underline">{t.handbookEmail}</a>.</p>
       </div>
     </div>
   );
@@ -692,7 +668,7 @@ function ObjectivesPanel({ d, data }: PanelProps) {
    Panel 3 — FACULTY PROFILES
    ═════════════════════════════════════════════════════════ */
 
-function FacultyPanel({ d, data, faculty: newFaculty }: FacultyPanelProps) {
+function FacultyPanel({ d, data, t, faculty: newFaculty }: FacultyPanelProps) {
   const subjectMap = data.facultySubjects;
   const [subjectFilter, setSubjectFilter] = useState<string>('all');
 
@@ -707,10 +683,9 @@ function FacultyPanel({ d, data, faculty: newFaculty }: FacultyPanelProps) {
 
     return (
       <div>
-        <PanelHeading id="all-faculty">Faculty Profiles</PanelHeading>
+        <PanelHeading id="all-faculty">{t.facultyHeading}</PanelHeading>
         <p className="mt-6 text-muted max-w-[700px] leading-relaxed">
-          The department is led by a doctoral-strong team across teaching, research and industry engagement.
-          Total faculty: <strong className="text-foreground">{newFaculty.length}</strong>.
+          {t.facultyIntro} <strong className="text-foreground">{newFaculty.length}</strong>.
         </p>
 
         {subjects.length > 0 && (
@@ -722,7 +697,7 @@ function FacultyPanel({ d, data, faculty: newFaculty }: FacultyPanelProps) {
                 subjectFilter === 'all' ? 'bg-primary text-white' : 'bg-subtle/40 text-muted hover:text-foreground'
               }`}
             >
-              All Subjects
+              {t.allSubjects}
             </button>
             {subjects.map((s) => (
               <button
@@ -780,7 +755,7 @@ function FacultyPanel({ d, data, faculty: newFaculty }: FacultyPanelProps) {
                     )}
                     {linked && (
                       <div className="mt-5 inline-block px-4 py-1.5 rounded-md border border-white/30 text-white text-[0.7rem] font-bold">
-                        View profile
+                        {t.viewProfile}
                       </div>
                     )}
                   </div>
@@ -807,10 +782,9 @@ function FacultyPanel({ d, data, faculty: newFaculty }: FacultyPanelProps) {
 
   return (
     <div>
-      <PanelHeading id="all-faculty">Faculty Profiles</PanelHeading>
+      <PanelHeading id="all-faculty">{t.facultyHeading}</PanelHeading>
       <p className="mt-6 text-muted max-w-[700px] leading-relaxed">
-        The department is led by a doctoral-strong team across teaching, research and industry engagement.
-        Total faculty: <strong className="text-foreground">{faculty.length}</strong>.
+        {t.facultyIntro} <strong className="text-foreground">{faculty.length}</strong>.
       </p>
       <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
         {faculty.map((f) => {
@@ -861,57 +835,18 @@ function FacultyPanel({ d, data, faculty: newFaculty }: FacultyPanelProps) {
    Panel 4 — ACADEMICS
    ═════════════════════════════════════════════════════════ */
 
-const SYLLABUS_REGS: { code: string; slug: string; label: string }[] = [
-  { code: 'R25',   slug: 'r25',   label: '2025 regulation' },
-  { code: 'R22',   slug: 'r22',   label: '2022 regulation' },
-  { code: 'MLR20', slug: 'mlr20', label: 'MLR 2020 regulation' },
-  { code: 'MLR18', slug: 'mlr18', label: 'MLR 2018 regulation' },
-];
-
-// Department slug → prefix used by the complete-syllabus PDFs in /public/syllabus.
-// Most departments match their slug; mechanical/aeronautical use shortened prefixes.
-const SYLLABUS_FILE_PREFIX: Record<string, string> = {
-  mechanical: 'mech',
-  aeronautical: 'aero',
-};
-
-// Which regulations have a complete-syllabus PDF on disk, per department.
-// Source: scraped from mlrit.ac.in and saved to /public/syllabus/<prefix>-<reg>-syllabus.pdf.
-const SYLLABUS_AVAILABLE: Record<string, string[]> = {
-  cse:          ['r25', 'r22', 'mlr20', 'mlr18'],
-  'cse-ds':     ['r25', 'r22', 'mlr20'],
-  aiml:         ['r25', 'r22', 'mlr20'],
-  ece:          ['r25', 'r22', 'mlr20'],
-  eee:          ['r25', 'r22', 'mlr20', 'mlr18'],
-  mechanical:   ['r25', 'r22', 'mlr20', 'mlr18'],
-  aeronautical: ['r25', 'r22', 'mlr18'],
-};
-
-function syllabusPdfHref(deptSlug: string, regSlug: string): string {
-  const prefix = SYLLABUS_FILE_PREFIX[deptSlug] ?? deptSlug;
-  return `/syllabus/${prefix}-${regSlug}-syllabus.pdf`;
-}
+const pdfFor = (docs: SyllabusDocuments, program: string, regulation: string) =>
+  docs.completePdfs.find((p) => p.program === program && p.regulation === regulation && p.pdf)?.pdf;
 
 // The Department of Humanities and Sciences teaches the shared first year of
 // every B.Tech branch — its own curriculum is each branch's Year 1 (semesters
 // 1 and 2), not a syllabus of its own.
-const FIRST_YEAR_BRANCHES: { slug: string; code: string; label: string }[] = [
-  { slug: 'cse',          code: 'CSE',    label: 'Computer Science and Engineering' },
-  { slug: 'cse-ds',       code: 'CSE-DS', label: 'CSE (Data Science)' },
-  { slug: 'aiml',         code: 'AIML',   label: 'CSE (AI and ML)' },
-  { slug: 'ece',          code: 'ECE',    label: 'Electronics and Communication Engineering' },
-  { slug: 'eee',          code: 'EEE',    label: 'Electrical and Electronics Engineering' },
-  { slug: 'mechanical',   code: 'MECH',   label: 'Mechanical Engineering' },
-  { slug: 'aeronautical', code: 'AERO',   label: 'Aeronautical Engineering' },
-];
+function FreshmanCurriculumPanel({ curriculum: t, documents, syllabus }: CurriculumProps) {
+  const [branch, setBranch] = useState(t.branches[0]?.program ?? '');
+  const coursesOf = (regulation: string, sem: number) => syllabus[branch]?.[regulation]?.[sem] ?? [];
 
-function FreshmanCurriculumPanel() {
-  const [branch, setBranch] = useState(FIRST_YEAR_BRANCHES[0].slug);
-  const availableRegSlugs = SYLLABUS_AVAILABLE[branch] ?? [];
-  const availableRegs = SYLLABUS_REGS.filter((r) => availableRegSlugs.includes(r.slug));
-
-  const allRegsWithData = SYLLABUS_REGS.filter((r) =>
-    [1, 2].some((sem) => getSyllabusCourses(branch, r.slug, sem).length > 0)
+  const allRegsWithData = documents.regulations.filter((r) =>
+    [1, 2].some((sem) => coursesOf(r.slug, sem).length > 0)
   );
   // Show only the most recent regulation for the freshman department
   const regsWithData = allRegsWithData.slice(0, 1);
@@ -920,27 +855,27 @@ function FreshmanCurriculumPanel() {
 
   const semesters = [1, 2].map((semNum) => ({
     semNum,
-    courses: getSyllabusCourses(branch, effectiveReg, semNum),
+    courses: coursesOf(effectiveReg, semNum),
   })).filter((s) => s.courses.length > 0);
 
-  const activeBranch = FIRST_YEAR_BRANCHES.find((b) => b.slug === branch);
+  const activeBranch = t.branches.find((b) => b.program === branch);
+  const pdfHref = pdfFor(documents, branch, effectiveReg);
 
   return (
     <div>
-      <PanelHeading id="syllabus-pdfs">Curriculum</PanelHeading>
+      <PanelHeading id="syllabus-pdfs">{t.heading}</PanelHeading>
       <p className="mt-6 text-muted max-w-[760px] leading-relaxed text-[0.94rem]">
-        Every B.Tech branch shares a common first year — mathematics, sciences, programming and communication —
-        delivered by the Department of Humanities and Sciences. Select a branch below to view its Year 1 syllabus.
+        {t.firstYearIntro}
       </p>
 
-      <SubHeading>Branch</SubHeading>
+      <SubHeading>{t.branchHeading}</SubHeading>
       <div className="flex flex-wrap gap-2 mb-8">
-        {FIRST_YEAR_BRANCHES.map((b) => (
+        {t.branches.map((b, i) => (
           <button
-            key={b.slug}
-            onClick={() => setBranch(b.slug)}
+            key={i}
+            onClick={() => setBranch(b.program)}
             className={`px-4 py-2 rounded-full border text-sm font-semibold transition-colors ${
-              branch === b.slug
+              branch === b.program
                 ? 'bg-primary text-white border-primary'
                 : 'bg-white border-border text-foreground hover:border-primary hover:text-primary'
             }`}
@@ -952,39 +887,39 @@ function FreshmanCurriculumPanel() {
 
       {activeBranch && (
         <p className="text-muted text-[0.88rem] mb-8">
-          Showing Year 1 of the <strong className="text-foreground">{activeBranch.label}</strong> syllabus.
+          {t.showingBefore} <strong className="text-foreground">{activeBranch.label}</strong> {t.showingAfter}
         </p>
       )}
 
-      {availableRegs.length > 0 && (
+      {pdfHref && (
         <div className="mb-8 flex flex-col gap-4 rounded-xl bg-white p-5 md:p-6 shadow-card-soft border-l-[3px] border-secondary sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <div className="font-sans font-bold text-foreground text-[1rem]">
-              {activeBranch?.code} Complete Syllabus
+              {fillText(t.firstYearPdfTitle, { branch: activeBranch?.code ?? '' })}
             </div>
-            <div className="mt-0.5 text-muted text-[0.82rem]">Full 4-year programme document</div>
+            <div className="mt-0.5 text-muted text-[0.82rem]">{t.firstYearPdfMeta}</div>
           </div>
           <div className="flex flex-shrink-0 items-center gap-3">
             <a
-              href={syllabusPdfHref(branch, effectiveReg)}
+              href={pdfHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-lg border-[1.5px] border-primary px-5 py-2.5 font-sans font-bold text-[0.86rem] text-primary transition-colors hover:bg-primary/[0.06]"
             >
-              View
+              {t.view}
             </a>
             <a
-              href={syllabusPdfHref(branch, effectiveReg)}
+              href={pdfHref}
               download
               className="inline-flex items-center justify-center rounded-lg bg-secondary px-5 py-2.5 font-sans font-bold text-[0.86rem] text-white transition-colors hover:bg-secondary-pressed"
             >
-              Download
+              {t.download}
             </a>
           </div>
         </div>
       )}
 
-      <SubHeading id="syllabus-inline">Year 1 — Subject-wise Syllabus</SubHeading>
+      <SubHeading id="syllabus-inline">{t.firstYearHeading}</SubHeading>
       <div className="flex flex-wrap gap-2 mb-8">
         {regsWithData.map((r) => (
           <button
@@ -1003,25 +938,25 @@ function FreshmanCurriculumPanel() {
 
       {semesters.length === 0 ? (
         <p className="text-muted text-[0.92rem]">
-          Subject-wise data for {effectiveReg.toUpperCase()} hasn&apos;t been published yet.
+          {fillText(t.subjectsEmpty, { regulation: effectiveReg.toUpperCase() })}
         </p>
       ) : (
         <div className="space-y-10">
           {semesters.map(({ semNum, courses }) => (
             <div key={semNum}>
               <p className="font-mono text-[0.62rem] font-bold tracking-[0.18em] uppercase text-primary mb-1">
-                Year 1 · Semester {semNum}
+                {fillText(t.yearSemester, { year: 1, semester: semNum })}
               </p>
               <h4 className="font-sans font-extrabold text-foreground text-lg tracking-tight mb-4">
-                Semester {semNum}
+                {fillText(t.semesterTitle, { semester: semNum })}
               </h4>
               <div className="overflow-x-auto overflow-hidden rounded-xl border border-border bg-white">
                 <table className="w-full text-left text-[0.9rem]">
                   <thead className="bg-warm-light/50">
                     <tr>
-                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted">Code</th>
-                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted">Subject</th>
-                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted text-right">PDF</th>
+                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted">{t.codeColumn}</th>
+                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted">{t.subjectColumn}</th>
+                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted text-right">{t.pdfColumn}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1045,7 +980,7 @@ function FreshmanCurriculumPanel() {
                             rel="noopener noreferrer"
                             className="font-mono text-[0.72rem] font-bold text-primary hover:underline"
                           >
-                            View ↗
+                            {t.viewSubject}
                           </a>
                         </td>
                       </tr>
@@ -1061,70 +996,72 @@ function FreshmanCurriculumPanel() {
   );
 }
 
-function MbaCurriculumPanel() {
+function MbaCurriculumPanel({ curriculum: t }: CurriculumProps) {
   return (
     <div>
-      <PanelHeading id="syllabus-pdfs">Curriculum</PanelHeading>
+      <PanelHeading id="syllabus-pdfs">{t.heading}</PanelHeading>
 
-      <SubHeading>Syllabus</SubHeading>
+      <SubHeading>{t.mbaHeading}</SubHeading>
       <div className="flex flex-col gap-4 rounded-xl bg-white p-5 md:p-6 shadow-card-soft border-l-[3px] border-secondary transition-all hover:-translate-y-0.5 hover:shadow-card-strong sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <div className="font-sans font-bold text-foreground text-[1rem]">MBA R25 Syllabus</div>
-          <div className="mt-0.5 text-muted text-[0.82rem]">2025 regulation · Word document</div>
+          <div className="font-sans font-bold text-foreground text-[1rem]">{t.mbaTitle}</div>
+          <div className="mt-0.5 text-muted text-[0.82rem]">{t.mbaMeta}</div>
         </div>
         <a
-          href="/syllabus/mba-r25-syllabus.docx"
+          href={t.mbaFile}
           download
           className="inline-flex flex-shrink-0 items-center justify-center rounded-lg bg-secondary px-5 py-2.5 font-sans font-bold text-[0.86rem] text-white transition-colors hover:bg-secondary-pressed"
         >
-          Download
+          {t.download}
         </a>
       </div>
     </div>
   );
 }
 
-function AcademicsPanel({ d }: PanelProps) {
-  const availableRegSlugs = SYLLABUS_AVAILABLE[d.slug] ?? [];
-  const availableRegs = SYLLABUS_REGS.filter((r) => availableRegSlugs.includes(r.slug));
-  const regsForCatalog = availableRegs.length ? availableRegs : SYLLABUS_REGS;
+function AcademicsPanel({ d, ...props }: CurriculumProps & { d: Department }) {
+  const { curriculum: t, documents, syllabus } = props;
+  const { regulations } = documents;
+  const coursesOf = (regulation: string, sem: number) => syllabus[d.slug]?.[regulation]?.[sem] ?? [];
+  const availableRegs = regulations.filter((r) => pdfFor(documents, d.slug, r.slug));
+  const regsForCatalog = availableRegs.length ? availableRegs : regulations;
 
-  // Regulations that actually have per-subject data in SYLLABUS_DATA
-  const regsWithData = SYLLABUS_REGS.filter((r) =>
-    [1, 2, 3, 4, 5, 6, 7, 8].some((sem) => getSyllabusCourses(d.slug, r.slug, sem).length > 0)
+  // Regulations that actually have per-subject data
+  const regsWithData = regulations.filter((r) =>
+    [1, 2, 3, 4, 5, 6, 7, 8].some((sem) => coursesOf(r.slug, sem).length > 0)
   );
 
   const [activeReg, setActiveReg] = useState(regsWithData[0]?.slug ?? regsForCatalog[0]?.slug ?? 'r25');
 
-  if (d.slug === 'hs') return <FreshmanCurriculumPanel />;
-  if (d.slug === 'mba') return <MbaCurriculumPanel />;
+  if (d.slug === 'hs') return <FreshmanCurriculumPanel {...props} />;
+  if (d.slug === 'mba') return <MbaCurriculumPanel {...props} />;
 
   const semesters = Array.from({ length: 8 }, (_, i) => {
     const semNum = i + 1;
-    return { semNum, courses: getSyllabusCourses(d.slug, activeReg, semNum) };
+    return { semNum, courses: coursesOf(activeReg, semNum) };
   }).filter((s) => s.courses.length > 0);
 
   return (
     <div>
-      <PanelHeading id="syllabus-pdfs">Curriculum</PanelHeading>
+      <PanelHeading id="syllabus-pdfs">{t.heading}</PanelHeading>
 
       {/* ── Syllabus PDFs ── */}
-      <SubHeading>Syllabus PDFs</SubHeading>
+      <SubHeading>{t.pdfsHeading}</SubHeading>
       {availableRegs.length === 0 ? (
         <p className="text-muted leading-relaxed text-[0.92rem]">
-          Complete syllabus PDFs for this programme will be published here soon.
+          {t.pdfsEmpty}
         </p>
       ) : (
         <div className="space-y-4">
           {availableRegs.map((r) => {
-            const pdfHref = syllabusPdfHref(d.slug, r.slug);
+            const pdfHref = pdfFor(documents, d.slug, r.slug);
             return (
               <div
                 key={r.slug}
                 className="flex flex-col gap-4 rounded-xl bg-white p-5 md:p-6 shadow-card-soft border-l-[3px] border-secondary transition-all hover:-translate-y-0.5 hover:shadow-card-strong sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <div className="font-sans font-bold text-foreground text-[1rem]">{r.code} Complete Syllabus</div>
+                  <div className="font-sans font-bold text-foreground text-[1rem]">{fillText(t.completeSyllabus, { regulation: r.code })}</div>
                   <div className="mt-0.5 text-muted text-[0.82rem]">{r.label}</div>
                 </div>
                 <div className="flex flex-shrink-0 items-center gap-3">
@@ -1134,14 +1071,14 @@ function AcademicsPanel({ d }: PanelProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded-lg border-[1.5px] border-primary px-5 py-2.5 font-sans font-bold text-[0.86rem] text-primary transition-colors hover:bg-primary/[0.06]"
                   >
-                    View
+                    {t.view}
                   </a>
                   <a
                     href={pdfHref}
                     download
                     className="inline-flex items-center justify-center rounded-lg bg-secondary px-5 py-2.5 font-sans font-bold text-[0.86rem] text-white transition-colors hover:bg-secondary-pressed"
                   >
-                    Download
+                    {t.download}
                   </a>
                 </div>
               </div>
@@ -1151,7 +1088,7 @@ function AcademicsPanel({ d }: PanelProps) {
       )}
 
       {/* ── Online Course Catalog ── */}
-      <SubHeading id="catalog">Online Course Catalog</SubHeading>
+      <SubHeading id="catalog">{t.catalogHeading}</SubHeading>
       <div className="space-y-4">
         {regsForCatalog.map((r) => (
           <Link
@@ -1160,18 +1097,18 @@ function AcademicsPanel({ d }: PanelProps) {
             className="group flex items-center justify-between gap-4 rounded-xl bg-white p-5 md:p-6 shadow-card-soft border-l-[3px] border-secondary transition-all hover:-translate-y-0.5 hover:shadow-card-strong"
           >
             <div className="min-w-0">
-              <div className="font-sans font-bold text-foreground text-[1rem]">{r.code} Course Catalog</div>
-              <div className="mt-0.5 text-muted text-[0.82rem]">{r.label} · all semesters</div>
+              <div className="font-sans font-bold text-foreground text-[1rem]">{fillText(t.catalogTitle, { regulation: r.code })}</div>
+              <div className="mt-0.5 text-muted text-[0.82rem]">{fillText(t.catalogMeta, { regulation: r.label })}</div>
             </div>
             <span className="inline-flex flex-shrink-0 items-center gap-2 font-mono text-[0.76rem] font-bold text-primary transition-all group-hover:gap-3">
-              Open ↗
+              {t.catalogOpen}
             </span>
           </Link>
         ))}
       </div>
 
       {/* ── Inline Syllabus ── */}
-      <SubHeading id="syllabus-inline">Subject-wise Syllabus</SubHeading>
+      <SubHeading id="syllabus-inline">{t.subjectsHeading}</SubHeading>
 
       {/* Regulation pills */}
       <div className="flex flex-wrap gap-2 mb-8">
@@ -1192,25 +1129,25 @@ function AcademicsPanel({ d }: PanelProps) {
 
       {semesters.length === 0 ? (
         <p className="text-muted text-[0.92rem]">
-          Subject-wise data for {activeReg.toUpperCase()} hasn&apos;t been published yet.
+          {fillText(t.subjectsEmpty, { regulation: activeReg.toUpperCase() })}
         </p>
       ) : (
         <div className="space-y-10">
           {semesters.map(({ semNum, courses }) => (
             <div key={semNum}>
               <p className="font-mono text-[0.62rem] font-bold tracking-[0.18em] uppercase text-primary mb-1">
-                Year {Math.ceil(semNum / 2)} · Semester {((semNum - 1) % 2) + 1}
+                {fillText(t.yearSemester, { year: Math.ceil(semNum / 2), semester: ((semNum - 1) % 2) + 1 })}
               </p>
               <h4 className="font-sans font-extrabold text-foreground text-lg tracking-tight mb-4">
-                Semester {semNum}
+                {fillText(t.semesterTitle, { semester: semNum })}
               </h4>
               <div className="overflow-x-auto overflow-hidden rounded-xl border border-border bg-white">
                 <table className="w-full text-left text-[0.9rem]">
                   <thead className="bg-warm-light/50">
                     <tr>
-                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted">Code</th>
-                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted">Subject</th>
-                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted text-right">PDF</th>
+                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted">{t.codeColumn}</th>
+                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted">{t.subjectColumn}</th>
+                      <th className="px-4 py-3 font-mono text-[0.62rem] tracking-[0.14em] uppercase text-muted text-right">{t.pdfColumn}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1234,7 +1171,7 @@ function AcademicsPanel({ d }: PanelProps) {
                             rel="noopener noreferrer"
                             className="font-mono text-[0.72rem] font-bold text-primary hover:underline"
                           >
-                            View ↗
+                            {t.viewSubject}
                           </a>
                         </td>
                       </tr>
@@ -1254,16 +1191,10 @@ function AcademicsPanel({ d }: PanelProps) {
    Panel 5 — ACHIEVEMENTS
    ═════════════════════════════════════════════════════════ */
 
-function AchievementsPanel({ d, data }: PanelProps) {
+function AchievementsPanel({ data, t }: PublicPanelProps) {
   const [view, setView] = useState<'student' | 'faculty'>('student');
 
-  const studentItems = data.studentAchievements.length
-    ? data.studentAchievements
-    : [
-        { title: 'NBA Accreditation', desc: `${d.code} programme accredited by the National Board of Accreditation.` },
-        { title: 'Highest package',   desc: '44 LPA in 2024-25 — top quartile placements.' },
-        { title: 'Industry MoUs',     desc: 'Active partnerships with Virtusa, EPAM, Boeing, Cyient and TATA.' },
-      ];
+  const studentItems = data.studentAchievements;
 
   const facultyItems = data.publications && data.publications.length
     ? data.publications.slice(0, 4).map((p) => ({
@@ -1276,7 +1207,7 @@ function AchievementsPanel({ d, data }: PanelProps) {
 
   return (
     <div>
-      <PanelHeading id="achieve">Achievements</PanelHeading>
+      <PanelHeading id="achieve">{t.achievementsHeading}</PanelHeading>
 
       <div className="mt-6 inline-flex rounded-full bg-subtle/40 p-1 gap-1">
         {(['student', 'faculty'] as const).map((v) => (
@@ -1288,16 +1219,16 @@ function AchievementsPanel({ d, data }: PanelProps) {
               view === v ? 'bg-primary text-white shadow-card-soft' : 'text-muted hover:text-foreground'
             }`}
           >
-            {v === 'student' ? 'Student Achievements' : 'Faculty Achievements'}
+            {v === 'student' ? t.studentAchievements : t.facultyAchievements}
           </button>
         ))}
       </div>
 
       {items.length > 0 ? (
         <div className="mt-8 grid sm:grid-cols-2 gap-5 max-w-[900px]">
-          {items.map((a) => (
+          {items.map((a, i) => (
             <div
-              key={a.title}
+              key={i}
               className="rounded-xl bg-white p-6 shadow-card-soft border-l-[3px] border-primary hover:-translate-y-1 hover:shadow-card-strong transition-all"
             >
               <h4 className="font-sans font-bold text-foreground text-[0.98rem] mb-1.5">{a.title}</h4>
@@ -1307,20 +1238,20 @@ function AchievementsPanel({ d, data }: PanelProps) {
         </div>
       ) : (
         <p className="mt-8 text-muted leading-relaxed max-w-[720px]">
-          {data.publicationsNote || 'Faculty achievements for this department will be updated soon.'}
+          {data.publicationsNote || t.achievementsEmpty}
         </p>
       )}
 
-      <SubHeading id="honour">Roll of Honour</SubHeading>
+      <SubHeading id="honour">{t.honourHeading}</SubHeading>
       {data.rollOfHonour && data.rollOfHonour.length > 0 ? (
         <div className="max-w-[720px] overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="text-[0.72rem] font-sans font-extrabold tracking-[0.08em] uppercase text-muted border-b border-foreground/10">
-                <th className="py-2 pr-4">Year</th>
-                <th className="py-2 pr-4">Name</th>
-                <th className="py-2 pr-4">Achievement</th>
-                <th className="py-2">Score</th>
+                <th className="py-2 pr-4">{t.honourYear}</th>
+                <th className="py-2 pr-4">{t.honourName}</th>
+                <th className="py-2 pr-4">{t.honourAchievement}</th>
+                <th className="py-2">{t.honourScore}</th>
               </tr>
             </thead>
             <tbody>
@@ -1337,7 +1268,7 @@ function AchievementsPanel({ d, data }: PanelProps) {
         </div>
       ) : (
         <p className="text-muted leading-relaxed max-w-[720px]">
-          Student achievers, gold-medalists and university rank-holders are honoured each year.
+          {t.honourEmpty}
         </p>
       )}
     </div>
@@ -1348,7 +1279,7 @@ function AchievementsPanel({ d, data }: PanelProps) {
    Panel 5b — PUBLICATIONS AND RESEARCH
    ═════════════════════════════════════════════════════════ */
 
-function PublicationsPanel({ data }: { data: DeptData }) {
+function PublicationsPanel({ data, t }: PublicPanelProps) {
   const pubs = data.publications ?? [];
   const years = Array.from(new Set(pubs.map((p) => p.year))).sort((a, b) => Number(b) - Number(a));
   const [year, setYear] = useState<string>('all');
@@ -1356,7 +1287,7 @@ function PublicationsPanel({ data }: { data: DeptData }) {
 
   return (
     <div>
-      <PanelHeading id="pubs">Publications and Research</PanelHeading>
+      <PanelHeading id="pubs">{t.publicationsHeading}</PanelHeading>
 
       {pubs.length > 0 ? (
         <>
@@ -1368,7 +1299,7 @@ function PublicationsPanel({ data }: { data: DeptData }) {
                 year === 'all' ? 'bg-primary text-white' : 'bg-subtle/40 text-muted hover:text-foreground'
               }`}
             >
-              All
+              {t.publicationsAll}
             </button>
             {years.map((y) => (
               <button
@@ -1402,7 +1333,7 @@ function PublicationsPanel({ data }: { data: DeptData }) {
         </>
       ) : (
         <p className="mt-8 text-muted leading-relaxed max-w-[720px]">
-          {data.publicationsNote || "Faculty publications for this department are being compiled."}
+          {data.publicationsNote || t.publicationsEmpty}
         </p>
       )}
     </div>
@@ -1416,8 +1347,8 @@ function PublicationsPanel({ data }: { data: DeptData }) {
 function StatTiles({ stats }: { stats: { label: string; value: string }[] }) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-[720px]">
-      {stats.map((s) => (
-        <div key={s.label} className="rounded-xl bg-white p-5 shadow-card-soft text-center">
+      {stats.map((s, i) => (
+        <div key={i} className="rounded-xl bg-white p-5 shadow-card-soft text-center">
           <div className="font-sans font-black text-primary text-[1.5rem] leading-none">{s.value}</div>
           <div className="mt-2 text-muted text-[0.72rem] font-semibold uppercase tracking-[0.06em]">{s.label}</div>
         </div>
@@ -1426,14 +1357,14 @@ function StatTiles({ stats }: { stats: { label: string; value: string }[] }) {
   );
 }
 
-function PlacementsPanel({ data }: { data: DeptData }) {
+function PlacementsPanel({ data, t }: PublicPanelProps) {
   return (
     <div>
-      <PanelHeading id="placement-stats">Internships and Placements</PanelHeading>
+      <PanelHeading id="placement-stats">{t.placementsHeading}</PanelHeading>
 
       {data.placementStats && data.placementStats.length > 0 && (
         <>
-          <SubHeading>Placement Highlights</SubHeading>
+          <SubHeading>{t.placementHighlights}</SubHeading>
           <StatTiles stats={data.placementStats} />
           {data.placementNote && (
             <p className="mt-5 text-muted leading-relaxed max-w-[720px]">{data.placementNote}</p>
@@ -1441,7 +1372,7 @@ function PlacementsPanel({ data }: { data: DeptData }) {
         </>
       )}
 
-      <SubHeading id="intern-stats">Internships</SubHeading>
+      <SubHeading id="intern-stats">{t.internshipsHeading}</SubHeading>
       {data.internStats && data.internStats.length > 0 && <StatTiles stats={data.internStats} />}
 
       {data.internships && data.internships.length > 0 && (
@@ -1454,7 +1385,7 @@ function PlacementsPanel({ data }: { data: DeptData }) {
               <h4 className="font-sans font-bold text-foreground text-[0.95rem] mb-1">{it.company}</h4>
               <p className="text-muted text-[0.8rem] mb-2">{it.type}</p>
               <p className="text-[0.82rem] font-sans font-semibold text-secondary">
-                {it.students} Students — {it.year}
+                {fillText(t.internshipCount, { count: it.students, year: it.year })}
               </p>
             </div>
           ))}
@@ -1463,8 +1394,8 @@ function PlacementsPanel({ data }: { data: DeptData }) {
 
       {data.internList && data.internList.length > 0 && (
         <ul className="mt-6 space-y-2.5 max-w-[820px]">
-          {data.internList.map((li) => (
-            <li key={li} className="flex items-start gap-3 text-foreground/85 leading-[1.7] text-[0.92rem]">
+          {data.internList.map((li, i) => (
+            <li key={i} className="flex items-start gap-3 text-foreground/85 leading-[1.7] text-[0.92rem]">
               <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
               {li}
             </li>
@@ -1477,9 +1408,9 @@ function PlacementsPanel({ data }: { data: DeptData }) {
       )}
 
       <p className="mt-8 text-muted leading-relaxed max-w-[720px]">
-        See the full institute-wide placement performance on the{' '}
-        <Link href="/placements" className="text-primary font-semibold hover:underline">
-          Placements page
+        {t.placementsMore}{' '}
+        <Link href={t.placementsMoreUrl} className="text-primary font-semibold hover:underline">
+          {t.placementsMoreLink}
         </Link>
         .
       </p>
@@ -1491,51 +1422,36 @@ function PlacementsPanel({ data }: { data: DeptData }) {
    Panel 5d — MOUs
    ═════════════════════════════════════════════════════════ */
 
-// Well-known brand → logo path map. Any MOU whose name matches (case-insensitive,
-// startsWith) automatically gets the logo painted in the card.
-const BRAND_LOGOS: { match: RegExp; src: string; alt: string }[] = [
-  { match: /^boeing/i, src: '/images/brands/boeing.svg', alt: 'Boeing' },
-  { match: /^cyient/i, src: '/images/brands/cyient.svg', alt: 'Cyient' },
-  { match: /^epam/i,   src: '/images/brands/epam.svg',   alt: 'EPAM' },
-];
-function brandLogoFor(name: string): { src: string; alt: string } | null {
-  for (const b of BRAND_LOGOS) if (b.match.test(name.trim())) return b;
-  return null;
-}
-
-function MousPanel({ data }: { data: DeptData }) {
+function MousPanel({ data, t }: PublicPanelProps) {
   const mous = data.mous ?? [];
 
   return (
     <div>
-      <PanelHeading id="mous">MOUs</PanelHeading>
+      <PanelHeading id="mous">{t.mousHeading}</PanelHeading>
       <p className="mt-6 text-muted leading-relaxed max-w-[820px]">
-        Memorandums of Understanding with industry, research and academic organisations specific to this department.
+        {t.mousIntro}
       </p>
 
       {mous.length > 0 ? (
         <div className="mt-8 grid sm:grid-cols-2 gap-5 max-w-[900px]">
-          {mous.map((m) => {
-            const logo = m.logo
-              ? { src: m.logo, alt: m.name }
-              : brandLogoFor(m.name);
+          {mous.map((m, i) => {
             return (
               <div
-                key={m.name}
+                key={i}
                 className="group relative rounded-xl bg-white p-6 shadow-card-soft border-l-[3px] border-secondary hover:-translate-y-1 hover:shadow-card-strong transition-all overflow-hidden"
               >
                 {/* Brand logo — top-right, quiet, colored, saturates on hover */}
-                {logo && (
+                {m.logo && (
                   <div className="absolute top-4 right-4 h-8 md:h-9 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={logo.src}
-                      alt={logo.alt}
+                      src={m.logo}
+                      alt={m.name}
                       className="h-full w-auto object-contain"
                     />
                   </div>
                 )}
-                <h4 className={`font-sans font-bold text-foreground text-[0.98rem] mb-1.5 ${logo ? 'pr-24' : ''}`}>{m.name}</h4>
+                <h4 className={`font-sans font-bold text-foreground text-[0.98rem] mb-1.5 ${m.logo ? 'pr-24' : ''}`}>{m.name}</h4>
                 <p className="text-muted text-[0.88rem] leading-relaxed">{m.domain}</p>
               </div>
             );
@@ -1543,7 +1459,7 @@ function MousPanel({ data }: { data: DeptData }) {
         </div>
       ) : (
         <p className="mt-8 text-muted leading-relaxed max-w-[720px]">
-          {data.mouNote || 'MoU details for this department will be added soon.'}
+          {data.mouNote || t.mousEmpty}
         </p>
       )}
     </div>
@@ -1554,38 +1470,27 @@ function MousPanel({ data }: { data: DeptData }) {
    Panel 6 — COMMITTEES
    ═════════════════════════════════════════════════════════ */
 
-function CommitteesPanel({ data }: { data: DeptData }) {
-  const committees =
-    data.committees && data.committees.length
-      ? data.committees.map((c, i) => ({
-          id: i === 0 ? 'dac' : i === 1 ? 'pac' : 'experts',
-          name: c.name,
-          members: c.members,
-        }))
-      : [
-          { id: 'dac',     name: 'Departmental Advisory Committee (DAC)', members: undefined },
-          { id: 'pac',     name: 'Programme Advisory Committee (PAC)',    members: undefined },
-          { id: 'experts', name: 'Domain Experts',                        members: undefined },
-        ];
+function CommitteesPanel({ data, t }: PublicPanelProps) {
+  const committees = data.committees ?? [];
 
   return (
     <div>
-      <PanelHeading>Departmental Committees</PanelHeading>
+      <PanelHeading>{t.committeesHeading}</PanelHeading>
       <div className="mt-8 space-y-5">
-        {committees.map((c) => (
+        {committees.map((c, i) => (
           <div
-            key={c.id + c.name}
-            id={c.id}
+            key={i}
+            id={i === 0 ? 'dac' : i === 1 ? 'pac' : 'experts'}
             className="rounded-xl bg-white p-7 shadow-card-soft border-l-[3px] border-secondary scroll-mt-[220px]"
           >
             <div className="font-mono text-[0.7rem] font-extrabold tracking-[0.14em] uppercase text-secondary mb-2">
-              {c.id.toUpperCase()}
+              {c.tag}
             </div>
             <h3 className="font-sans font-extrabold text-foreground text-xl">{c.name}</h3>
             {c.members && c.members.length > 0 ? (
               <ul className="mt-4 space-y-2">
-                {c.members.map((m) => (
-                  <li key={m} className="flex items-start gap-3 text-foreground/85 text-[0.93rem] leading-relaxed">
+                {c.members.map((m, j) => (
+                  <li key={j} className="flex items-start gap-3 text-foreground/85 text-[0.93rem] leading-relaxed">
                     <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
                     {m}
                   </li>
@@ -1593,7 +1498,7 @@ function CommitteesPanel({ data }: { data: DeptData }) {
               </ul>
             ) : (
               <p className="mt-2 text-muted leading-relaxed">
-                Senior internal &amp; external advisors shaping departmental direction.
+                {t.committeeNote}
               </p>
             )}
           </div>

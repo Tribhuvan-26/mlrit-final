@@ -1,49 +1,16 @@
 'use client';
 
 
-import { asText } from '@/lib/content/sections';import React from 'react';
+import { resolveAssetUrl } from '@/lib/cdn/url';
+import type { INTERNAL_GOVERNANCE } from '@/lib/content/pages/about-data';
+import { asText } from '@/lib/content/values';
+import React from 'react';
 import { createPortal } from 'react-dom';
 import AboutQuickNav from '@/components/AboutQuickNav';
 import PageHeader from '@/components/PageHeader';
 import LeaderScrollStack, { LeaderStackItem } from '@/components/LeaderScrollStack';
 
-// ─── Leadership data ──────────────────────────────────────────────────────────
-// videoUrl: set to an actual local /videos/… or external URL when the asset is
-// available. Leave undefined to suppress the play button entirely — never show
-// a play button for a non-existent video.
-
-type Leader = {
-  tag: string;
-  name: string;
-  role: string;
-  img: string;
-  message: string;
-  accent: string;
-  videoUrl?: string;
-};
-
-const LEADERS: Leader[] = [
-  {
-    tag: 'Principal',
-    name: 'Dr. S.V.S. Prasad',
-    role: 'Principal, MLR Institute of Technology',
-    img: '/faculty-new/ece/ece-s-v-s-prasad.jpg',
-    message:
-      'Excellence is not an act but a habit — and at MLRIT, we cultivate that habit every single day. Through rigorous academics, industry exposure, and a culture of discipline and ambition, we prepare our students to excel in competitive environments and lead with integrity wherever their careers take them.',
-    accent: '#e85d04',
-    // videoUrl: '/videos/principal-message.mp4',
-  },
-  {
-    tag: 'Director',
-    name: 'Dr. V. Radhika Devi',
-    role: 'Director, MLR Institute of Technology',
-    img: '/images/governance/director-v-radhika-devi-hq.jpg',
-    message:
-      'At MLRIT, we are committed to nurturing not just engineers but complete human beings — individuals who are technically sound, ethically grounded, and socially responsible. Our focus on continuous learning, research, and innovation ensures that every student leaves our campus ready to make a meaningful contribution to the world.',
-    accent: '#01741f',
-    // videoUrl: '/videos/director-message.mp4',
-  },
-];
+type Leader = (typeof INTERNAL_GOVERNANCE)['leaders'][number];
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -132,7 +99,7 @@ function LeaderVideoModal({ leader, onClose }: VideoModalProps) {
         {/* Video */}
         <video
           ref={videoRef}
-          src={leader.videoUrl}
+          src={resolveAssetUrl(leader.video)}
           playsInline
           controls
           className="w-full aspect-video bg-black block"
@@ -167,7 +134,7 @@ function LeaderVideoModal({ leader, onClose }: VideoModalProps) {
 
 // ─── Leader card ──────────────────────────────────────────────────────────────
 
-function LeaderCard({ leader, index, total }: { leader: Leader; index: number; total: number }) {
+function LeaderCard({ leader, index, total, playLabel }: { leader: Leader; index: number; total: number; playLabel: string }) {
   const [videoOpen, setVideoOpen] = React.useState(false);
   const [imgHovered, setImgHovered] = React.useState(false);
 
@@ -190,12 +157,12 @@ function LeaderCard({ leader, index, total }: { leader: Leader; index: number; t
             {/* Photo — mobile anchors to the top so the full head shows, and the
                 standalone `scale` (composes with the hover transform) zooms 8%
                 so the white border baked into some source photos is cropped off. */}
-            <img
-              src={leader.img}
+            {leader.image && <img
+              src={leader.image}
               alt={leader.name}
               className="absolute inset-0 w-full h-full object-cover object-top md:object-center [scale:1.08] md:[scale:1] transition-transform duration-700 ease-out"
               style={{ transform: imgHovered ? 'scale(1.04)' : 'scale(1)' }}
-            />
+            />}
 
             {/* Bottom gradient */}
             <div
@@ -209,7 +176,7 @@ function LeaderCard({ leader, index, total }: { leader: Leader; index: number; t
             </span>
 
             {/* Play button — only shown when a real video exists */}
-            {leader.videoUrl && (
+            {leader.video && (
               <button
                 onClick={() => setVideoOpen(true)}
                 className="absolute inset-0 flex items-center justify-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -256,7 +223,7 @@ function LeaderCard({ leader, index, total }: { leader: Leader; index: number; t
               </blockquote>
 
               {/* Play text link — secondary affordance on mobile/touch */}
-              {leader.videoUrl && (
+              {leader.video && (
                 <button
                   onClick={() => setVideoOpen(true)}
                   className="mt-5 md:mt-7 inline-flex items-center gap-2.5 font-mono text-[0.72rem] font-bold tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus:outline-none focus-visible:underline"
@@ -271,7 +238,7 @@ function LeaderCard({ leader, index, total }: { leader: Leader; index: number; t
                       <path d="M1 1l6 4-6 4V1z" fill="currentColor" />
                     </svg>
                   </span>
-                  Play Message
+                  {playLabel}
                 </button>
               )}
             </div>
@@ -288,7 +255,7 @@ function LeaderCard({ leader, index, total }: { leader: Leader; index: number; t
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-export default function InternalGovernancePageView({ content }: { content: Record<string, unknown> }) {
+export default function InternalGovernancePageView({ content, d }: { content: Record<string, unknown>; d: typeof INTERNAL_GOVERNANCE }) {
   const copy = (key: string, fallback: string) => asText(content[key], fallback);
   return (
     <>
@@ -314,7 +281,7 @@ export default function InternalGovernancePageView({ content }: { content: Recor
             <h2
               className="mt-3 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2rem,3.6vw,3rem)] leading-[1.04]"
             >
-              Director &amp;{' '}
+              {d.headingLead}{' '}
               <span className="font-display italic font-medium" style={gradientText}>{copy('principal', 'Principal.')}</span>
             </h2>
             <p className="mt-3 text-muted text-[0.9rem] md:text-[1rem] leading-relaxed max-w-[520px]">{copy('thePeopleWhoLead', 'The people who lead and shape MLR Institute of Technology.')}</p>
@@ -331,9 +298,9 @@ export default function InternalGovernancePageView({ content }: { content: Recor
             baseScale={0.93}
             bottomSpace="18vh"
           >
-            {LEADERS.map((l, i) => (
-              <LeaderStackItem key={l.name}>
-                <LeaderCard leader={l} index={i} total={LEADERS.length} />
+            {d.leaders.map((l, i) => (
+              <LeaderStackItem key={i}>
+                <LeaderCard leader={l} index={i} total={d.leaders.length} playLabel={d.playLabel} />
               </LeaderStackItem>
             ))}
           </LeaderScrollStack>

@@ -7,20 +7,23 @@ import {
   useEffect,
 } from 'react';
 import { motion, useReducedMotion, type PanInfo } from 'framer-motion';
+import type { SCOPE } from '@/lib/content/pages/clubs-data-pages';
 
-// ─── Asset config ─────────────────────────────────────────────────────────────
-const MEMORIES = [
-  { src: '/images/clubs/memory/zenith-25-entrance-arch.jpg', label: 'Entrance Arch',   caption: "Zenith'25 entrance arch, decorated for SCOPE's flagship fest.", category: 'Fest',        rotation: -3,   oy: 8  },
-  { src: '/images/clubs/memory/zenith-25-registration.jpg',  label: 'Registration',    caption: 'Students registering at the Zenith\'25 help desk.',            category: 'Check-In',    rotation: 2.5,  oy: -6 },
-  { src: '/images/clubs/memory/zenith-25-auditorium.jpg',    label: 'Auditorium',      caption: "Students filling the auditorium for Zenith'25.",               category: 'Community',   rotation: -1.5, oy: 10 },
-  { src: '/images/clubs/memory/zenith-25-qa-session.jpg',    label: 'Discussion Panel', caption: "A student asking a question during a Zenith'25 panel.",       category: 'Panel',       rotation: 3,    oy: -4 },
-  { src: '/images/clubs/memory/zenith-25-hackathon-lab.jpg', label: 'Hackathon Lab',   caption: "Participants coding during the Zenith'25 hackathon.",          category: 'Hackathon',   rotation: -2,   oy: 6  },
-  { src: '/images/clubs/memory/zenith-25-lab-wide.jpg',      label: 'Lab, Wide Shot',  caption: 'A wide view of the hackathon lab in full swing.',              category: 'Hackathon',   rotation: 1.5,  oy: -10 },
-  { src: '/images/clubs/memory/zenith-25-mentor-round.jpg',  label: 'Mentor Round',    caption: "A mentor reviewing a team's project during the hackathon.",    category: 'Mentorship',  rotation: -2.5, oy: 7  },
-  { src: '/images/clubs/memory/zenith-25-speaker-qa.jpg',    label: 'Speaker Q&A',     caption: 'A student speaking into a mic during a Q&A session.',          category: 'Panel',       rotation: 2,    oy: -8 },
-  { src: '/images/clubs/memory/zenith-25-award-ceremony.jpg', label: 'Award Ceremony', caption: "Winners being congratulated on stage at Zenith'25.",           category: 'Awards',      rotation: -1,   oy: 5  },
-  { src: '/images/clubs/memory/zenith-25-group-photo.jpg',   label: 'Group Photo',     caption: "Participants posing with certificates after Zenith'25.",       category: 'Community',   rotation: 1.5,  oy: -6 },
-] as const;
+type Content = typeof SCOPE;
+
+// How each card sits on the table, repeated when there are more cards.
+const TILTS = [
+  { rotation: -3, oy: 8 },
+  { rotation: 2.5, oy: -6 },
+  { rotation: -1.5, oy: 10 },
+  { rotation: 3, oy: -4 },
+  { rotation: -2, oy: 6 },
+  { rotation: 1.5, oy: -10 },
+  { rotation: -2.5, oy: 7 },
+  { rotation: 2, oy: -8 },
+  { rotation: -1, oy: 5 },
+  { rotation: 1.5, oy: -6 },
+];
 
 // ─── DNA Carousel constants ───────────────────────────────────────────────────
 // Reference: horizontal fan, two prominent front cards, cards spread like
@@ -84,7 +87,7 @@ function PolaroidCard({
   dist,
   onClick,
 }: {
-  memory: typeof MEMORIES[number];
+  memory: Content['memories'][number] & (typeof TILTS)[number];
   dist: number;
   onClick: () => void;
 }) {
@@ -136,7 +139,7 @@ function PolaroidCard({
         <div style={{ width: '100%', aspectRatio: String(CARD_W / (CARD_W * CARD_H_RATIO)), background: '#d4cbbf', position: 'relative', overflow: 'hidden' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={memory.src}
+            src={memory.image || undefined}
             alt={memory.caption}
             className="absolute inset-0 w-full h-full object-cover"
             draggable={false}
@@ -184,8 +187,8 @@ function PolaroidCard({
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
-export default function ScopeMemoryLane() {
-  const count       = MEMORIES.length;
+export default function ScopeMemoryLane({ content }: { content: Content }) {
+  const count       = content.memories.length;
   const reduced     = useReducedMotion();
   const autoSpeed   = reduced ? 0 : AUTO_SPEED;
 
@@ -276,13 +279,13 @@ export default function ScopeMemoryLane() {
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 mb-20">
         <div className="flex items-center gap-3 mb-5">
           <span aria-hidden className="h-px w-6 bg-white/20" />
-          <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase text-white/35">Memory Lane</span>
+          <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase text-white/35">{content.memoryEyebrow}</span>
         </div>
         <h2 className="font-sans font-black text-white leading-[1.05] mb-4" style={{ fontSize: 'clamp(2.2rem, 5vw, 4.5rem)' }}>
-          Moments from Zenith
+          {content.memoryHeading}
         </h2>
         <p className="font-sans italic text-white/40" style={{ fontSize: 'clamp(1rem, 2vw, 1.4rem)' }}>
-          Every moment, a story.
+          {content.memoryIntro}
         </p>
       </div>
 
@@ -290,7 +293,7 @@ export default function ScopeMemoryLane() {
       <div
         style={{ perspective: PERSPECTIVE, perspectiveOrigin: '50% 50%' }}
         aria-live="polite"
-        aria-label={`Memory ${activeIdx + 1} of ${count}: ${MEMORIES[activeIdx].caption}`}
+        aria-label={`Memory ${activeIdx + 1} of ${count}: ${content.memories[activeIdx].caption}`}
       >
         <motion.div
           drag="x"
@@ -302,12 +305,12 @@ export default function ScopeMemoryLane() {
           className="relative flex items-center justify-center cursor-grab active:cursor-grabbing"
           style={{ height: CARD_W * CARD_H_RATIO + 80, touchAction: 'pan-y' }}
         >
-          {MEMORIES.map((memory, i) => {
+          {content.memories.map((memory, i) => {
             const dist = shortDist(i, displayPos, count);
             return (
               <PolaroidCard
-                key={memory.label}
-                memory={memory}
+                key={i}
+                memory={{ ...memory, ...TILTS[i % TILTS.length] }}
                 dist={dist}
                 onClick={() => {
                   const d = shortDist(i, displayPos, count);
@@ -323,11 +326,11 @@ export default function ScopeMemoryLane() {
       <div className="mt-16 flex flex-col items-center gap-5">
         {/* Dots */}
         <div className="flex items-center gap-2" role="tablist">
-          {MEMORIES.map((m, i) => {
+          {content.memories.map((m, i) => {
             const isA = i === activeIdx;
             return (
               <button
-                key={m.label}
+                key={i}
                 role="tab"
                 aria-selected={isA}
                 aria-label={m.label}

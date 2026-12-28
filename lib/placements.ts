@@ -1,5 +1,5 @@
-import { resolveAssetUrl } from '@/lib/cdn/url';
-import type { GalleryItem } from '@/lib/content/sections';
+import { resolveAssetUrl } from './cdn/url';
+import type { GalleryItem } from './content/values';
 
 // MLRIT placement data — authoritative source for all Placements pages.
 // Data verified against official year-specific pages on mlrit.ac.in (2026-07-30).
@@ -381,12 +381,12 @@ export const MOUS: Mou[] = [
 
 // ─── Industry Readiness programmes ───────────────────────────────────────────
 
-export interface TrainingModule {
+export type TrainingModule = {
   id: string;
   title: string;
   description: string;
   items?: string[];
-}
+};
 
 export const READINESS_MODULES: TrainingModule[] = [
   {
@@ -422,10 +422,10 @@ export const READINESS_MODULES: TrainingModule[] = [
   },
 ];
 
-export interface BranchCurriculum {
+export type BranchCurriculum = {
   branch: string;
   curriculum: string;
-}
+};
 
 export const BRANCH_CURRICULA: BranchCurriculum[] = [
   { branch: 'CSE',        curriculum: 'C & C++, Java, Data Structures, MySQL, Agile Practices, Android, Web Programming'                        },
@@ -435,7 +435,7 @@ export const BRANCH_CURRICULA: BranchCurriculum[] = [
 
 // ─── Global Certification ─────────────────────────────────────────────────────
 
-export interface Certification {
+export type Certification = {
   id: string;
   name: string;
   issuer: string;
@@ -443,7 +443,7 @@ export interface Certification {
   skills?: string[];
   studentsCount?: string;
   logoSrc?: string;
-}
+};
 
 export const CERTIFICATIONS: Certification[] = [
   {
@@ -530,12 +530,12 @@ export const PLACEMENT_CONTACTS: PlacementContact[] = [
 
 // ─── Drives gallery ───────────────────────────────────────────────────────────
 
-interface DrivePhoto {
+type DrivePhoto = {
   id: string;
   src: string;
   alt: string;
   caption: string;
-}
+};
 
 export const DRIVES: DrivePhoto[] = [
   {
@@ -572,10 +572,10 @@ export const DRIVES: DrivePhoto[] = [
 
 // ─── Navigation config (single source of truth) ──────────────────────────────
 
-export interface PlacementsNavItem {
+export type PlacementsNavItem = {
   label: string;
   href: string;
-}
+};
 
 export const PLACEMENTS_NAV: PlacementsNavItem[] = [
   { label: 'Overview',             href: '/placements/overview'             },

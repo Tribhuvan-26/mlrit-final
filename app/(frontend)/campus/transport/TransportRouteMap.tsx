@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { BusRoute } from '@/lib/transport-routes';
+import type { TRANSPORT } from '@/lib/content/pages/campus-data';
+import type { Route } from './TransportRoutes';
 import { ROUTE_PATHS, STOP_POINTS, CAMPUS } from '@/lib/transport-geo';
 import { Locate, Compass, Map as MapIcon, Play, Pause, RotateCcw } from 'lucide-react';
 
@@ -139,7 +140,7 @@ interface GeoCache {
   bounds:  [[number,number],[number,number]];
 }
 
-function buildGeo(route: BusRoute): GeoCache | null {
+function buildGeo(route: Route): GeoCache | null {
   const coords = getCoords(route.routeNumber);
   if (coords.length < 2) return null;
 
@@ -174,7 +175,7 @@ function buildGeo(route: BusRoute): GeoCache | null {
 /* ═══════════════════════════════════════════════════════════════════════
    COMPONENT
    ═══════════════════════════════════════════════════════════════════════ */
-export default function TransportRouteMap({ route }: { route: BusRoute }) {
+export default function TransportRouteMap({ route, d }: { route: Route; d: typeof TRANSPORT }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef       = useRef<import('maplibre-gl').Map | null>(null);
   const busRef       = useRef<import('@/lib/busLayer').BusLayerHandle | null>(null);
@@ -205,8 +206,9 @@ export default function TransportRouteMap({ route }: { route: BusRoute }) {
     let cancelled = false;
 
     /* Build geometry synchronously — pure math, no external deps */
-    const geo = buildGeo(route);
-    if (!geo) { setErrored(true); return; }
+    const built = buildGeo(route);
+    if (!built) { setErrored(true); return; }
+    const geo: GeoCache = built; // hoisted initMap() below loses the null check
     geoRef.current = geo;
 
     async function initMap() {
@@ -548,7 +550,7 @@ export default function TransportRouteMap({ route }: { route: BusRoute }) {
     : 0;
   const isFirst   = currentStopIdx === 0 && progress < 0.01;
   const isLast    = progress >= 1;
-  const stopLabel = isLast ? 'Arrived' : isFirst ? 'Starts at' : 'Passed';
+  const stopLabel = isLast ? d.mapArrived : isFirst ? d.mapStartsAt : d.mapPassed;
   const stopName  = route.stops[currentStopIdx] ?? route.stops[0];
 
   const getStatus = (i: number): 'passed' | 'current' | 'upcoming' => {
@@ -573,7 +575,7 @@ export default function TransportRouteMap({ route }: { route: BusRoute }) {
 
         {errored && (
           <div className="absolute inset-0 flex items-center justify-center bg-[#f8fafc] text-sm text-[#64748b]">
-            Map unavailable for this route.
+            {d.mapUnavailable}
           </div>
         )}
 
@@ -590,7 +592,7 @@ export default function TransportRouteMap({ route }: { route: BusRoute }) {
         {/* camera pill */}
         {loaded && (
           <div className="pointer-events-auto absolute left-3 top-3 z-10 flex overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-sm">
-            {([['follow','Follow',Locate],['free','Free',Compass],['overview','Overview',MapIcon]] as const).map(
+            {([['follow',d.mapFollow,Locate],['free',d.mapFree,Compass],['overview',d.mapOverview,MapIcon]] as const).map(
               ([mode, label, Icon], mi) => (
                 <button key={mode} type="button" onClick={() => switchCamera(mode)}
                   className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold transition ${mi > 0 ? 'border-l border-[#e5e7eb]' : ''} ${camera === mode ? 'bg-[#ea580c] text-white' : 'text-[#64748b] hover:bg-[#f1f5f9]'}`}>
@@ -641,7 +643,7 @@ export default function TransportRouteMap({ route }: { route: BusRoute }) {
                   {name}
                 </span>
                 {st === 'current' && (
-                  <span className="ml-auto shrink-0 text-[10px] font-bold uppercase tracking-wider text-[#c2410c]">Now</span>
+                  <span className="ml-auto shrink-0 text-[10px] font-bold uppercase tracking-wider text-[#c2410c]">{d.mapNow}</span>
                 )}
               </button>
             </li>

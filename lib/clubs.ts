@@ -55,7 +55,8 @@ export interface Club {
   id: string;
   name: string;
   shortName: string;
-  category: ClubCategory;
+  /** One of ClubCategory for the bundled clubs; free text for clubs edited in the admin. */
+  category: string;
   description: string;
   /** Path relative to /public */
   image: string;
@@ -90,13 +91,23 @@ export const CLUB_CATEGORIES: ClubCategory[] = [
   'Society',
 ];
 
-export const CATEGORY_ACCENT: Record<ClubCategory, string> = {
+const CATEGORY_ACCENT: Record<string, string> = {
   Technical:        '#01741f',
   Department:       '#1e3a5f',
   Cultural:         '#b45309',
   'Social Service': '#0369a1',
   Society:          '#6b3fa0',
 };
+
+export const categoryAccent = (category: string) => CATEGORY_ACCENT[category] ?? '#01741f';
+
+/** Backdrops for events without poster artwork, used in turn. */
+export const POSTER_GRADIENTS = [
+  'linear-gradient(155deg, #023d10 0%, #01741f 55%, #0a3d1f 100%)',
+  'linear-gradient(155deg, #0b1f3d 0%, #1e3a5f 55%, #14294a 100%)',
+  'linear-gradient(155deg, #3a1503 0%, #b45309 55%, #7a3706 100%)',
+  'linear-gradient(155deg, #1a0b3d 0%, #6b3fa0 55%, #3a1f5f 100%)',
+];
 
 export const CLUBS: Club[] = [
   // ─── Technical ────────────────────────────────────────────────────────────
@@ -1093,13 +1104,3 @@ export const CLUBS: Club[] = [
     ],
   },
 ];
-
-export function getClubById(id: string): Club | undefined {
-  return CLUBS.find((c) => c.id === id);
-}
-
-/** Only clubs with a designed /campus/clubs/[id] detail page are statically generated. */
-export function getAllClubIds(): string[] {
-  return CLUBS.filter((c) => c.hasDetailPage).map((c) => c.id);
-}
-

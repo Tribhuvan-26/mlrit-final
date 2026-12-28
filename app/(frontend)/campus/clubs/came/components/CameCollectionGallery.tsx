@@ -1,84 +1,24 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import type { CAME } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof CAME;
 
 const VANTA      = '#0a0705';
 const FROST      = '#f2f5f7';
 const PARALLAX   = 9;     // image travels 0% → -9% vertically across the section
 const FADE_START = 0.65;  // bar starts fading at 65% through each section
 
-interface CollectionItem {
-  id:       string;
-  number:   string;
-  label:    string;
-  count:    string;
-  quote:    string;
-  video?:   string;
-  poster?:  string;
-  src?:     string;
-  gradient: string;
-}
-
-const ITEMS: CollectionItem[] = [
-  {
-    id:       'came',
-    number:   '01',
-    label:    'Hellenic',
-    count:    'Signature Event',
-    quote:    "High-energy campus event\nwith live music, skits,\nand Band Echo.",
-    video:    '/videos/came.mp4',
-    gradient: 'linear-gradient(155deg,#023d10 0%,#01741f 55%,#0a3d1f 100%)',
-  },
-  {
-    id:       'traditional',
-    number:   '02',
-    label:    'Traditional Day',
-    count:    'Cultural Event',
-    quote:    "Traditional attire from\nevery state — performances\nand cultural showcases.",
-    video:    '/videos/traditionalday.mp4',
-    src:      '/images/clubs/events/web/came-traditional-day-web.jpg',
-    gradient: 'linear-gradient(155deg,#3a1a00 0%,#c2410c 55%,#3a1a00 100%)',
-  },
-  {
-    id:       'annual',
-    number:   '03',
-    label:    'Annual Day',
-    count:    'Institution Event',
-    quote:    "MLRIT's flagship annual\ncelebration of student\nachievement and culture.",
-    video:    '/videos/came-hero.mp4',
-    src:      '/images/clubs/events/web/came-annual-day-web.jpg',
-    gradient: 'linear-gradient(155deg,#2d1a00 0%,#92400e 55%,#451a03 100%)',
-  },
-  {
-    id:       'ecstacy',
-    number:   '04',
-    label:    'Ecstacy',
-    count:    'Concert Night',
-    quote:    "Live performances by\nartists invited from\noutside the institution.",
-    src:      '/images/clubs/events/web/came-ecstacy-web.jpg',
-    gradient: 'linear-gradient(155deg,#0b1f3d 0%,#1e3a5f 55%,#14294a 100%)',
-  },
-  {
-    id:       'navrat',
-    number:   '05',
-    label:    'Navrat Naveli',
-    count:    'Cultural Fest',
-    quote:    "Bathukamma, Garba,\ntraditional rituals and\nprize distribution.",
-    src:      '/images/clubs/events/web/came-navrat-naveli-web.jpg',
-    gradient: 'linear-gradient(155deg,#3a1503 0%,#b45309 55%,#7a3706 100%)',
-  },
-  {
-    id:       'graduation',
-    number:   '06',
-    label:    'Graduation Day',
-    count:    'Ceremonial',
-    quote:    "Procession, lamp lighting,\ngold medals, and\ncultural performances.",
-    src:      '/images/clubs/events/web/came-graduation-web.jpg',
-    gradient: 'linear-gradient(155deg,#1a0b3d 0%,#6b3fa0 55%,#3a1f5f 100%)',
-  },
+// One backdrop per item, repeated when there are more items than backdrops.
+const GRADIENTS = [
+  'linear-gradient(155deg,#023d10 0%,#01741f 55%,#0a3d1f 100%)',
+  'linear-gradient(155deg,#3a1a00 0%,#c2410c 55%,#3a1a00 100%)',
+  'linear-gradient(155deg,#2d1a00 0%,#92400e 55%,#451a03 100%)',
+  'linear-gradient(155deg,#0b1f3d 0%,#1e3a5f 55%,#14294a 100%)',
+  'linear-gradient(155deg,#3a1503 0%,#b45309 55%,#7a3706 100%)',
+  'linear-gradient(155deg,#1a0b3d 0%,#6b3fa0 55%,#3a1f5f 100%)',
 ];
-
-const TOTAL = ITEMS.length;
 
 type LenisScrollArg = { scroll: number };
 type LenisInstance  = {
@@ -86,7 +26,9 @@ type LenisInstance  = {
   off: (event: string, cb: (s: LenisScrollArg) => void) => void;
 };
 
-export default function CameCollectionGallery() {
+export default function CameCollectionGallery({ content }: { content: Content }) {
+  const items = content.collection;
+  const total = items.length;
   const containerRef = useRef<HTMLDivElement>(null);
   // Refs to the animated elements inside each section
   const mediaRefs    = useRef<(HTMLElement | null)[]>([]);
@@ -95,7 +37,7 @@ export default function CameCollectionGallery() {
   const leftColRefs  = useRef<(HTMLDivElement | null)[]>([]);
 
   // 2-second dwell before video plays; cancelled on section change
-  const dwellTimers = useRef<(ReturnType<typeof setTimeout> | null)[]>(Array(TOTAL).fill(null));
+  const dwellTimers = useRef<(ReturnType<typeof setTimeout> | null)[]>(Array(total).fill(null));
   const lastActive  = useRef(-1);
 
   useEffect(() => {
@@ -123,7 +65,7 @@ export default function CameCollectionGallery() {
       const top      = container!.offsetTop;
       const height   = container!.offsetHeight;
       const progress = Math.max(0, Math.min(1, (scroll - top) / height));
-      const activeIdx = Math.min(TOTAL - 1, Math.floor(progress * TOTAL));
+      const activeIdx = Math.min(total - 1, Math.floor(progress * total));
 
       // Section change → video dwell logic
       if (activeIdx !== lastActive.current) {
@@ -132,14 +74,14 @@ export default function CameCollectionGallery() {
         startDwell(activeIdx);
       }
 
-      for (let i = 0; i < TOTAL; i++) {
+      for (let i = 0; i < total; i++) {
         const media = mediaRefs.current[i];
         const bar   = barRefs.current[i];
         const label = labelRefs.current[i];
         if (!media || !bar || !label) continue;
 
         // sectionProgress 0→1 for this section
-        const sp = Math.max(0, Math.min(1, progress * TOTAL - i));
+        const sp = Math.max(0, Math.min(1, progress * total - i));
 
         // Parallax: image/video goes 0% → -PARALLAX% linearly
         const yPct = -(sp * PARALLAX);
@@ -177,7 +119,7 @@ export default function CameCollectionGallery() {
       window.removeEventListener('scroll', handleNative);
       dwellTimers.current.forEach(t => t && clearTimeout(t));
     };
-  }, []);
+  }, [total]);
 
   return (
     <>
@@ -185,13 +127,13 @@ export default function CameCollectionGallery() {
       <div className="relative z-10 border-t border-white/10">
         <div className="px-6 pb-16 pt-24 sm:px-10 sm:pt-32">
           <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/30">
-            02
+            {content.collectionNumber}
           </span>
           <h2
             className="mt-2 font-semibold leading-none tracking-[-0.035em] text-white"
             style={{ fontSize: 'clamp(2rem,5vw,3.75rem)' }}
           >
-            Collection
+            {content.collectionHeading}
           </h2>
         </div>
       </div>
@@ -200,11 +142,11 @@ export default function CameCollectionGallery() {
       <div
         ref={containerRef}
         className="relative z-10"
-        style={{ height: `${TOTAL * 100}svh` }}
+        style={{ height: `${total * 100}svh` }}
       >
-        {ITEMS.map((item, i) => (
+        {items.map((item, i) => (
           <section
-            key={item.id}
+            key={i}
             className="sticky top-0 h-svh overflow-hidden"
             style={{ backgroundColor: VANTA }}
             aria-label={item.label}
@@ -213,7 +155,7 @@ export default function CameCollectionGallery() {
             {item.video ? (
               <video
                 ref={el => { mediaRefs.current[i] = el; }}
-                poster={item.poster ?? item.src}
+                poster={item.image || undefined}
                 muted
                 loop
                 playsInline
@@ -223,11 +165,11 @@ export default function CameCollectionGallery() {
               >
                 <source src={item.video} type="video/mp4" />
               </video>
-            ) : item.src ? (
+            ) : item.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 ref={el => { mediaRefs.current[i] = el; }}
-                src={item.src}
+                src={item.image}
                 alt={item.label}
                 className="absolute inset-0 size-full object-cover"
                 style={{ transform: 'translate3d(0px,0%,0px)', scale: '1.18', willChange: 'transform' }}
@@ -238,7 +180,7 @@ export default function CameCollectionGallery() {
               <div
                 ref={el => { mediaRefs.current[i] = el; }}
                 className="absolute inset-0"
-                style={{ background: item.gradient, transform: 'translate3d(0px,0%,0px)', scale: '1.18', willChange: 'transform' }}
+                style={{ background: GRADIENTS[i % GRADIENTS.length], transform: 'translate3d(0px,0%,0px)', scale: '1.18', willChange: 'transform' }}
               />
             )}
 
@@ -259,7 +201,7 @@ export default function CameCollectionGallery() {
                 {/* Static: number + quote */}
                 <div ref={el => { leftColRefs.current[i] = el; }} className="shrink-0 pl-6 sm:pl-10">
                   <p className="font-mono text-xs tabular-nums" style={{ color: `${VANTA}72` }}>
-                    {item.number}
+                    {String(i + 1).padStart(2, '0')}
                   </p>
                   <p className="mt-5 whitespace-pre-line font-mono text-[0.7rem] uppercase leading-[1.7] tracking-[0.06em]">
                     {item.quote}
@@ -293,7 +235,7 @@ export default function CameCollectionGallery() {
               className="absolute bottom-8 right-6 sm:right-10 font-mono text-[0.66rem] uppercase tracking-[0.2em]"
               style={{ color: `${FROST}99` }}
             >
-              {item.number} / {String(TOTAL).padStart(2, '0')}
+              {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </p>
           </section>
         ))}

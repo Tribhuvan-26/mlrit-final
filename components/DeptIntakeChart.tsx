@@ -57,10 +57,14 @@ function buildRibbonPoints(
 
 export default function DeptIntakeChart({
   data,
-  tagline = 'Growing Stronger Every Year',
+  title,
+  tagline,
+  unit,
 }: {
   data: IntakeYear[];
-  tagline?: string;
+  title: string;
+  tagline: string;
+  unit: string;
 }) {
   if (!data.length) return null;
 
@@ -81,7 +85,7 @@ export default function DeptIntakeChart({
     const { x0, x1, topY, h } = barGeom[i];
     const color = BAR_COLORS[i % BAR_COLORS.length];
     const points = `${x0},${BASELINE} ${x1},${BASELINE} ${x1},${topY - SLANT / 2} ${x0},${topY + SLANT / 2}`;
-    const label = `${d.students} STUDENTS`;
+    const label = `${d.students} ${unit}`;
     const fontSize = Math.max(9, Math.min(barW * 0.46, (h - 20) / (label.length * 0.62)));
     return { color, points, label, fontSize, cx: (x0 + x1) / 2, cy: BASELINE - h / 2, year: d.year };
   });
@@ -133,7 +137,7 @@ export default function DeptIntakeChart({
               fill="var(--muted)"
               className="font-mono uppercase"
             >
-              Year-Wise Student Intake
+              {title}
             </text>
 
             <polygon points={ribbonPoints} fill="#ecdec1" stroke="#d4c5a8" strokeWidth={1.5} />

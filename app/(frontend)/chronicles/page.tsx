@@ -1,18 +1,14 @@
 import type { Metadata } from 'next';
-import {
-  type Story,
-  MOST_READ,
-  IN_BRIEF,
-  PHOTO_ESSAY,
-  NEWSLETTERS,
-} from '@/lib/chronicles';
+import type { Story } from '@/lib/chronicles';
 import { getLiveNews, getArchivedNews, formatNewsDate } from '@/lib/newsApi';
 import { buildLeadStory, buildRecentStories, buildTierStories, buildArchiveStories, LIVE_FEED_SIZE } from '@/lib/frontPage';
 import ChroniclesQuickNav from '@/components/ChroniclesQuickNav';
 import ChroniclesTicker from '@/components/ChroniclesTicker';
 import ArticleImage from '@/components/ArticleImage';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
+import { getPageData } from '@/lib/content/page-data';
+import { CHRONICLES } from '@/lib/content/pages/examinations-data-chronicles';
 
 export const metadata: Metadata = {
   title: 'MLRIT Chronicles — The campus broadsheet',
@@ -43,18 +39,22 @@ export default async function ChroniclesPage() {
   const row = await getSection('chronicles', 'overview').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('chronicles/overview', CHRONICLES);
   const [liveNewsFeed, archivedNewsFeed] = await Promise.all([
     getLiveNews(LIVE_FEED_SIZE),
     getArchivedNews(),
   ]);
   const liveWireTicker = liveNewsFeed.slice(0, 6);
-  const { story: LEAD, body: LEAD_BODY } = buildLeadStory(liveNewsFeed);
-  const RECENT_STORIES = buildRecentStories(liveNewsFeed);
-  const TIER_STORIES = buildTierStories(liveNewsFeed);
-  const ARCHIVE_STORIES = buildArchiveStories(archivedNewsFeed);
+  const { story: LEAD, body: LEAD_BODY } = buildLeadStory(liveNewsFeed, {
+    story: { section: d.leadSection, title: d.leadTitle, dek: d.leadSummary, href: d.leadLink, img: d.leadImage, meta: d.leadByline },
+    body: d.leadBody,
+  });
+  const RECENT_STORIES = buildRecentStories(liveNewsFeed, d.recentStories);
+  const TIER_STORIES = buildTierStories(liveNewsFeed, d.issueStories);
+  const ARCHIVE_STORIES = buildArchiveStories(archivedNewsFeed, d.archiveStories);
   const EDITION_DATE = editionDate();
 
-  const tickerItems = liveNewsFeed.length ? liveNewsFeed.map((n) => n.title) : IN_BRIEF.map((b) => b.body);
+  const tickerItems = liveNewsFeed.length ? liveNewsFeed.map((n) => n.title) : d.briefItems.map((b) => b.body);
 
   return (
     <div className="bg-white text-black">
@@ -80,7 +80,7 @@ export default async function ChroniclesPage() {
         <div className="max-w-[1200px] mx-auto px-4 text-center py-6 md:py-9">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/legacy/mlrit-logo-450.png"
+            src={d.logo}
             alt="MLR Institute of Technology"
             width={450}
             height={112}
@@ -92,9 +92,9 @@ export default async function ChroniclesPage() {
         </div>
       </header>
 
-      <ChroniclesTicker items={tickerItems} />
+      <ChroniclesTicker label={d.tickerLabel} items={tickerItems} />
 
-      <ChroniclesQuickNav />
+      <ChroniclesQuickNav items={d.menu} />
 
       <main className="max-w-[1200px] mx-auto px-4">
 
@@ -144,28 +144,25 @@ export default async function ChroniclesPage() {
             <section id="brief" className="scroll-mt-32">
               <RailHead label={copy('inBrief', 'In Brief')} meta={copy('today', 'Today')} />
               <ul className="list-none p-0 m-0">
-                {IN_BRIEF.map((b, i) => (
+                {d.briefItems.map((b, i) => (
                   <li
                     key={i}
                     className={`py-2.5 grid grid-cols-[48px_1fr] gap-3 items-baseline ${
-                      i < IN_BRIEF.length - 1 ? 'border-b border-black/15' : ''
+                      i < d.briefItems.length - 1 ? 'border-b border-black/15' : ''
                     }`}
                   >
                     <span className="font-mono uppercase tracking-[0.15em] text-[0.6rem] text-black/70">{b.date}</span>
-                    <span
-                      className="font-display text-sm leading-snug"
-                      dangerouslySetInnerHTML={{ __html: b.body.replace(/^([^—]+?)\s—/, '<strong class="font-bold">$1</strong> —') }}
-                    />
+                    <span className="font-display text-sm leading-snug"><BriefText text={b.body} /></span>
                   </li>
                 ))}
               </ul>
             </section>
 
             <section>
-              <RailHead label={copy('liveWire', 'Live Wire')} meta={liveWireTicker.length ? 'Auto-updated' : 'Warming up'} />
+              <RailHead label={copy('liveWire', 'Live Wire')} meta={liveWireTicker.length ? d.liveStatus : d.liveEmptyStatus} />
               {liveWireTicker.length === 0 ? (
                 <p className="font-display text-sm leading-snug text-black/70">
-                  No live items yet — the scraper hasn&apos;t run, or the news service isn&apos;t reachable.
+                  {d.liveEmptyText}
                 </p>
               ) : (
                 <div className="flex flex-col">
@@ -196,7 +193,7 @@ export default async function ChroniclesPage() {
                 <div className="flex-1 border-t border-black/30" />
               </div>
               <ol className="space-y-4 list-none p-0 m-0">
-                {MOST_READ.map((s, i) => (
+                {d.mostReadStories.map((s, i) => (
                   <li key={i}>
                     <a href={s.href} target="_blank" rel="noopener" className="flex items-start gap-3.5 group">
                       <span className="font-mono font-black text-3xl leading-none text-primary/80 group-hover:text-primary transition-colors shrink-0">
@@ -220,7 +217,7 @@ export default async function ChroniclesPage() {
 
         {/* RECENT STORIES */}
         <section id="recent" className="border-b-2 border-black scroll-mt-32">
-          <SectionHead title="Recent Stories" />
+          <SectionHead title={d.recentHeading} />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0 pb-5 md:pb-8">
             {RECENT_STORIES.map((s, i) => (
               <div
@@ -251,26 +248,28 @@ export default async function ChroniclesPage() {
         </section>
 
         {/* MORE FROM THIS ISSUE */}
-        <StoryGrid id="issue" title="More From This Issue" stories={TIER_STORIES} />
+        <StoryGrid id="issue" title={d.issueHeading} stories={TIER_STORIES} />
 
         {/* PHOTO ESSAY */}
         <section id="photo-essay" className="border-b-2 border-black scroll-mt-32">
-          <SectionHead title="Photo Essay" trail={copy('twelveMonthsOneCampus', 'Twelve months, one campus')} />
+          <SectionHead title={d.photoHeading} trail={copy('twelveMonthsOneCampus', 'Twelve months, one campus')} />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0 pb-5 md:pb-8">
-            {PHOTO_ESSAY.map((p, i) => (
+            {d.photoEssay.map((p, i) => (
               <div
                 key={i}
                 className={`pb-6 md:pb-0 md:px-4 first:md:pl-0 last:md:pr-0 ${
-                  i < PHOTO_ESSAY.length - 1 ? 'md:border-r md:border-black/15' : ''
+                  i < d.photoEssay.length - 1 ? 'md:border-r md:border-black/15' : ''
                 }`}
               >
                 <a href={p.href} target="_blank" rel="noopener" className="flex flex-col h-full group">
-                  <ArticleImage
-                    src={p.img}
-                    alt={p.title}
-                    wrapperClassName="overflow-hidden mb-3"
-                    className="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                  />
+                  {p.img && (
+                    <ArticleImage
+                      src={p.img}
+                      alt={p.title}
+                      wrapperClassName="overflow-hidden mb-3"
+                      className="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                    />
+                  )}
                   <h4 className="font-display font-bold text-lg leading-[1.15] mb-1.5 group-hover:underline underline-offset-2">
                     {p.title}
                   </h4>
@@ -282,26 +281,26 @@ export default async function ChroniclesPage() {
         </section>
 
         {/* ARCHIVE — auto-populated as items roll out of the current issue */}
-        <StoryGrid id="archive" title="From The Archives" trail={copy('olderStories', 'Older stories')} stories={ARCHIVE_STORIES} />
+        <StoryGrid id="archive" title={d.archiveHeading} trail={copy('olderStories', 'Older stories')} stories={ARCHIVE_STORIES} />
 
         {/* NEWSLETTERS */}
         <section id="newsletters" className="border-b-2 border-black scroll-mt-32 pb-8">
-          <SectionHead title="Newsletters" trail="PDF EDITIONS" />
+          <SectionHead title={d.newslettersHeading} trail={d.newslettersNote} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {NEWSLETTERS.map((n) => (
+            {d.newsletters.map((n, i) => (
               <a
-                key={n.href}
-                href={n.href}
+                key={i}
+                href={n.pdf}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex flex-col justify-between border-2 border-black p-5 hover:bg-black hover:text-white transition-colors duration-200"
               >
                 <span className="font-mono uppercase tracking-[0.15em] text-[0.6rem] text-black/50 group-hover:text-white/60 mb-3">
-                  MLRIT NEWSLETTER
+                  {d.newsletterKicker}
                 </span>
                 <p className="font-display font-bold text-xl leading-tight mb-4">{n.label}</p>
                 <span className="font-mono uppercase tracking-[0.15em] text-[0.65rem] text-primary group-hover:text-white border-b border-primary group-hover:border-white pb-0.5 self-start">
-                  Download PDF ↓
+                  {d.newsletterButton}
                 </span>
               </a>
             ))}
@@ -310,6 +309,12 @@ export default async function ChroniclesPage() {
       </main>
     </div>
   );
+}
+
+/** Bold up to the first dash. */
+function BriefText({ text }: { text: string }) {
+  const lead = text.match(/^([^—]+?)\s—/);
+  return lead ? <><strong className="font-bold">{lead[1]}</strong> —{text.slice(lead[0].length)}</> : <>{text}</>;
 }
 
 function RailHead({ label, meta }: { label: string; meta: string }) {

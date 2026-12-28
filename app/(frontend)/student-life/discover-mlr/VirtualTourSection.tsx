@@ -2,15 +2,11 @@
 
 import { useState, useCallback, useRef, useEffect, useId } from 'react';
 import { Maximize2, Minimize2, RotateCcw, MapPin } from 'lucide-react';
-import {
-  VIRTUAL_TOUR_CATEGORIES,
-  VIRTUAL_TOUR_LOCATIONS,
-  getLocationsByCategory,
-  getDefaultLocation,
-  type VirtualTourCategory,
-  type VirtualTourLocation,
-} from '@/lib/virtual-tour-data';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { DISCOVER_MLR } from '@/lib/content/pages/student-life-data';
+
+type Data = typeof DISCOVER_MLR;
+type TourLocation = Data['locations'][number];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -26,12 +22,14 @@ function useAnnouncer() {
 
 // ── Single iframe stage ───────────────────────────────────────────────────────
 function TourStage({
+  d,
   location,
   onLoad,
   onError,
   status,
 }: {
-  location: VirtualTourLocation;
+  d: Data;
+  location: TourLocation;
   onLoad: () => void;
   onError: () => void;
   status: 'loading' | 'ready' | 'error';
@@ -51,7 +49,7 @@ function TourStage({
           >
             <div className="w-10 h-10 rounded-full border-2 border-primary/30 border-t-primary animate-spin" />
             <span className="font-mono text-[0.65rem] tracking-[0.16em] uppercase text-muted">
-              Loading tour…
+              {d.loadingText}
             </span>
           </motion.div>
         )}
@@ -71,19 +69,19 @@ function TourStage({
             <RotateCcw className="w-8 h-8 text-muted" aria-hidden="true" />
             <div>
               <p className="font-sans font-semibold text-foreground text-[0.95rem]">
-                Tour unavailable
+                {d.errorTitle}
               </p>
               <p className="mt-1 text-muted text-[0.82rem] leading-relaxed max-w-xs">
-                This 360° view could not be loaded. Please try visiting{' '}
+                {d.errorText}{' '}
                 <a
-                  href="/old/virtual-tour"
+                  href={d.errorLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary underline underline-offset-2"
                 >
-                  the official tour page
+                  {d.errorLinkLabel}
                 </a>{' '}
-                directly.
+                {d.errorTextEnd}
               </p>
             </div>
           </motion.div>
@@ -92,10 +90,9 @@ function TourStage({
 
       {/* Iframe — always mounted to fire onLoad/onError */}
       <iframe
-        key={location.id}
-        src={location.embedUrl}
+        src={location.embedUrl || undefined}
         title={location.iframeTitle}
-        allowFullScreen={location.allowFullScreen}
+        allowFullScreen
         allow="fullscreen"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
@@ -109,64 +106,55 @@ function TourStage({
 }
 
 // ── Main export ───────────────────────────────────────────────────────────────
-export default function VirtualTourSection() {
-  const [activeCategory, setActiveCategory] = useState<VirtualTourCategory>('campus');
-  const [activeLocation, setActiveLocation] = useState<VirtualTourLocation>(
-    getDefaultLocation('campus')
-  );
+export default function VirtualTourSection({ d }: { d: Data }) {
+  const tabs = [...new Set(d.locations.map((l) => l.tab))];
+  const [activeTab, setActiveTab] = useState(tabs[0]);
+  // Position in d.locations: two locations may share a title.
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeLocation: TourLocation | undefined = d.locations[activeIndex];
   const [iframeStatus, setIframeStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const { msg: ariaMsg, announce } = useAnnouncer();
   const catTabsId = useId();
 
-  // Locations for active category
-  const locations = getLocationsByCategory(activeCategory);
-
   // Switch category
   const handleCategoryChange = useCallback(
-    (cat: VirtualTourCategory) => {
-      setActiveCategory(cat);
-      const def = getDefaultLocation(cat);
-      setActiveLocation(def);
+    (tab: string) => {
+      setActiveTab(tab);
+      const first = d.locations.findIndex((l) => l.tab === tab);
+      setActiveIndex(first);
       setIframeStatus('loading');
-      const label = VIRTUAL_TOUR_CATEGORIES.find((c) => c.id === cat)?.label ?? cat;
-      announce(`Switched to ${label} tour. Showing ${def.title}.`);
+      announce(`Switched to ${tab} tour. Showing ${d.locations[first].title}.`);
     },
-    [announce]
+    [announce, d.locations]
   );
 
   // Switch location
   const handleLocationChange = useCallback(
-    (loc: VirtualTourLocation) => {
-      if (loc.id === activeLocation.id) return;
-      setActiveLocation(loc);
+    (index: number) => {
+      if (index === activeIndex) return;
+      setActiveIndex(index);
       setIframeStatus('loading');
-      announce(`Loading 360° view of ${loc.title}.`);
+      announce(`Loading 360° view of ${d.locations[index].title}.`);
     },
-    [activeLocation.id, announce]
+    [activeIndex, announce, d.locations]
   );
 
   // Category keyboard navigation (arrow keys)
-  const handleCategoryKeyDown = useCallback(
-    (e: React.KeyboardEvent, idx: number) => {
-      const len = VIRTUAL_TOUR_CATEGORIES.length;
-      let next = -1;
-      if (e.key === 'ArrowRight') next = (idx + 1) % len;
-      if (e.key === 'ArrowLeft') next = (idx - 1 + len) % len;
-      if (e.key === 'Home') next = 0;
-      if (e.key === 'End') next = len - 1;
-      if (next >= 0) {
-        e.preventDefault();
-        const tabs = document.querySelectorAll<HTMLButtonElement>(
-          `[data-cat-tab]`
-        );
-        tabs[next]?.focus();
-        handleCategoryChange(VIRTUAL_TOUR_CATEGORIES[next].id);
-      }
-    },
-    [handleCategoryChange]
-  );
+  const handleCategoryKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    const len = tabs.length;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % len;
+    if (e.key === 'ArrowLeft') next = (idx - 1 + len) % len;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = len - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      document.querySelectorAll<HTMLButtonElement>(`[data-cat-tab]`)[next]?.focus();
+      handleCategoryChange(tabs[next]);
+    }
+  };
 
   // Fullscreen toggle
   const toggleFullscreen = useCallback(() => {
@@ -186,6 +174,8 @@ export default function VirtualTourSection() {
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
+  if (!activeLocation) return null;
+
   return (
     <section aria-labelledby="vt-heading" className="bg-cream">
       {/* Live region for screen readers */}
@@ -198,20 +188,19 @@ export default function VirtualTourSection() {
         <div className="mb-8 md:mb-16 max-w-[680px]">
           <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-bold tracking-[0.22em] uppercase text-primary">
             <MapPin className="w-3 h-3" aria-hidden="true" />
-            Virtual Campus Tour
+            {d.eyebrow}
           </span>
           <h2
             id="vt-heading"
             className="mt-3 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2rem,4vw,3.2rem)] leading-[1.04]"
           >
-            Explore MLRIT,{' '}
+            {d.heading}{' '}
             <span className="font-display italic font-medium text-secondary">
-              from wherever you are.
+              {d.headingItalic}
             </span>
           </h2>
           <p className="mt-5 text-muted leading-[1.75] text-[1.02rem] max-w-[560px]">
-            Step inside every corner of our campus through official 360° panoramas —
-            classrooms, labs, sports facilities, and more.
+            {d.intro}
           </p>
         </div>
 
@@ -222,17 +211,17 @@ export default function VirtualTourSection() {
           id={catTabsId}
           className="flex flex-wrap gap-2 mb-5"
         >
-          {VIRTUAL_TOUR_CATEGORIES.map((cat, idx) => {
-            const isActive = cat.id === activeCategory;
+          {tabs.map((tab, idx) => {
+            const isActive = tab === activeTab;
             return (
               <button
-                key={cat.id}
+                key={tab}
                 role="tab"
                 data-cat-tab
                 aria-selected={isActive}
                 aria-controls="vt-stage-panel"
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => handleCategoryChange(cat.id)}
+                onClick={() => handleCategoryChange(tab)}
                 onKeyDown={(e) => handleCategoryKeyDown(e, idx)}
                 className={`px-5 py-2 rounded-full font-sans font-semibold text-[0.85rem] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 ${
                   isActive
@@ -240,7 +229,7 @@ export default function VirtualTourSection() {
                     : 'bg-white text-muted border border-border hover:text-foreground hover:border-foreground/30'
                 }`}
               >
-                {cat.label}
+                {tab}
               </button>
             );
           })}
@@ -252,23 +241,24 @@ export default function VirtualTourSection() {
           {/* Location list — vertical, scrollable */}
           <div
             className="lg:w-[200px] xl:w-[220px] flex-none"
-            aria-label={`Locations in ${VIRTUAL_TOUR_CATEGORIES.find((c) => c.id === activeCategory)?.label}`}
+            aria-label={`Locations in ${activeTab}`}
           >
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeCategory}
+                key={activeTab}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2, ease: EASE }}
                 className="flex flex-col gap-0.5"
               >
-                {locations.map((loc) => {
-                  const isActive = loc.id === activeLocation.id;
+                {d.locations.map((loc, i) => {
+                  if (loc.tab !== activeTab) return null;
+                  const isActive = i === activeIndex;
                   return (
                     <button
-                      key={loc.id}
-                      onClick={() => handleLocationChange(loc)}
+                      key={i}
+                      onClick={() => handleLocationChange(i)}
                       aria-pressed={isActive}
                       className={`w-full text-left px-3.5 py-2 rounded-lg text-[0.82rem] font-sans leading-snug transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-1 ${
                         isActive
@@ -296,13 +286,14 @@ export default function VirtualTourSection() {
             >
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeLocation.id}
+                  key={activeIndex}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3, ease: EASE }}
                 >
                   <TourStage
+                    d={d}
                     location={activeLocation}
                     status={iframeStatus}
                     onLoad={() => setIframeStatus('ready')}
@@ -332,7 +323,7 @@ export default function VirtualTourSection() {
                 {activeLocation.title}
               </p>
               <span className="text-muted text-[0.82rem]">
-                · {VIRTUAL_TOUR_CATEGORIES.find((c) => c.id === activeCategory)?.label}
+                · {activeTab}
               </span>
             </div>
           </div>{/* end tour stage */}

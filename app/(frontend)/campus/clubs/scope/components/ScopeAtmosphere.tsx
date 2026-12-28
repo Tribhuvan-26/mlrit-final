@@ -4,10 +4,11 @@ import { useRef, useId } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 interface Props {
+  video: string;
   containerRef?: React.RefObject<HTMLElement | null>;
 }
 
-export default function ScopeAtmosphere({ containerRef: _unused }: Props) {
+export default function ScopeAtmosphere({ video, containerRef: _unused }: Props) {
   const filterId = useId().replace(/:/g, '');
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -48,7 +49,7 @@ export default function ScopeAtmosphere({ containerRef: _unused }: Props) {
         >
           <video
             ref={videoRef}
-            src="/videos/scope-hero.mp4"
+            src={video}
             autoPlay
             muted
             loop

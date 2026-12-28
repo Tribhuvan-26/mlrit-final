@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 
 import { resolveAssetUrl } from '@/lib/cdn/url';
-import { asGalleryItems, asText } from '@/lib/content/sections';
+import { asGalleryItems, asText } from '@/lib/content/values';
 import { isScheduledNow } from '@/lib/content/schedule';
 import { sectionDomId, useMergedSection } from '@/lib/preview/context';
 

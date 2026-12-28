@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Reveal from '@/components/motion/Reveal';
-import { type PlacementYearSummary, PLACEMENT_YEARS } from '@/lib/placements';
-import type { SelectionCount } from '@/lib/placements';
+import type { PLACEMENTS_STATISTICS } from '@/lib/content/pages/placements-data';
+import type { PlacementYearSummary, SelectionCount } from '@/lib/placements';
 
-function formatSelections(s: SelectionCount): string {
+function formatSelections(s: SelectionCount, inProgress: string): string {
   if (s.status === 'confirmed') return s.value.toString();
-  if (s.status === 'in-progress') return 'In progress';
+  if (s.status === 'in-progress') return inProgress;
   return '—';
 }
 
@@ -20,10 +20,11 @@ const ROW_GRID =
   'grid grid-cols-[0.75rem_2.6rem_1fr_1fr_auto] md:grid-cols-[2rem_1fr_1fr_1fr_1fr_2rem] gap-x-2.5 md:gap-x-4 px-3 md:px-5';
 
 export default function PlacementTrackRecord({
-  years = PLACEMENT_YEARS,
+  years,
+  d,
 }: {
-  /** Year-wise record; falls back to the bundled data when nothing is saved. */
-  years?: PlacementYearSummary[];
+  years: PlacementYearSummary[];
+  d: typeof PLACEMENTS_STATISTICS;
 }) {
   const [openYear, setOpenYear] = useState<string | null>(null);
 
@@ -37,13 +38,13 @@ export default function PlacementTrackRecord({
 
         <Reveal>
           <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-warm/55">
-            Year on Year
+            {d.seasonsEyebrow}
           </span>
           <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-white text-[clamp(2rem,3.6vw,3rem)] leading-[1.04]">
-            Placement <span className="font-display italic font-medium text-warm">seasons.</span>
+            {d.seasonsHeading} <span className="font-display italic font-medium text-warm">{d.seasonsHeadingItalic}</span>
           </h2>
           <p className="mt-3 text-white/50 max-w-[540px] text-[0.92rem]">
-            Expand any year to view the full company breakdown.
+            {d.seasonsIntro}
           </p>
         </Reveal>
 
@@ -54,20 +55,20 @@ export default function PlacementTrackRecord({
           {/* Table header */}
           <div className={`${ROW_GRID} py-3 items-end md:items-stretch border-b border-white/10 bg-white/[0.03]`}>
             <div />
-            <div className="font-mono text-[0.55rem] md:text-[0.62rem] tracking-[0.1em] md:tracking-[0.16em] uppercase text-white/35 leading-tight">Year</div>
-            <div className="font-mono text-[0.55rem] md:text-[0.62rem] tracking-[0.1em] md:tracking-[0.16em] uppercase text-white/35 leading-tight">Job Offers</div>
-            <div className="font-mono text-[0.55rem] md:text-[0.62rem] tracking-[0.1em] md:tracking-[0.16em] uppercase text-white/35 leading-tight">Companies</div>
-            <div className="font-mono text-[0.55rem] md:text-[0.62rem] tracking-[0.1em] md:tracking-[0.16em] uppercase text-white/35 leading-tight w-[4.6rem] md:w-auto">Highest Package</div>
+            <div className="font-mono text-[0.55rem] md:text-[0.62rem] tracking-[0.1em] md:tracking-[0.16em] uppercase text-white/35 leading-tight">{d.yearColumn}</div>
+            <div className="font-mono text-[0.55rem] md:text-[0.62rem] tracking-[0.1em] md:tracking-[0.16em] uppercase text-white/35 leading-tight">{d.offersColumn}</div>
+            <div className="font-mono text-[0.55rem] md:text-[0.62rem] tracking-[0.1em] md:tracking-[0.16em] uppercase text-white/35 leading-tight">{d.companiesColumn}</div>
+            <div className="font-mono text-[0.55rem] md:text-[0.62rem] tracking-[0.1em] md:tracking-[0.16em] uppercase text-white/35 leading-tight w-[4.6rem] md:w-auto">{d.highestColumn}</div>
             <div className="hidden md:block" />
           </div>
 
           {/* Rows */}
           {years.map((y, i) => {
             const isOpen = openYear === y.year;
-            const isLast = i === PLACEMENT_YEARS.length - 1;
+            const isLast = i === years.length - 1;
 
             return (
-              <div key={y.year} className={!isLast ? 'border-b border-white/8' : ''}>
+              <div key={i} className={!isLast ? 'border-b border-white/8' : ''}>
                 {/* Summary row — clickable */}
                 <button
                   type="button"
@@ -113,7 +114,7 @@ export default function PlacementTrackRecord({
                     </span>
                     {y.isProvisional && (
                       <span className="font-mono text-[0.55rem] tracking-[0.1em] uppercase px-1.5 py-0.5 rounded-full border border-amber-400/30 text-amber-400/70">
-                        provisional
+                        {d.provisionalBadge}
                       </span>
                     )}
                   </div>
@@ -167,16 +168,16 @@ export default function PlacementTrackRecord({
                           <thead>
                             <tr style={{ borderBottom: '1px solid var(--border, #e4e0d7)' }}>
                               <th scope="col" className="px-5 py-3 font-mono text-[0.6rem] tracking-[0.14em] uppercase font-normal w-[32%]" style={{ color: 'var(--muted, #6a6a64)' }}>
-                                Company
+                                {d.companyColumn}
                               </th>
                               <th scope="col" className="px-5 py-3 font-mono text-[0.6rem] tracking-[0.14em] uppercase font-normal" style={{ color: 'var(--muted, #6a6a64)' }}>
-                                Role
+                                {d.roleColumn}
                               </th>
                               <th scope="col" className="px-5 py-3 font-mono text-[0.6rem] tracking-[0.14em] uppercase font-normal text-right" style={{ color: 'var(--muted, #6a6a64)' }}>
-                                Package
+                                {d.packageColumn}
                               </th>
                               <th scope="col" className="px-5 py-3 font-mono text-[0.6rem] tracking-[0.14em] uppercase font-normal text-right" style={{ color: 'var(--muted, #6a6a64)' }}>
-                                Selected
+                                {d.selectedColumn}
                               </th>
                             </tr>
                           </thead>
@@ -187,7 +188,7 @@ export default function PlacementTrackRecord({
                                   {c.company}
                                   {ci === 0 && (
                                     <span className="ml-1.5 font-mono text-[0.52rem] tracking-[0.1em] uppercase px-1.5 py-0.5 rounded-full border" style={{ borderColor: 'rgba(232,93,4,0.35)', color: 'var(--primary, #e85d04)', background: 'rgba(232,93,4,0.07)' }}>
-                                      top
+                                      {d.topBadge}
                                     </span>
                                   )}
                                 </td>
@@ -196,7 +197,7 @@ export default function PlacementTrackRecord({
                                   {c.salaryDisplay}
                                 </td>
                                 <td className="px-5 py-3 font-mono text-[0.82rem] text-right" style={{ color: 'var(--muted, #6a6a64)' }}>
-                                  {formatSelections(c.selections)}
+                                  {formatSelections(c.selections, d.inProgressText)}
                                 </td>
                               </tr>
                             ))}

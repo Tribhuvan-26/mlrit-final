@@ -5,24 +5,15 @@ import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import SideQuickNav from '@/components/SideQuickNav';
 import AcademicsQuickNav from '@/components/AcademicsQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { getPageData } from '@/lib/content/page-data';
+import { ACADEMICS_OVERVIEW } from '@/lib/content/pages/admissions-data';
+import { ACADEMICS_QUICK_NAV, sectionsOf } from '@/lib/content/pages/admissions-data-nav';
+import { asText } from '@/lib/content/values';
 
 export const metadata: Metadata = {
   title: 'Academics — MLR Institute of Technology',
   description: 'Outcome-based, autonomous engineering education at MLRIT. UG / PG programmes across 10 branches, research-led curriculum, JNTUH-affiliated, AICTE-approved, NBA accredited.',
 };
-
-const FRAMEWORKS = [
-  { tag: 'OBE',       title: 'Outcome-Based Education', body: 'Every course maps to defined Course Outcomes (COs), Programme Outcomes (POs) and Programme Educational Objectives (PEOs) — measured at every internal and external assessment.' },
-  { tag: 'Autonomy',  title: 'Autonomous Regulations',  body: 'UGC-granted autonomous status. MLRIT designs its own regulations (R22, R25), reviews syllabi each academic year, and assesses students through internal evaluations.' },
-  { tag: 'Industry',  title: 'Industry Integration',     body: 'Centres of Excellence with Virtusa, EPAM, Tata Technologies and Boeing — embedded into the curriculum. Capstone projects with live datasets and industry mentors.' },
-  { tag: 'Research',  title: 'Research-Led Teaching',   body: 'Doctoral faculty bring active research into UG courses. Three JNTUH-recognised research centres and the IPFC support student innovation from year one.' },
-];
-
-const HUB_LINKS = [
-  { href: '/departments/ug', title: 'Undergraduate Programmes', body: 'Ten B.Tech branches — from CSE and AI/ML to Aeronautical Engineering.', tag: 'B.Tech' },
-  { href: '/departments/pg', title: 'Postgraduate Programmes',  body: 'M.Tech specialisations across CSE, VLSI, Power Systems and Aerospace — plus the MBA programme.', tag: 'M.Tech / MBA' },
-];
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -30,15 +21,12 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-const NAV_ITEMS = [
-  { id: 'framework', label: 'Framework' },
-  { id: 'explore',   label: 'Explore'   },
-];
-
 export default async function AcademicsPage() {
   const row = await getSection('academics', 'overview').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('academics/overview', ACADEMICS_OVERVIEW);
+  const nav = await getPageData('academics/quick-nav', ACADEMICS_QUICK_NAV);
   return (
     <>
       <PageHeader
@@ -54,7 +42,7 @@ export default async function AcademicsPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={sectionsOf(nav, '/academics')} />
           </div>
         </aside>
         {/* Mobile: flex column so "Pick your thread" (Explore) can sit first;
@@ -71,8 +59,8 @@ export default async function AcademicsPage() {
                 <p className="mt-4 max-w-[720px] text-muted leading-relaxed">{copy('everyAcademicDecisionAt', 'Every academic decision at MLRIT runs through four lenses — outcome-based teaching, autonomy of regulation, industry integration, and research-led depth.')}</p>
               </Reveal>
               <Stagger className="mt-8 md:mt-12 grid md:grid-cols-2 gap-3 md:gap-5" delay={0.1}>
-                {FRAMEWORKS.map((f) => (
-                  <StaggerItem key={f.tag}>
+                {d.frameworkCards.map((f, i) => (
+                  <StaggerItem key={i}>
                     <div className="rounded-2xl border border-border bg-white p-5 md:p-8 h-full hover:border-primary transition-colors">
                       <div className="font-mono text-[0.66rem] font-bold tracking-[0.2em] uppercase text-primary">{f.tag}</div>
                       <h3 className="mt-3 font-sans font-extrabold text-foreground text-xl md:text-2xl tracking-tighter-2">{f.title}</h3>
@@ -93,9 +81,9 @@ export default async function AcademicsPage() {
                 </h2>
               </Reveal>
               <Stagger className="mt-8 md:mt-12 grid md:grid-cols-2 gap-3 md:gap-5" delay={0.08}>
-                {HUB_LINKS.map((h) => (
-                  <StaggerItem key={h.href}>
-                    <Link href={h.href} className="block rounded-2xl border border-border bg-white p-4 md:p-7 hover:border-primary hover:-translate-y-1 transition-all h-full">
+                {d.programmeCards.map((h, i) => (
+                  <StaggerItem key={i}>
+                    <Link href={h.link} className="block rounded-2xl border border-border bg-white p-4 md:p-7 hover:border-primary hover:-translate-y-1 transition-all h-full">
                       <div className="font-mono text-[0.66rem] font-bold tracking-[0.2em] uppercase text-primary">{h.tag}</div>
                       <h3 className="mt-2 font-sans font-extrabold text-foreground text-xl">{h.title}</h3>
                       <p className="mt-3 text-muted leading-relaxed text-[0.96rem]">{h.body}</p>

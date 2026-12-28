@@ -1,19 +1,26 @@
 import { getInfoPage, type InfoPage } from '@/lib/info-pages';
+import { blocksToData, dataToBlocks } from '@/lib/content/info-blocks';
+import { getPageData } from '@/lib/content/page-data';
+import type { INFO_SECTIONS } from '@/lib/content/pages/info';
+
+/** Section holding each page's body: `about/messages/dean` -> `about/messages-dean`. */
+const sectionKey = (slug: string) => slug.replace(/^([^/]+\/[^/]+)\//, '$1-') as keyof typeof INFO_SECTIONS;
 
 /**
- * An info page with its CMS overrides applied.
+ * An info page with its CMS overrides applied: header from the shared
+ * info/pages list, body from the page's own section (lib/content/pages/info.ts).
  *
  * The bundled INFO_PAGES entry is the fallback, exactly like every section
  * component on the homepage: an empty or missing CMS value leaves the shipped
  * copy in place, so an unsaved page renders as before.
- *
- * Only the header fields are editable for now. `blocks` is a 20-kind
- * discriminated union and needs a real block editor, which is a separate
- * build — see the note on info/pages in CONTENT_SECTIONS.
  */
 export async function getInfoPageContent(slug: string): Promise<InfoPage | null> {
-  const base = getInfoPage(slug);
-  if (!base) return null;
+  const bundled = getInfoPage(slug);
+  if (!bundled) return null;
+  const base = {
+    ...bundled,
+    blocks: dataToBlocks(bundled.blocks, await getPageData(sectionKey(slug), blocksToData(bundled.blocks))),
+  };
 
   try {
     const [{ getSection }, { asRepeaterItems, asText }] = await Promise.all([

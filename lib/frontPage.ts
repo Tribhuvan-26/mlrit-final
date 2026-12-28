@@ -1,12 +1,12 @@
 // Lead, Recent Stories, More from this issue and Archive are all live, fed
 // from one fetch of the scraped news feed (newest first) sliced into windows
-// so nothing repeats. Most Read and In Brief stay static — see lib/chronicles.ts
+// so nothing repeats. Most Read and In Brief are edited in the CMS
 // (Most Read is popularity-ranked, which the scrape pipeline has no signal
 // for; In Brief is a hand-picked "notices" list, a different kind of content).
 
 import type { NewsItem } from './newsApi';
 import { formatNewsDate } from './newsApi';
-import { LEAD as STATIC_LEAD, LEAD_BODY as STATIC_LEAD_BODY, MID_STORIES as STATIC_MID_STORIES, TIER_STORIES as STATIC_TIER_STORIES, ARCHIVE as STATIC_ARCHIVE, type Story } from './chronicles';
+import type { Story } from './chronicles';
 
 export const LEAD_SIZE = 1;
 export const RECENT_SIZE = 3;
@@ -41,30 +41,30 @@ export function toStory(item: NewsItem): Story {
 // copy-paste error, so a live lead has no body block; "Continue reading"
 // points at the real article for more. Falls back to the static cover story
 // (with its real multi-paragraph body) only when the feed is genuinely empty.
-export function buildLeadStory(liveNews: NewsItem[]): { story: Story; body: string[] } {
-  if (liveNews.length === 0) return { story: STATIC_LEAD, body: STATIC_LEAD_BODY };
+export function buildLeadStory(liveNews: NewsItem[], fallback: { story: Story; body: string[] }): { story: Story; body: string[] } {
+  if (liveNews.length === 0) return fallback;
   return { story: toStory(liveNews[0]), body: [] };
 }
 
 // The RECENT_SIZE items right after the lead — the freshest remaining scraped
 // stories, shown as the big cards under it.
-export function buildRecentStories(liveNews: NewsItem[]): Story[] {
-  if (liveNews.length === 0) return STATIC_MID_STORIES;
+export function buildRecentStories(liveNews: NewsItem[], fallback: Story[]): Story[] {
+  if (liveNews.length === 0) return fallback;
   return liveNews.slice(LEAD_SIZE, LEAD_SIZE + RECENT_SIZE).map(toStory);
 }
 
 // liveNews already arrives newest-first (DB query is ORDER BY published_at DESC).
 // Takes the window right after buildRecentStories' slice, so no section ever
 // shows the same story twice.
-export function buildTierStories(liveNews: NewsItem[]): Story[] {
-  if (liveNews.length === 0) return STATIC_TIER_STORIES;
+export function buildTierStories(liveNews: NewsItem[], fallback: Story[]): Story[] {
+  if (liveNews.length === 0) return fallback;
   return liveNews.slice(LEAD_SIZE + RECENT_SIZE, LEAD_SIZE + RECENT_SIZE + TIER_SIZE).map(toStory);
 }
 
 // The worker rolls anything older than its current-issue window into the
 // archive automatically (see mlrit-news-worker's rotateArchive()) — this is
 // that feed, newest-first, capped for the grid.
-export function buildArchiveStories(archivedNews: NewsItem[]): Story[] {
-  if (archivedNews.length === 0) return STATIC_ARCHIVE;
+export function buildArchiveStories(archivedNews: NewsItem[], fallback: Story[]): Story[] {
+  if (archivedNews.length === 0) return fallback;
   return archivedNews.slice(0, ARCHIVE_SIZE).map(toStory);
 }

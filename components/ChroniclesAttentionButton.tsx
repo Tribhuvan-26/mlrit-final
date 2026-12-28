@@ -2,7 +2,15 @@
 
 import Link from 'next/link';
 
-export default function ChroniclesAttentionButton({ href }: { href: string }) {
+export default function ChroniclesAttentionButton({
+  href,
+  label = 'MLRIT Chronicles',
+  badge = 'New',
+}: {
+  href: string;
+  label?: string;
+  badge?: string;
+}) {
   return (
     <span className="chron-wrap">
       <span aria-hidden className="chron-ring" />
@@ -14,8 +22,8 @@ export default function ChroniclesAttentionButton({ href }: { href: string }) {
             <line x1="11" y1="4" x2="11" y2="18" stroke="#1a1a1a" strokeWidth="0.9" opacity="0.4" />
             <path d="M15.5 4.4 L15.5 8.6 L16.6 7.5 L17.7 8.6 L17.7 4.7" fill="#e85d04" stroke="#e85d04" strokeWidth="0.6" strokeLinejoin="round" />
           </svg>
-          <span className="chron-label">MLRIT Chronicles</span>
-          <span className="chron-new">New</span>
+          <span className="chron-label">{label}</span>
+          <span className="chron-new">{badge}</span>
         </div>
       </Link>
     </span>

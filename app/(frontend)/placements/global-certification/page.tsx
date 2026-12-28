@@ -3,10 +3,11 @@ import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import PageHeader from '@/components/PageHeader';
 import PlacementHeadContact from '@/components/placements/PlacementHeadContact';
 import PlacementsQuickNav from '@/components/PlacementsQuickNav';
-import { CERTIFICATIONS } from '@/lib/placements';
+import { getPageData } from '@/lib/content/page-data';
+import { PLACEMENTS_CERTIFICATION } from '@/lib/content/pages/placements-data';
 import SideQuickNav from '@/components/SideQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -14,22 +15,13 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-// Verified certification partners with known names
-const VERIFIED_CERTS = CERTIFICATIONS.filter(
-  (c) => c.studentsCount !== undefined || c.id === 'sap' || c.id === 'servicenow',
-);
-const OTHER_CERTS = CERTIFICATIONS.filter(
-  (c) => c.studentsCount === undefined && c.id !== 'sap' && c.id !== 'servicenow',
-);
-
-const NAV_ITEMS = [
-  { id: 'global-certification', label: 'Global Certifications' },
-];
-
 export default async function GlobalCertificationPage() {
   const row = await getSection('placements', 'global-certification').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('placements/global-certification', PLACEMENTS_CERTIFICATION);
+  const verifiedCerts = d.certCards.filter((cert) => cert.studentsCount);
+  const otherCerts = d.certCards.filter((cert) => !cert.studentsCount);
   return (
     <>
       <PageHeader
@@ -46,7 +38,7 @@ export default async function GlobalCertificationPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'global-certification', label: d.sideNavLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -59,7 +51,7 @@ export default async function GlobalCertificationPage() {
             </h2>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-5">
-            {VERIFIED_CERTS.map((cert, i) => (
+            {verifiedCerts.map((cert, i) => (
               <Reveal key={cert.id} preset="up" delay={i * 0.07}>
                 <div className="rounded-2xl border border-border bg-warm-light p-4 md:p-7 h-full">
                   {/* Logo */}
@@ -79,8 +71,8 @@ export default async function GlobalCertificationPage() {
                   <p className="text-muted text-[0.92rem] leading-relaxed">{cert.description}</p>
                   {cert.skills && (
                     <div className="mt-4 flex flex-wrap gap-2" aria-label="Skills covered">
-                      {cert.skills.map((skill) => (
-                        <span key={skill} className="px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 font-mono text-[0.68rem] text-primary tracking-wide">
+                      {cert.skills.map((skill, si) => (
+                        <span key={si} className="px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 font-mono text-[0.68rem] text-primary tracking-wide">
                           {skill}
                         </span>
                       ))}
@@ -100,7 +92,7 @@ export default async function GlobalCertificationPage() {
       </section>
 
       {/* Certification partners strip */}
-      {OTHER_CERTS.length > 0 && (
+      {otherCerts.length > 0 && (
         <section className="bg-ink text-white py-6 md:py-14">
           <div className="w-full px-6 md:px-10 lg:px-12">
             <Reveal>
@@ -110,7 +102,7 @@ export default async function GlobalCertificationPage() {
               <p className="mt-3 text-white/50 max-w-[540px] text-[0.92rem]">{copy('additionalCertificationPartnersFull', 'Additional certification partners — full programme details updated as institutional records are confirmed.')}</p>
             </Reveal>
             <Stagger className="mt-6 md:mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-5" delay={0.07}>
-              {OTHER_CERTS.map((cert) => (
+              {otherCerts.map((cert) => (
                 <StaggerItem key={cert.id}>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 md:p-6 h-full flex flex-col items-center justify-center text-center gap-3 hover:border-warm/30 transition-all">
                     {cert.logoSrc && (
@@ -142,21 +134,8 @@ export default async function GlobalCertificationPage() {
             </h2>
           </Reveal>
           <div className="mt-6 md:mt-10 grid md:grid-cols-3 gap-5">
-            {[
-              {
-                title: 'Global Recognition',
-                body: 'Certifications from SAP, ServiceNow, and other industry leaders are accepted and valued by employers worldwide.',
-              },
-              {
-                title: 'Competitive Edge',
-                body: 'Certified graduates enter the job market with verified domain credentials, standing out in competitive hiring processes.',
-              },
-              {
-                title: 'Industry Alignment',
-                body: 'Programmes are selected in partnership with our recruiting companies to match the skills they actively seek on campus.',
-              },
-            ].map((card, i) => (
-              <Reveal key={card.title} preset="up" delay={i * 0.07}>
+            {d.whyCards.map((card, i) => (
+              <Reveal key={i} preset="up" delay={i * 0.07}>
                 <div className="rounded-2xl border border-border bg-warm-light p-4 md:p-7 h-full">
                   <div className="w-2 h-2 rounded-full bg-primary mb-4" aria-hidden />
                   <h3 className="font-sans font-extrabold text-foreground text-[1.05rem] mb-3">{card.title}</h3>

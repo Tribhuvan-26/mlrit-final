@@ -3,45 +3,20 @@ import ResearchQuickNav from '@/components/ResearchQuickNav';
 import Reveal from '@/components/motion/Reveal';
 import SideQuickNav from '@/components/SideQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { getPageData } from '@/lib/content/page-data';
+import { RESEARCH_SUPPORT } from '@/lib/content/pages/research-data';
+import { asText } from '@/lib/content/values';
 
 export const metadata: Metadata = {
   title: 'Research Support — MLRIT',
   description: 'Contact the Dean Research & R&D Cell at MLRIT for queries related to sponsored projects, publications, patents and research scholars.',
 };
 
-const CONTACTS = [
-  {
-    name: 'Dr. T. Arun Kumar',
-    role: 'Dean — Research & Development',
-    phone: '9491465303',
-    email: 'deanresearch@mlrit.ac.in',
-    purpose: 'Sponsored projects, research scholars, JNTUH research centre, R&D strategy, publications and patents.',
-  },
-  {
-    name: 'IPFC Cell',
-    role: 'Intellectual Property Facilitation Centre',
-    phone: 'To be updated',
-    email: 'ipfc@mlrinstitutions.ac.in',
-    purpose: 'Patent filing, IP disclosures, copyright and technology transfer.',
-  },
-  {
-    name: 'R&D Cell',
-    role: 'General Research Enquiries',
-    phone: 'To be updated',
-    email: 'deanresearch@mlrit.ac.in',
-    purpose: 'Consultancy, publications, scholar registrations and project tracking.',
-  },
-];
-
-const NAV_ITEMS = [
-  { id: 'support', label: 'Support' },
-];
-
 export default async function ResearchSupportPage() {
   const row = await getSection('research', 'support').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('research/support', RESEARCH_SUPPORT);
   return (
     <>
       <ResearchQuickNav active="/research/support" />
@@ -49,7 +24,7 @@ export default async function ResearchSupportPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'support', label: d.navLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -57,18 +32,18 @@ export default async function ResearchSupportPage() {
       <section id="support" className="bg-warm-light min-h-screen py-6 md:py-14">
         <div className="max-w-[720px] mx-auto px-4 md:px-12 lg:px-20 space-y-4 md:space-y-6">
 
-          {CONTACTS.map((c) => (
-            <Reveal key={c.role} preset="up">
+          {d.contacts.map((c, i) => (
+            <Reveal key={i} preset="up">
               <div className="bg-white rounded-2xl border border-border p-4 md:p-7 shadow-card-soft">
                 <p className="font-mono text-[0.65rem] font-bold tracking-[0.18em] uppercase text-muted mb-1">{c.role}</p>
                 <h3 className="font-sans font-extrabold text-foreground text-[1.1rem]">{c.name}</h3>
                 <p className="mt-1 text-muted text-[0.88rem]">{c.purpose}</p>
                 <div className="mt-4 md:mt-5 flex flex-col gap-2.5">
-                  {c.phone === 'To be updated' ? (
+                  {!c.phone ? (
                     <span className="inline-flex items-center gap-2 text-muted text-[0.88rem] italic">{copy('phoneToBeUpdated', 'Phone — To be updated')}</span>
                   ) : (
                     <a
-                      href={`tel:+91${c.phone.replace(/\s/g, '')}`}
+                      href={`tel:+91${c.phone.replace(/\D/g, '').slice(-10)}`}
                       className="inline-flex items-center gap-2 text-secondary font-semibold text-[0.93rem] hover:underline"
                     >
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
@@ -99,7 +74,7 @@ export default async function ResearchSupportPage() {
               <p className="text-foreground text-[0.93rem] leading-relaxed">{copy('mlrInstituteOfTechnology', 'MLR Institute of Technology')}<br />{copy('surveyNo444Dundigal', 'Survey No. 444, Dundigal, Gandi Maisamma')}<br />{copy('medchalMalkajgiriTelangana500', 'Medchal Malkajgiri, Telangana – 500 043')}</p>
               <div className="mt-4 md:mt-5">
                 <a
-                  href="mailto:research@mlrinstitutions.ac.in"
+                  href={`mailto:${d.officeEmail}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-secondary text-white font-semibold text-sm hover:bg-secondary/90 transition-colors"
                 >{copy('emailRDCell', 'Email R&D Cell')}</a>
               </div>

@@ -7,50 +7,46 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Reveal from '@/components/motion/Reveal';
-import {
-  CLUBS,
-  CLUB_CATEGORIES,
-  CATEGORY_ACCENT,
-  type Club,
-  type ClubCategory,
-} from '@/lib/clubs';
+import { CLUB_CATEGORIES, categoryAccent, type Club } from '@/lib/clubs';
+import type { CLUBS_INDEX } from '@/lib/content/pages/clubs-data';
+
+type Content = typeof CLUBS_INDEX;
+/** What the wall shows of a club; the rest belongs to its own page. */
+export type ClubCard = Pick<Club, 'id' | 'name' | 'category' | 'description' | 'image' | 'hasDetailPage'>;
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const ALL_CATS: (ClubCategory | 'All')[] = ['All', ...CLUB_CATEGORIES];
 
 // ─── HERO — the roster ───────────────────────────────────────────────────────
 
-function Hero() {
+function Hero({ clubs, content }: { clubs: ClubCard[]; content: Content }) {
   return (
     <section className="relative bg-paper overflow-hidden pt-14 md:pt-32 pb-8 md:pb-16">
       <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16">
         <Reveal preset="right" className="flex items-center gap-3 mb-4 md:mb-6">
           <span aria-hidden className="h-px w-8 bg-primary" />
           <span className="font-mono text-[0.7rem] font-bold tracking-[0.3em] uppercase text-primary">
-            Chapter 04 · Campus
+            {content.heroEyebrow}
           </span>
         </Reveal>
 
         <Reveal delay={0.05}>
           <h1 className="font-sans font-black tracking-tighter-3 leading-[0.94] text-foreground text-[clamp(3rem,9vw,9rem)]">
-            The clubs of<br />
-            <span className="text-foreground/25">MLRIT.</span>
+            {content.heroHeading}<br />
+            <span className="text-foreground/25">{content.heroHeadingMuted}</span>
           </h1>
         </Reveal>
 
         <Reveal delay={0.1}>
           <div className="grid md:grid-cols-2 gap-5 md:gap-12 mt-6 md:mt-14">
             <p className="text-muted leading-[1.75] text-[1.05rem] max-w-[520px]">
-              Fourteen student-led communities on the Dundigal campus.
-              Technical, cultural, sport, department, service — every branch
-              and every corner has a room to walk into.
+              {content.heroText}
             </p>
             <div className="grid grid-cols-3 gap-4 md:gap-6 md:justify-self-end self-end">
-              <StatBlock value="14" label="Clubs" />
-              <StatBlock value="05" label="Categories" />
-              <StatBlock value="04" label="Chapter" muted />
+              {content.stats.map((s, i) => (
+                <StatBlock key={i} value={s.value} label={s.label} muted={i % 3 === 2} />
+              ))}
             </div>
           </div>
         </Reveal>
@@ -65,7 +61,7 @@ function Hero() {
         }}
       >
         <div className="flex w-max gap-6 md:gap-16 items-center clubs-marquee">
-          {[...CLUBS, ...CLUBS].map((c, i) => (
+          {[...clubs, ...clubs].map((c, i) => (
             <span
               key={i}
               className="inline-flex items-center gap-4 md:gap-12 font-sans font-black tracking-tighter-2 whitespace-nowrap text-foreground text-[clamp(1.8rem,3.4vw,2.8rem)]"
@@ -139,16 +135,19 @@ const WALL_PATTERN: Size[] = [
   { col: 6, row: 1 },  // 15 (csi) — wide
 ];
 
-function TheWall() {
-  const [filter, setFilter] = useState<ClubCategory | 'All'>('All');
+function TheWall({ clubs, content }: { clubs: ClubCard[]; content: Content }) {
+  // null shows every club.
+  const [filter, setFilter] = useState<string | null>(null);
 
   const counts = useMemo(() => {
-    const c: Record<string, number> = { All: CLUBS.length };
-    for (const club of CLUBS) c[club.category] = (c[club.category] ?? 0) + 1;
+    const c: Record<string, number> = {};
+    for (const club of clubs) if (club.category) c[club.category] = (c[club.category] ?? 0) + 1;
     return c;
-  }, []);
+  }, [clubs]);
+  // Known categories keep their order; ones made up in the admin follow.
+  const categories = [...new Set<string>([...CLUB_CATEGORIES, ...Object.keys(counts)])].filter((c) => counts[c]);
 
-  const filtered = filter === 'All' ? CLUBS : CLUBS.filter((c) => c.category === filter);
+  const filtered = filter === null ? clubs : clubs.filter((c) => c.category === filter);
 
   return (
     <section id="wall" className="relative bg-paper py-10 md:py-24">
@@ -159,21 +158,21 @@ function TheWall() {
             <div className="flex items-center gap-3 mb-4">
               <span aria-hidden className="h-px w-8 bg-primary" />
               <span className="font-mono text-[0.7rem] font-bold tracking-[0.3em] uppercase text-primary">
-                The wall · {filtered.length} of {CLUBS.length}
+                {content.wallCount.replace('{shown}', String(filtered.length)).replace('{total}', String(clubs.length))}
               </span>
             </div>
             <h2 className="font-sans font-black tracking-tighter-2 leading-[1.02] text-foreground text-[clamp(1.8rem,3.2vw,2.8rem)]">
-              Pick a room to walk into.
+              {content.wallHeading}
             </h2>
           </Reveal>
 
           <Reveal delay={0.08} className="flex flex-wrap gap-2">
-            {ALL_CATS.map((cat) => {
+            {[null, ...categories].map((cat) => {
               const isActive = cat === filter;
-              const accent = cat === 'All' ? '#0f0f0f' : CATEGORY_ACCENT[cat as ClubCategory];
+              const accent = cat === null ? '#0f0f0f' : categoryAccent(cat);
               return (
                 <button
-                  key={cat}
+                  key={cat ?? ''}
                   type="button"
                   onClick={() => setFilter(cat)}
                   className={cn(
@@ -191,14 +190,14 @@ function TheWall() {
                       style={{ backgroundColor: accent }}
                     />
                   )}
-                  {cat}
+                  {cat ?? content.allLabel}
                   <span
                     className={cn(
                       'font-mono text-[0.72rem] px-1.5 py-0.5 rounded-full',
                       isActive ? 'bg-white/15 text-white/85' : 'bg-foreground/[0.06] text-foreground/50',
                     )}
                   >
-                    {counts[cat] ?? 0}
+                    {cat === null ? clubs.length : counts[cat]}
                   </span>
                 </button>
               );
@@ -215,8 +214,9 @@ function TheWall() {
           <AnimatePresence mode="popLayout">
             {filtered.map((club, i) => (
               <WallCard
-                key={club.id}
+                key={clubs.indexOf(club)}
                 club={club}
+                exploreLabel={content.exploreClubLabel}
                 size={WALL_PATTERN[i % WALL_PATTERN.length]}
               />
             ))}
@@ -227,8 +227,8 @@ function TheWall() {
   );
 }
 
-function WallCard({ club, size }: { club: Club; size: Size }) {
-  const accent = CATEGORY_ACCENT[club.category];
+function WallCard({ club, size, exploreLabel }: { club: ClubCard; size: Size; exploreLabel: string }) {
+  const accent = categoryAccent(club.category);
   const href = club.hasDetailPage ? `/campus/clubs/${club.id}` : '#wall';
   const isHero = size.col >= 6;
 
@@ -246,14 +246,16 @@ function WallCard({ club, size }: { club: Club; size: Size }) {
       }}
     >
       <Link href={href} className="block absolute inset-0" aria-label={club.name}>
-        <Image
-          src={club.image}
-          alt=""
-          fill
-          className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
-          sizes={isHero ? '(min-width: 1024px) 720px, 100vw' : '(min-width: 1024px) 340px, 50vw'}
-          quality={72}
-        />
+        {club.image && (
+          <Image
+            src={club.image}
+            alt=""
+            fill
+            className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+            sizes={isHero ? '(min-width: 1024px) 720px, 100vw' : '(min-width: 1024px) 340px, 50vw'}
+            quality={72}
+          />
+        )}
 
         {/* Base bottom gradient — always visible so name/chip stay legible */}
         <span
@@ -331,7 +333,7 @@ function WallCard({ club, size }: { club: Club; size: Size }) {
                   boxShadow: '0 0 8px rgba(232,93,4,0.6)',
                 }}
               />
-              Explore club
+              {exploreLabel}
             </div>
           )}
         </div>
@@ -342,7 +344,7 @@ function WallCard({ club, size }: { club: Club; size: Size }) {
 
 // ─── CLOSING — editorial CTA ─────────────────────────────────────────────────
 
-function Closing() {
+function Closing({ content }: { content: Content }) {
   return (
     <section className="relative bg-paper-2 py-14 md:py-32" style={{ backgroundColor: '#f1ece1' }}>
       <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16">
@@ -351,27 +353,26 @@ function Closing() {
             <Reveal className="flex items-center gap-3 mb-3 md:mb-5">
               <span aria-hidden className="h-px w-8 bg-primary" />
               <span className="font-mono text-[0.7rem] font-bold tracking-[0.3em] uppercase text-primary">
-                Your turn
+                {content.closingEyebrow}
               </span>
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-sans font-black tracking-tighter-2 leading-[1.02] text-foreground text-[clamp(2.4rem,5.6vw,5rem)]">
-                Find your people.
+                {content.closingHeading}
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
               <p className="mt-4 md:mt-7 text-muted leading-[1.75] text-[1.05rem] max-w-[540px]">
-                Walk into any meeting. Bring your curiosity. First year or
-                final year, any branch — the door is open.
+                {content.closingText}
               </p>
             </Reveal>
           </div>
           <Reveal delay={0.18}>
             <Link
-              href="/student-life"
+              href={content.closingLink}
               className="inline-flex items-center gap-2.5 h-14 px-5 md:px-7 rounded-full font-sans font-bold text-[0.95rem] bg-foreground text-white hover:-translate-y-[1px] transition-all duration-300 ease-out-quart shadow-md"
             >
-              Explore student life
+              {content.closingButton}
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </Reveal>
@@ -383,12 +384,12 @@ function Closing() {
 
 // ─── ROOT ────────────────────────────────────────────────────────────────────
 
-export default function ClubsPage() {
+export default function ClubsPage({ clubs, content }: { clubs: ClubCard[]; content: Content }) {
   return (
     <>
-      <Hero />
-      <TheWall />
-      <Closing />
+      <Hero clubs={clubs} content={content} />
+      <TheWall clubs={clubs} content={content} />
+      <Closing content={content} />
     </>
   );
 }

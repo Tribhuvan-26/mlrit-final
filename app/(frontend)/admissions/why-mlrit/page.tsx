@@ -4,7 +4,9 @@ import AdmissionsQuickNav from '@/components/AdmissionsQuickNav';
 import MLRITStory from '@/components/MLRITStory';
 import WhyMLRITSections from './WhyMLRITSections';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { getPageData } from '@/lib/content/page-data';
+import { WHY_MLRIT } from '@/lib/content/pages/admissions-data-why';
+import { asText } from '@/lib/content/values';
 
 export const metadata: Metadata = {
   title: 'Why MLRIT | Campus Life, Careers, Safety and Opportunities',
@@ -22,6 +24,7 @@ export default async function WhyMLRITPage() {
   const row = await getSection('admissions', 'why-mlrit').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('admissions/why-mlrit', WHY_MLRIT);
   return (
     <>
       <PageHeader
@@ -42,11 +45,11 @@ export default async function WhyMLRITPage() {
       <section className="bg-[#f7f5f0] py-8 md:py-20 border-b border-border">
         <div className="max-w-[860px] mx-auto px-6 md:px-12 lg:px-20 text-center">
           <p className="font-mono text-[0.68rem] tracking-[0.22em] uppercase text-secondary font-bold mb-4">{copy('fiveLettersOneStory', 'Five letters. One story.')}</p>
-          <h2 className="font-sans font-black tracking-tighter-2 text-[clamp(1.9rem,3.5vw,3rem)] leading-[1.07] text-foreground">{copy('everyLetterOfMlrit', 'Every letter of MLRIT stands')}<br className="hidden sm:block" /> for something{' '}
+          <h2 className="font-sans font-black tracking-tighter-2 text-[clamp(1.9rem,3.5vw,3rem)] leading-[1.07] text-foreground">{copy('everyLetterOfMlrit', 'Every letter of MLRIT stands')}<br className="hidden sm:block" /> {d.introTitleSecondLine}{' '}
             <span className="font-display italic font-medium text-primary">{copy('youCanFeel', 'you can feel.')}</span>
           </h2>
           <p className="mt-5 text-muted text-[0.97rem] leading-relaxed max-w-[58ch] mx-auto">
-            Scroll through the five pillars that shape every student&apos;s journey here.
+            {d.introText}
           </p>
           <div className="mt-5 md:mt-8 flex items-center justify-center gap-2 text-muted text-[0.8rem] font-mono tracking-wider">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -61,7 +64,7 @@ export default async function WhyMLRITPage() {
       <MLRITStory />
 
       {/* ── All interactive story sections (client boundary) ─────── */}
-      <WhyMLRITSections />
+      <WhyMLRITSections data={d} />
     </>
   );
 }

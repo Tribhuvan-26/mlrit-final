@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import type { SCOPE } from '@/lib/content/pages/clubs-data-pages';
 
 import ScopeHero                   from './components/ScopeHero';
 import ScopeQuote                  from './components/ScopeQuote';
@@ -12,7 +13,7 @@ import ScopeBuiltTool              from './components/ScopeBuiltTool';
 import ScopeAtmosphere             from './components/ScopeAtmosphere';
 import ScopeGlow                   from './components/ScopeGlow';
 
-export default function SCOPEClubPage() {
+export default function SCOPEClubPage({ content }: { content: typeof SCOPE }) {
   useEffect(() => {
     window.history.scrollRestoration = 'manual';
     return () => { window.history.scrollRestoration = 'auto'; };
@@ -24,16 +25,16 @@ export default function SCOPEClubPage() {
   return (
     // overflow-x:clip (not hidden) — preserves position:sticky for all children
     <div ref={pageRef} className="relative bg-[#07090b] text-white" style={{ overflowX: 'clip' }}>
-      <ScopeAtmosphere />
+      <ScopeAtmosphere video={content.heroVideo} />
       <ScopeGlow endRef={howItWorksRef} />
 
-      <ScopeHero />
-      <ScopeQuote />
-      <ScopeAbout />
-      <ScopeHowItWorks sectionRef={howItWorksRef} />
-      <ScopeCollectionGallery />
-      <ScopeMemoryLane />
-      <ScopeBuiltTool />
+      <ScopeHero content={content} />
+      <ScopeQuote content={content} />
+      <ScopeAbout content={content} />
+      <ScopeHowItWorks content={content} sectionRef={howItWorksRef} />
+      <ScopeCollectionGallery content={content} />
+      <ScopeMemoryLane content={content} />
+      <ScopeBuiltTool content={content} />
     </div>
   );
 }

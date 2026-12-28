@@ -1,54 +1,27 @@
 'use client';
 
 
-import { asText } from '@/lib/content/sections';import { useState } from 'react';
+import { asText } from '@/lib/content/values';import { useMemo, useState } from 'react';
 import PageHeader from '@/components/PageHeader';
 import Reveal from '@/components/motion/Reveal';
 import SideQuickNav from '@/components/SideQuickNav';
 import AdmissionsQuickNav from '@/components/AdmissionsQuickNav';
+import type { SCHOLARSHIPS } from '@/lib/content/pages/admissions-data-guides';
 
-// ── Scholarship data ───────────────────────────────────────────────────────
-const SCHOLARSHIPS = [
-  {
-    id: 'sports',
-    badge: 'Sports',
-    title: 'Sports Scholarship',
-    color: 'border-secondary/30 bg-green-50/40',
-    badgeColor: 'bg-green-50 border-green-200 text-secondary',
-    eligibility: 'Students who have represented at state, national or international level in any recognised sport. Valid participation/achievement certificate from a recognised sports authority required.',
-    benefit: 'Partial to full tuition fee waiver based on level of achievement — state, national or international representation.',
-    amount: 'Up to full tuition fee',
-    howToApply: 'Submit achievement certificates, recommendation from sports authority and scholarship application form to the Dean of Student Affairs at the time of admission.',
-  },
-  {
-    id: 'industry',
-    badge: 'Industry / External',
-    title: 'Industry & External Scholarships',
-    color: 'border-primary/30 bg-orange-50/40',
-    badgeColor: 'bg-orange-50 border-orange-200 text-primary',
-    eligibility: 'MLRIT has an active MoU with Cybage Khushboo Charitable Trust offering 15 scholarships per year to B.Tech students. Family income below ₹4 lakh per annum. 60%+ in Class 10, Intermediate or Diploma.',
-    benefit: 'Full or partial fee support as defined by the industry partner or charitable trust. Renewable annually based on academic performance.',
-    amount: 'As per scheme',
-    howToApply: 'Apply through the respective trust/partner portal (e.g. cybagekhushboo.org). Submit mark sheets, income certificate, caste certificate and bank details.',
-  },
-  {
-    id: 'scst',
-    badge: 'SC / ST / EWS',
-    title: 'SC / ST / EWS Fee Reimbursement',
-    color: 'border-secondary/30 bg-green-50/40',
-    badgeColor: 'bg-green-50 border-green-200 text-secondary',
-    eligibility: 'Students belonging to Scheduled Caste, Scheduled Tribe or Economically Weaker Section categories. Valid caste/EWS certificate from competent authority. Family income as per state government norms.',
-    benefit: 'Full tuition fee reimbursement under AP/TS state government ePass scheme. Applicable for Convener quota seats.',
-    amount: 'Full tuition fee (state scheme)',
-    howToApply: 'Apply through AP ePass / TS ePass portal after admission. Submit caste/EWS certificate, income certificate and bank account details.',
-  },
+type Data = typeof SCHOLARSHIPS;
+
+const CARD_STYLES = [
+  { color: 'border-secondary/30 bg-green-50/40', badgeColor: 'bg-green-50 border-green-200 text-secondary' },
+  { color: 'border-primary/30 bg-orange-50/40', badgeColor: 'bg-orange-50 border-orange-200 text-primary' },
 ];
 
-function ScholarshipCard({ s }: { s: (typeof SCHOLARSHIPS)[number] }) {
+function ScholarshipCard({ s, style, data }: {
+  s: Data['scholarships'][number]; style: (typeof CARD_STYLES)[number]; data: Data;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={`border-2 rounded-2xl overflow-hidden transition-all duration-300 ${s.color} ${open ? 'shadow-card-strong' : 'shadow-card-soft'}`}>
+    <div className={`border-2 rounded-2xl overflow-hidden transition-all duration-300 ${style.color} ${open ? 'shadow-card-strong' : 'shadow-card-soft'}`}>
       {/* Header */}
       <button
         className="w-full flex items-start justify-between gap-4 p-4 md:p-6 text-left"
@@ -56,7 +29,7 @@ function ScholarshipCard({ s }: { s: (typeof SCHOLARSHIPS)[number] }) {
         aria-expanded={open}
       >
         <div className="flex flex-col gap-2">
-          <span className={`inline-flex items-center px-3 py-1 rounded-full border text-[0.68rem] font-mono font-bold tracking-widest uppercase ${s.badgeColor} w-fit`}>
+          <span className={`inline-flex items-center px-3 py-1 rounded-full border text-[0.68rem] font-mono font-bold tracking-widest uppercase ${style.badgeColor} w-fit`}>
             {s.badge}
           </span>
           <h3 className="font-sans font-bold text-[1.12rem] text-foreground">{s.title}</h3>
@@ -79,11 +52,11 @@ function ScholarshipCard({ s }: { s: (typeof SCHOLARSHIPS)[number] }) {
       >
         <div className="px-4 pb-5 md:px-6 md:pb-7 grid md:grid-cols-3 gap-3 md:gap-5 border-t border-border/50 pt-5">
           {[
-            { heading: 'Eligibility',  text: s.eligibility  },
-            { heading: 'Benefit',      text: s.benefit      },
-            { heading: 'How to Apply', text: s.howToApply   },
-          ].map(item => (
-            <div key={item.heading}>
+            { heading: data.eligibilityHeading, text: s.eligibility  },
+            { heading: data.benefitHeading, text: s.benefit      },
+            { heading: data.howToApplyHeading, text: s.howToApply   },
+          ].map((item, i) => (
+            <div key={i}>
               <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-secondary font-bold mb-2">{item.heading}</p>
               <p className="text-muted text-[0.9rem] leading-relaxed">{item.text}</p>
             </div>
@@ -94,12 +67,9 @@ function ScholarshipCard({ s }: { s: (typeof SCHOLARSHIPS)[number] }) {
   );
 }
 
-const NAV_ITEMS = [
-  { id: 'scholarships', label: 'Scholarships' },
-];
-
-export default function ScholarshipsPageView({ content }: { content: Record<string, unknown> }) {
+export default function ScholarshipsPageView({ content, data }: { content: Record<string, unknown>; data: Data }) {
   const copy = (key: string, fallback: string) => asText(content[key], fallback);
+  const navItems = useMemo(() => [{ id: 'scholarships', label: data.sideMenuLabel }], [data.sideMenuLabel]);
   return (
     <>
       <PageHeader
@@ -120,7 +90,7 @@ export default function ScholarshipsPageView({ content }: { content: Record<stri
         <div className="lg:flex lg:gap-0 items-start">
           <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
             <div className="pt-12 pl-6">
-              <SideQuickNav items={NAV_ITEMS} />
+              <SideQuickNav items={navItems} />
             </div>
           </aside>
           <div className="flex-1 min-w-0 py-10 md:py-14">
@@ -144,9 +114,9 @@ export default function ScholarshipsPageView({ content }: { content: Record<stri
 
                 {/* Scholarship cards */}
                 <div className="flex flex-col gap-3 md:gap-5">
-                  {SCHOLARSHIPS.map((s, i) => (
-                    <Reveal key={s.id} preset="up" delay={i * 0.08}>
-                      <ScholarshipCard s={s} />
+                  {data.scholarships.map((s, i) => (
+                    <Reveal key={i} preset="up" delay={i * 0.08}>
+                      <ScholarshipCard s={s} style={CARD_STYLES[i % CARD_STYLES.length]} data={data} />
                     </Reveal>
                   ))}
                 </div>
@@ -157,7 +127,7 @@ export default function ScholarshipsPageView({ content }: { content: Record<stri
                     <h3 className="font-sans font-bold text-[1.05rem] mb-3">{copy('governmentExternalSchemes', 'Government & External Schemes')}</h3>
                     <p className="text-white/80 text-[0.9rem] leading-relaxed mb-4">{copy('studentsMayAlsoBenefit', 'Students may also benefit from the following state and central government schemes: AP ePass / TS ePass fee reimbursement, Post-Matric Scholarship for SC/ST/OBC, EWS scholarships, and AICTE/UGC sponsored fellowships.')}</p>
                     <a
-                      href="https://telanganaepass.cgg.gov.in"
+                      href={data.epassPortalLink}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 border border-white/25 text-white font-semibold text-sm hover:bg-white/25 transition-colors"

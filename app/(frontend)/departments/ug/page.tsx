@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import { Section, H2, Lede } from '@/components/PageSection';
-import { DEPARTMENTS } from '@/lib/departments';
+import { getDepartments } from '@/lib/departments-store';
+import { getPageData } from '@/lib/content/page-data';
+import { UG_PAGE } from '@/lib/content/pages/departments-data';
 import AcademicsQuickNav from '@/components/AcademicsQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 
 export const metadata: Metadata = { title: 'Undergraduate Programmes — MLRIT' };
 
@@ -13,10 +15,11 @@ export default async function UGPage() {
   const row = await getSection('departments', 'ug').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
-  const ugs = DEPARTMENTS
+  const [t, departments] = await Promise.all([getPageData('departments/ug', UG_PAGE), getDepartments()]);
+  const ugs = departments
     .filter((d) => d.level === 'ug' && d.slug !== 'hs')
     .sort((a, b) => a.short.localeCompare(b.short));
-  const freshman = DEPARTMENTS.find((d) => d.slug === 'hs');
+  const freshman = departments.find((d) => d.slug === 'hs');
   const allUgs = freshman ? [freshman, ...ugs] : ugs;
   return (
     <>
@@ -30,7 +33,7 @@ export default async function UGPage() {
       />
       <AcademicsQuickNav active="/departments/ug" />
       <Section>
-        <H2 italic="branches">{copy('engineering', 'Engineering')}</H2>
+        <H2 italic={t.engineeringItalic}>{copy('engineering', 'Engineering')}</H2>
         <Lede>{copy('everyBTechBranch', 'Every B.Tech branch at MLRIT is JNTUH-affiliated, AICTE-approved and offered as a 4-year programme.')}</Lede>
         <div className="mt-6 md:mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
           {allUgs.map((d) => (

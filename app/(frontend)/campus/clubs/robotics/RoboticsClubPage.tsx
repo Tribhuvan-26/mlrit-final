@@ -14,165 +14,17 @@ import {
   AnimatePresence,
 } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import type { ROBOTICS } from '@/lib/content/pages/clubs-data-robotics';
 
 // ─── Design constants ─────────────────────────────────────────────────────────
 
 const EASE_OUT_QUART = [0.16, 1, 0.3, 1] as const;
-const INSTAGRAM_URL = 'https://www.instagram.com/mlrit_robotic_club/';
-const LINKEDIN_URL = 'https://www.linkedin.com/company/mlrit_robotic_club/';
 
-// ─── Club data (sourced from PDF) ─────────────────────────────────────────────
-
-const roboticsClub = {
-  name: 'Robotics Club',
-  dept: 'Under the ECE Department · MLR Institute of Technology',
-  tagline:
-    'Passionate innovators exploring Robotics, AI, Embedded Systems, and Automation through hands-on learning.',
-  about:
-    'The Robotics Club is a platform for students to explore emerging technologies and transform their ideas into practical engineering solutions. Through workshops, projects, competitions, and collaborations, the club prepares students to address real-world engineering challenges.',
-  purpose:
-    'The club exists to inspire students to develop technology that addresses real-world challenges, provide hands-on learning through robotics projects, and foster creativity, innovation, and critical thinking.',
-  collaborations: [
-    {
-      name: 'IETE',
-      full: 'Institution of Electronics and Telecommunication Engineers',
-      desc: 'Technical education, workshops, seminars, networking, and career development.',
-    },
-    {
-      name: 'IIC',
-      full: "Institution's Innovation Council",
-      desc: 'A Ministry of Education initiative supporting project development, hackathons, competitions, and problem-solving.',
-    },
-    {
-      name: 'IEEE RAS',
-      full: 'IEEE Robotics and Automation Society',
-      desc: 'Technical learning, competitions, conferences, networking, and career readiness.',
-    },
-  ],
-  objectives: [
-    'Inspire innovation and creativity among students',
-    'Develop practical robotics and automation skills',
-    'Encourage teamwork and problem-solving',
-    'Provide exposure to emerging technologies',
-    'Promote project-based and experiential learning',
-    'Prepare students to become future technology leaders',
-    'Encourage participation in technical competitions and project exhibitions',
-  ],
-  activityPillars: [
-    {
-      title: 'Workshops & Training',
-      items: [
-        'PCB design and development workshops',
-        'Robotics workshops',
-        'Embedded systems workshops',
-        'ARM architecture and microcontroller-based learning',
-        'Technical training sessions',
-      ],
-    },
-    {
-      title: 'Competitions & Challenges',
-      items: [
-        'Robothons',
-        'Robotech events',
-        'Robo games',
-        'Circuit debugging challenges',
-        'Project-based competitions',
-      ],
-    },
-    {
-      title: 'Knowledge Sharing',
-      items: [
-        'Technical talks',
-        'IEEE RAS sessions',
-        'Seminars and interactive sessions',
-        'Paper and poster presentations',
-      ],
-    },
-    {
-      title: 'Innovation & Projects',
-      items: [
-        'Real-world robotics projects',
-        'Embedded-system-based projects',
-        'Automation solutions',
-        'Project exhibitions',
-        'Prototype development',
-      ],
-    },
-  ],
-  notableProjects: [
-    {
-      name: 'Bore Bot',
-      subtitle: 'Borewell Rescue Robot',
-      desc: 'Rescues people, especially children, trapped in narrow borewells.',
-    },
-    {
-      name: 'Brain-Controlled Wheelchair',
-      subtitle: 'Assistive Technology',
-      desc: 'An intelligent mobility device allowing people with severe physical disabilities to control movement using brain signals.',
-    },
-    {
-      name: 'AquaBotX',
-      subtitle: 'Environmental Monitoring',
-      desc: 'An autonomous robot that monitors water quality and collects real-time environmental data.',
-    },
-    {
-      name: 'Winding Machine',
-      subtitle: 'Industrial Automation',
-      desc: 'An automated machine that winds wire or thread onto a spool with precision, speed, and consistency.',
-    },
-  ],
-  achievements: [
-    'Participation in Robo Games / Bots, Project Expos, and technical competitions',
-    'Paper and poster presentations',
-    'Student internships',
-    'PCB boards developed by club members',
-    'News and media coverage',
-    '10th Anniversary Celebrations',
-  ],
-  events: [
-    {
-      name: 'PCB Workshop',
-      date: 'August 12 & 13, 2026',
-      target: '1st & 2nd Year Students',
-      type: 'Workshop',
-      instagramUrl: 'https://www.instagram.com/p/DHP8mINvDQt/',
-      image: '/images/students/reel-ece.png',
-      desc: 'Hands-on printed circuit board design and development workshop covering industry-grade PCB tools and techniques.',
-    },
-    {
-      name: 'Robothon',
-      date: 'September 2, 2026',
-      target: 'All 4 Years',
-      type: 'Competition',
-      instagramUrl: 'https://www.instagram.com/p/DB-8Cgyz8ym/',
-      image: '/images/students/faculty-seminar.png',
-      desc: 'MLRIT\'s flagship robotics competition where teams design, build, and compete with autonomous and semi-autonomous robots.',
-    },
-    {
-      name: 'Robotech',
-      date: 'February 2, 2027',
-      target: 'National Players',
-      type: 'National Event',
-      instagramUrl: 'https://www.instagram.com/p/C6F73JXvS3R/',
-      image: '/images/students/campus-group.png',
-      desc: 'National-level robotics technology event attracting participants from across India. Robot arena battles and technical showcases.',
-    },
-  ],
-  memoryLane: [
-    { id: 'r1', src: '/images/clubs/robotics/memory-1.jpg',  alt: 'Robotics Club members working on a project' },
-    { id: 'r2', src: '/images/clubs/robotics/memory-2.jpg',  alt: 'Students at a Robotics Club workshop' },
-    { id: 'r3', src: '/images/clubs/robotics/memory-3.jpg',  alt: 'Robotics competition at MLRIT' },
-    { id: 'r4', src: '/images/clubs/robotics/memory-4.jpg',  alt: 'Robotics Club event moments' },
-    { id: 'r5', src: '/images/clubs/robotics/memory-5.jpg',  alt: 'Students building robots together' },
-    { id: 'r6', src: '/images/clubs/robotics/memory-6.jpg',  alt: 'Robotics Club collaboration session' },
-    { id: 'r7', src: '/images/clubs/robotics/memory-7.jpg',  alt: 'Project expo demonstration' },
-    { id: 'r8', src: '/images/clubs/robotics/memory-8.png',  alt: 'Robotics Club campus memories' },
-  ],
-};
+type Content = typeof ROBOTICS;
 
 // ─── Persistent Instagram CTA ─────────────────────────────────────────────────
 
-function InstagramCTA() {
+function InstagramCTA({ content }: { content: Content }) {
   const [isFloating, setIsFloating] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -190,7 +42,7 @@ function InstagramCTA() {
     <>
       {/* Hero-inline CTA — visible when hero is in view */}
       <motion.a
-        href={INSTAGRAM_URL}
+        href={content.instagramLink}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Visit Robotics Club on Instagram"
@@ -199,7 +51,7 @@ function InstagramCTA() {
         transition={{ duration: 0.7, delay: 1.2, ease: EASE_OUT_QUART }}
         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-sans font-bold text-[0.82rem] tracking-tight border border-white/25 text-white transition-all duration-300 hover:border-white/60 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 group"
       >
-        Follow on Instagram
+        {content.followButton}
         <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
       </motion.a>
 
@@ -214,7 +66,7 @@ function InstagramCTA() {
             className="fixed z-50 bottom-6 right-6 md:bottom-8 md:right-8"
           >
             <a
-              href={INSTAGRAM_URL}
+              href={content.instagramLink}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Robotics Club on Instagram (opens in new tab)"
@@ -222,7 +74,7 @@ function InstagramCTA() {
               style={{ backgroundColor: '#0c0c0e' }}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" aria-hidden />
-              Robotics Club
+              {content.floatingButton}
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
             </a>
           </motion.div>
@@ -234,7 +86,7 @@ function InstagramCTA() {
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
-function RoboticsHero() {
+function RoboticsHero({ content }: { content: Content }) {
   const prefersReduced = useReducedMotion();
 
   return (
@@ -245,7 +97,7 @@ function RoboticsHero() {
     >
       {/* Background image */}
       <Image
-        src="/images/clubs/robotics-hero.png"
+        src={content.heroImage}
         alt=""
         fill
         priority
@@ -276,7 +128,7 @@ function RoboticsHero() {
           aria-label="Robotics Club logo"
         >
           <Image
-            src="/images/clubs/robotics-logo.png"
+            src={content.logo}
             alt="Robotics Club logo"
             width={80}
             height={80}
@@ -302,7 +154,7 @@ function RoboticsHero() {
           animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           transition={{ duration: 1.1, delay: 0.1, ease: EASE_OUT_QUART }}
         >
-          ROBOTICS
+          {content.heroTitle}
         </motion.h1>
 
         {/* CLUB — enters from below */}
@@ -320,7 +172,7 @@ function RoboticsHero() {
           transition={{ duration: 1.1, delay: 0.1, ease: EASE_OUT_QUART }}
           aria-hidden="true"
         >
-          CLUB
+          {content.heroTitleAccent}
         </motion.span>
 
         {/* Tagline */}
@@ -336,7 +188,7 @@ function RoboticsHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.65, ease: EASE_OUT_QUART }}
         >
-          ECE Department · MLR Institute of Technology
+          {content.heroTagline}
         </motion.p>
 
         {/* CTA */}
@@ -346,7 +198,7 @@ function RoboticsHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.85, ease: EASE_OUT_QUART }}
         >
-          <InstagramCTA />
+          <InstagramCTA content={content} />
         </motion.div>
       </div>
 
@@ -365,7 +217,7 @@ function RoboticsHero() {
 
 // ─── About section ────────────────────────────────────────────────────────────
 
-function RoboticsAbout() {
+function RoboticsAbout({ content }: { content: Content }) {
   return (
     <section
       className="w-full"
@@ -379,7 +231,7 @@ function RoboticsAbout() {
           style={{ color: '#01741f' }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden />
-          About the Club
+          {content.aboutEyebrow}
         </span>
 
         {/* Two-column: large statement + details */}
@@ -390,9 +242,9 @@ function RoboticsAbout() {
               className="font-sans font-black tracking-tighter-2 leading-[1.04]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.8rem)', color: '#0f0f0f' }}
             >
-              What is the{' '}
+              {content.aboutHeading}{' '}
               <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>
-                Robotics Club?
+                {content.aboutHeadingAccent}
               </span>
             </h2>
 
@@ -400,7 +252,7 @@ function RoboticsAbout() {
               className="mt-4 md:mt-6 font-sans leading-relaxed"
               style={{ fontSize: 'clamp(1rem, 1.25vw, 1.15rem)', color: '#5e5d57', maxWidth: 520 }}
             >
-              {roboticsClub.about}
+              {content.about}
             </p>
 
             {/* Purpose callout */}
@@ -412,7 +264,7 @@ function RoboticsAbout() {
                 className="font-display italic"
                 style={{ fontSize: 'clamp(1.05rem, 1.4vw, 1.25rem)', color: '#0f0f0f', lineHeight: 1.4 }}
               >
-                &ldquo;{roboticsClub.tagline}&rdquo;
+                &ldquo;{content.tagline}&rdquo;
               </p>
             </blockquote>
           </div>
@@ -425,11 +277,11 @@ function RoboticsAbout() {
                 className="font-sans font-bold mb-4"
                 style={{ fontSize: '0.82rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#9d9b94' }}
               >
-                Key Objectives
+                {content.objectivesHeading}
               </h3>
               <ul className="space-y-2.5">
-                {roboticsClub.objectives.map((obj) => (
-                  <li key={obj} className="flex items-start gap-3">
+                {content.objectives.map((obj, i) => (
+                  <li key={i} className="flex items-start gap-3">
                     <span
                       className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0"
                       style={{ backgroundColor: '#e85d04' }}
@@ -452,12 +304,12 @@ function RoboticsAbout() {
                 className="font-sans font-bold mb-4"
                 style={{ fontSize: '0.82rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#9d9b94' }}
               >
-                Collaborations
+                {content.collaborationsHeading}
               </h3>
               <div className="space-y-3">
-                {roboticsClub.collaborations.map((collab) => (
+                {content.collaborations.map((collab, i) => (
                   <div
-                    key={collab.name}
+                    key={i}
                     className="p-4 rounded-xl"
                     style={{ backgroundColor: '#f1ece1', border: '1px solid #e8e2d2' }}
                   >
@@ -466,11 +318,11 @@ function RoboticsAbout() {
                         {collab.name}
                       </span>
                       <span className="font-sans text-[0.72rem]" style={{ color: '#9d9b94' }}>
-                        {collab.full}
+                        {collab.fullName}
                       </span>
                     </div>
                     <p className="font-sans text-[0.8rem] leading-snug" style={{ color: '#5e5d57' }}>
-                      {collab.desc}
+                      {collab.description}
                     </p>
                   </div>
                 ))}
@@ -485,12 +337,12 @@ function RoboticsAbout() {
             className="font-sans font-black mb-4 md:mb-6"
             style={{ fontSize: 'clamp(1.25rem, 2vw, 1.75rem)', color: '#0f0f0f' }}
           >
-            Achievements &amp;{' '}
-            <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>Recognition</span>
+            {content.achievementsHeading}{' '}
+            <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>{content.achievementsHeadingAccent}</span>
           </h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {roboticsClub.achievements.map((item) => (
-              <li key={item} className="flex items-start gap-3 p-4 rounded-xl" style={{ backgroundColor: '#f1ece1', border: '1px solid #e8e2d2' }}>
+            {content.achievements.map((item, i) => (
+              <li key={i} className="flex items-start gap-3 p-4 rounded-xl" style={{ backgroundColor: '#f1ece1', border: '1px solid #e8e2d2' }}>
                 <span className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: '#c9a84c' }} aria-hidden />
                 <span className="font-sans text-[0.87rem] leading-snug" style={{ color: '#27272a' }}>
                   {item}
@@ -506,7 +358,7 @@ function RoboticsAbout() {
 
 // ─── Activities section ───────────────────────────────────────────────────────
 
-function RoboticsActivities() {
+function RoboticsActivities({ content }: { content: Content }) {
   return (
     <section
       className="w-full"
@@ -525,27 +377,27 @@ function RoboticsActivities() {
             style={{ color: '#01741f' }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden />
-            What We Do
+            {content.activitiesEyebrow}
           </span>
           <h2
             className="font-sans font-black tracking-tighter-2 leading-[1.04]"
             style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: '#0f0f0f' }}
           >
-            Build. Compete.{' '}
-            <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>Innovate.</span>
+            {content.activitiesHeading}{' '}
+            <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>{content.activitiesHeadingAccent}</span>
           </h2>
         </div>
 
         {/* Activity pillars */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-9 md:mb-16">
-          {roboticsClub.activityPillars.map((pillar, i) => (
+          {content.pillars.map((pillar, i) => (
             <div
-              key={pillar.title}
+              key={i}
               className="p-4 md:p-6 rounded-2xl"
               style={{
                 backgroundColor: '#faf7f0',
                 border: '1px solid #e8e2d2',
-                borderTop: `3px solid ${['#e85d04', '#01741f', '#1e3a5f', '#c9a84c'][i]}`,
+                borderTop: `3px solid ${['#e85d04', '#01741f', '#1e3a5f', '#c9a84c'][i % 4]}`,
               }}
             >
               <h3
@@ -555,8 +407,8 @@ function RoboticsActivities() {
                 {pillar.title}
               </h3>
               <ul className="space-y-2">
-                {pillar.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
+                {pillar.items.map((item, j) => (
+                  <li key={j} className="flex items-start gap-2">
                     <span className="text-[0.6rem] mt-1 flex-shrink-0" style={{ color: '#9d9b94' }}>▸</span>
                     <span className="font-sans text-[0.8rem] leading-snug" style={{ color: '#5e5d57' }}>
                       {item}
@@ -574,12 +426,12 @@ function RoboticsActivities() {
             className="font-sans font-black mb-5 md:mb-8"
             style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.25rem)', color: '#0f0f0f' }}
           >
-            Notable Projects
+            {content.projectsHeading}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {roboticsClub.notableProjects.map((project, i) => (
+            {content.projects.map((project, i) => (
               <div
-                key={project.name}
+                key={i}
                 className="flex gap-4 md:gap-5 p-4 md:p-6 rounded-2xl"
                 style={{ backgroundColor: '#faf7f0', border: '1px solid #e8e2d2' }}
               >
@@ -598,7 +450,7 @@ function RoboticsActivities() {
                     {project.subtitle}
                   </p>
                   <p className="font-sans text-[0.82rem] leading-relaxed" style={{ color: '#5e5d57' }}>
-                    {project.desc}
+                    {project.description}
                   </p>
                 </div>
               </div>
@@ -612,8 +464,9 @@ function RoboticsActivities() {
 
 // ─── Events section ───────────────────────────────────────────────────────────
 
-function RoboticsEvents() {
+function RoboticsEvents({ content }: { content: Content }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [featured, ...others] = content.events;
 
   return (
     <section
@@ -633,18 +486,18 @@ function RoboticsEvents() {
             style={{ color: '#01741f' }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden />
-            Events
+            {content.eventsEyebrow}
           </span>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h2
               className="font-sans font-black tracking-tighter-2 leading-[1.04]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: '#0f0f0f' }}
             >
-              Our Flagship{' '}
-              <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>Events</span>
+              {content.eventsHeading}{' '}
+              <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>{content.eventsHeadingAccent}</span>
             </h2>
             <p className="font-sans text-[0.85rem] max-w-[320px]" style={{ color: '#9d9b94' }}>
-              Academic Year 2026–2027 · Tentative schedule subject to change
+              {content.eventsNote}
             </p>
           </div>
         </div>
@@ -652,26 +505,28 @@ function RoboticsEvents() {
         {/* Editorial event layout: 1 large + 2 smaller */}
         <div className="grid grid-cols-1 md:grid-cols-[1.6fr_1fr] gap-5">
           {/* Featured event — left */}
-          {roboticsClub.events[0] && (
+          {featured && (
             <a
-              href={roboticsClub.events[0].instagramUrl}
+              href={featured.link}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${roboticsClub.events[0].name} — view on Instagram`}
+              aria-label={`${featured.name} — view on Instagram`}
               className="group relative overflow-hidden rounded-2xl block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
               style={{ height: 'clamp(320px, 40vw, 520px)' }}
               onMouseEnter={() => setHoveredIdx(0)}
               onMouseLeave={() => setHoveredIdx(null)}
             >
-              <Image
-                src={roboticsClub.events[0].image}
-                alt={roboticsClub.events[0].name}
-                fill
-                quality={80}
-                sizes="(max-width: 768px) 100vw, 60vw"
-                className="object-cover transition-transform duration-700"
-                style={{ transform: hoveredIdx === 0 ? 'scale(1.04)' : 'scale(1)' }}
-              />
+              {featured.image && (
+                <Image
+                  src={featured.image}
+                  alt={featured.name}
+                  fill
+                  quality={80}
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  className="object-cover transition-transform duration-700"
+                  style={{ transform: hoveredIdx === 0 ? 'scale(1.04)' : 'scale(1)' }}
+                />
+              )}
               {/* Overlay */}
               <div
                 className="absolute inset-0 transition-opacity duration-500"
@@ -687,25 +542,25 @@ function RoboticsEvents() {
                   className="inline-block px-2.5 py-1 rounded-full font-mono text-[0.54rem] font-bold tracking-[0.14em] uppercase mb-3 text-white"
                   style={{ backgroundColor: '#e85d04' }}
                 >
-                  {roboticsClub.events[0].type}
+                  {featured.type}
                 </span>
                 <h3 className="font-sans font-black text-white mb-1" style={{ fontSize: 'clamp(1.2rem, 2.5vw, 2rem)' }}>
-                  {roboticsClub.events[0].name}
+                  {featured.name}
                 </h3>
                 <p className="text-white/60 font-sans text-[0.82rem] mb-3 leading-relaxed max-w-[380px]"
                   style={{ opacity: hoveredIdx === 0 ? 1 : 0, transition: 'opacity 0.4s ease' }}
                 >
-                  {roboticsClub.events[0].desc}
+                  {featured.description}
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[0.62rem] font-bold tracking-wide text-white/40 uppercase">
-                    {roboticsClub.events[0].date}
+                    {featured.date}
                   </span>
                   <span
                     className="inline-flex items-center gap-1.5 font-sans text-[0.76rem] font-bold text-white transition-opacity duration-300"
                     style={{ opacity: hoveredIdx === 0 ? 1 : 0 }}
                   >
-                    View Event <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
+                    {content.viewFeaturedLabel} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
                   </span>
                 </div>
               </div>
@@ -714,12 +569,12 @@ function RoboticsEvents() {
 
           {/* Right column — 2 smaller events */}
           <div className="flex flex-col gap-5">
-            {roboticsClub.events.slice(1).map((event, idx) => {
+            {others.map((event, idx) => {
               const actualIdx = idx + 1;
               return (
                 <a
-                  key={event.name}
-                  href={event.instagramUrl}
+                  key={actualIdx}
+                  href={event.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${event.name} — view on Instagram`}
@@ -728,15 +583,17 @@ function RoboticsEvents() {
                   onMouseEnter={() => setHoveredIdx(actualIdx)}
                   onMouseLeave={() => setHoveredIdx(null)}
                 >
-                  <Image
-                    src={event.image}
-                    alt={event.name}
-                    fill
-                    quality={75}
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    className="object-cover transition-transform duration-700"
-                    style={{ transform: hoveredIdx === actualIdx ? 'scale(1.05)' : 'scale(1)' }}
-                  />
+                  {event.image && (
+                    <Image
+                      src={event.image}
+                      alt={event.name}
+                      fill
+                      quality={75}
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      className="object-cover transition-transform duration-700"
+                      style={{ transform: hoveredIdx === actualIdx ? 'scale(1.05)' : 'scale(1)' }}
+                    />
+                  )}
                   <div
                     className="absolute inset-0 transition-opacity duration-500"
                     style={{
@@ -759,7 +616,7 @@ function RoboticsEvents() {
                       className="text-white/55 font-sans text-[0.75rem] leading-snug mb-2 max-w-[260px]"
                       style={{ opacity: hoveredIdx === actualIdx ? 1 : 0, transition: 'opacity 0.35s ease' }}
                     >
-                      {event.desc}
+                      {event.description}
                     </p>
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[0.56rem] font-bold tracking-wide text-white/35 uppercase">
@@ -769,7 +626,7 @@ function RoboticsEvents() {
                         className="inline-flex items-center gap-1 font-sans text-[0.7rem] font-bold text-white transition-opacity duration-300"
                         style={{ opacity: hoveredIdx === actualIdx ? 1 : 0 }}
                       >
-                        View <ArrowUpRight className="w-3 h-3" aria-hidden />
+                        {content.viewLabel} <ArrowUpRight className="w-3 h-3" aria-hidden />
                       </span>
                     </div>
                   </div>
@@ -791,19 +648,8 @@ const CARD_GAP = 20;
 const STEP_MS = 520;
 const DELAY_MS = 1400;
 
-const MEMORY_CAPTIONS = [
-  'Building together.\nLearning by doing.',
-  'Every circuit.\nEvery competition.',
-  'Ideas become\ninventions here.',
-  'Late nights.\nBreakthrough moments.',
-  'Engineering\nas a team sport.',
-  'Real problems.\nReal solutions.',
-  'Where students\nbecome engineers.',
-  'One build at\na time.',
-];
-
-function RoboticsMemoryLane() {
-  const items = roboticsClub.memoryLane;
+function RoboticsMemoryLane({ content }: { content: Content }) {
+  const items = content.memories;
   const N = items.length;
   const tripled = [...items, ...items, ...items];
 
@@ -874,8 +720,7 @@ function RoboticsMemoryLane() {
 
   // Active index in the canonical items array
   const canonicalIdx = ((activeIdx % N) + N) % N;
-  const caption = MEMORY_CAPTIONS[canonicalIdx % MEMORY_CAPTIONS.length];
-  const captionLines = caption.split('\n');
+  const captionLines = items[canonicalIdx].caption.split('\n');
 
   return (
     <section
@@ -896,15 +741,15 @@ function RoboticsMemoryLane() {
               style={{ color: 'rgba(255,255,255,0.35)' }}
             >
               <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#c9a84c' }} aria-hidden />
-              Memory Lane
+              {content.memoryEyebrow}
             </span>
             <h2
               className="font-sans font-black tracking-tighter-2 leading-[1.04] text-white"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}
             >
-              Built together.{' '}
+              {content.memoryHeading}{' '}
               <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>
-                Remembered always.
+                {content.memoryHeadingAccent}
               </span>
             </h2>
           </div>
@@ -956,7 +801,7 @@ function RoboticsMemoryLane() {
             const isActive = i === activeIdx;
             return (
               <div
-                key={`${item.id}-${i}`}
+                key={i}
                 aria-hidden={i < N || i >= N * 2}
                 className="shrink-0 overflow-hidden"
                 style={{
@@ -969,15 +814,17 @@ function RoboticsMemoryLane() {
                 }}
               >
                 <div className="relative w-full h-full">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    quality={80}
-                    sizes={`${CARD_W}px`}
-                    className="object-cover object-center"
-                    draggable={false}
-                  />
+                  {item.image && (
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      quality={80}
+                      sizes={`${CARD_W}px`}
+                      className="object-cover object-center"
+                      draggable={false}
+                    />
+                  )}
                 </div>
               </div>
             );
@@ -1013,7 +860,7 @@ function RoboticsMemoryLane() {
 
 // ─── Footer CTA ───────────────────────────────────────────────────────────────
 
-function RoboticsFooterCTA() {
+function RoboticsFooterCTA({ content }: { content: Content }) {
   return (
     <section
       className="w-full"
@@ -1030,16 +877,16 @@ function RoboticsFooterCTA() {
           style={{ color: '#01741f' }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden />
-          Connect with us
+          {content.closingEyebrow}
         </span>
 
         <h2
           className="font-sans font-black tracking-tighter-2 leading-[1.04] mb-6"
           style={{ fontSize: 'clamp(2.2rem, 5vw, 5rem)', color: '#0f0f0f' }}
         >
-          Curious about{' '}
+          {content.closingHeading}{' '}
           <span className="font-display italic font-medium" style={{ color: '#c9a84c' }}>
-            Robotics?
+            {content.closingHeadingAccent}
           </span>
         </h2>
 
@@ -1047,31 +894,31 @@ function RoboticsFooterCTA() {
           className="font-sans leading-relaxed mb-6 md:mb-10 mx-auto"
           style={{ fontSize: 'clamp(0.95rem, 1.15vw, 1.1rem)', color: '#5e5d57', maxWidth: 500 }}
         >
-          Join a club meeting, follow us on Instagram, or walk up to the ECE labs. Everyone is welcome — first year or final year.
+          {content.closingText}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a
-            href={INSTAGRAM_URL}
+            href={content.instagramLink}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow Robotics Club on Instagram (opens in new tab)"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-sans font-bold text-[0.9rem] text-white transition-all duration-300 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 group"
             style={{ backgroundColor: '#0c0c0e' }}
           >
-            Instagram
+            {content.instagramButton}
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
           </a>
 
           <a
-            href={LINKEDIN_URL}
+            href={content.linkedinLink}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow Robotics Club on LinkedIn (opens in new tab)"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-sans font-bold text-[0.9rem] border transition-colors duration-300 hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 group"
             style={{ borderColor: 'rgba(15,15,15,0.2)', color: '#0f0f0f' }}
           >
-            LinkedIn
+            {content.linkedinButton}
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
           </a>
 
@@ -1080,7 +927,7 @@ function RoboticsFooterCTA() {
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-sans font-bold text-[0.9rem] border transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
             style={{ borderColor: 'rgba(15,15,15,0.15)', color: '#5e5d57' }}
           >
-            All Clubs &amp; Societies
+            {content.allClubsButton}
           </Link>
         </div>
       </div>
@@ -1090,15 +937,15 @@ function RoboticsFooterCTA() {
 
 // ─── Page root ────────────────────────────────────────────────────────────────
 
-export default function RoboticsClubPage() {
+export default function RoboticsClubPage({ content }: { content: Content }) {
   return (
     <div style={{ backgroundColor: '#faf7f0' }}>
-      <RoboticsHero />
-      <RoboticsAbout />
-      <RoboticsActivities />
-      <RoboticsEvents />
-      <RoboticsMemoryLane />
-      <RoboticsFooterCTA />
+      <RoboticsHero content={content} />
+      <RoboticsAbout content={content} />
+      <RoboticsActivities content={content} />
+      <RoboticsEvents content={content} />
+      <RoboticsMemoryLane content={content} />
+      <RoboticsFooterCTA content={content} />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 'use client';
 
-
-import { asText } from '@/lib/content/sections';import Reveal from '@/components/motion/Reveal';
+import { asText } from '@/lib/content/values';
+import type { PLACEMENTS_ALUMNI } from '@/lib/content/pages/placements-data-alumni';
+import Reveal from '@/components/motion/Reveal';
 import AlumniGlobe from '@/components/placements/AlumniGlobe';
 import PageHeader from '@/components/PageHeader';
 import PlacementHeadContact from '@/components/placements/PlacementHeadContact';
@@ -15,11 +16,10 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-const NAV_ITEMS = [
-  { id: 'alumni', label: 'Alumni' },
-];
-
-export default function PlacementsAlumniPageView({ content }: { content: Record<string, unknown> }) {
+export default function PlacementsAlumniPageView({ content, d }: {
+  content: Record<string, unknown>;
+  d: typeof PLACEMENTS_ALUMNI;
+}) {
   const copy = (key: string, fallback: string) => asText(content[key], fallback);
   const pathname = usePathname();
   return (
@@ -38,7 +38,7 @@ export default function PlacementsAlumniPageView({ content }: { content: Record<
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'alumni', label: d.sideNavLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -50,28 +50,22 @@ export default function PlacementsAlumniPageView({ content }: { content: Record<
             <Reveal>
               <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-warm/55">{copy('alumniNetwork', 'Alumni Network')}</span>
               <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-white text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.04]">
-                Re-<span className="font-display italic font-medium text-warm">{copy('member', 'Member.')}</span>
+                {d.headingLead}<span className="font-display italic font-medium text-warm">{copy('member', 'Member.')}</span>
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
               <p className="mt-6 text-white/65 leading-relaxed text-[1.06rem] max-w-[640px]">
-                Remember the late nights before exams, the friendships forged over group projects, the thrill of your first placement call?
-                Re-Member is MLRIT&apos;s invitation to return — as a part of the community that shaped you.
+                {d.intro}
               </p>
               <p className="mt-4 text-white/55 leading-relaxed text-[0.96rem] max-w-[600px]">
-                Reconnect with batchmates, mentor current students, attend alumni events, and stay part of an institution that never stopped being your home.
-                Whether you graduated last year or two decades ago, your story is still part of MLRIT&apos;s story.
+                {d.introSecond}
               </p>
             </Reveal>
 
             <Reveal delay={0.18}>
               <div className="mt-6 md:mt-10 grid sm:grid-cols-3 gap-5">
-                {[
-                  { title: 'Reconnect', body: 'Find former batchmates and faculty. Stay in touch with the people who mattered.' },
-                  { title: 'Mentor', body: 'Guide current students with your experience. Your insight can open the right door at the right time.' },
-                  { title: 'Contribute', body: 'Participate in placement drives, guest lectures, and alumni-student events on campus.' },
-                ].map((card, i) => (
-                  <div key={card.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                {d.cards.map((card, i) => (
+                  <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
                     <div className="w-2 h-2 rounded-full bg-warm mb-3" aria-hidden />
                     <h3 className="font-sans font-semibold text-white text-[0.95rem] mb-1">{card.title}</h3>
                     <p className="text-white/50 text-[0.82rem] leading-relaxed">{card.body}</p>
@@ -86,10 +80,10 @@ export default function PlacementsAlumniPageView({ content }: { content: Record<
                 <span
                   className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-warm text-white font-semibold text-[0.92rem] cursor-not-allowed opacity-70"
                   aria-label="Alumni portal — link coming soon"
-                  title="Alumni portal link pending confirmation"
+                  title={d.portalTooltip}
                 >{copy('alumniPortalComingSoon', 'Alumni Portal — Coming Soon')}</span>
                 <a
-                  href="mailto:placements@mlrinstitutions.ac.in"
+                  href={d.contactButtonLink}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white/80 font-semibold text-[0.92rem] hover:border-warm/50 hover:text-white transition-all"
                 >{copy('contactTPCell', 'Contact T&P Cell')}</a>
               </div>
@@ -100,7 +94,7 @@ export default function PlacementsAlumniPageView({ content }: { content: Record<
       </section>
 
       {/* Globe — alumni across the world */}
-      <AlumniGlobe />
+      <AlumniGlobe d={d} />
 
         </div>
       </div>

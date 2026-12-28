@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ChevronRight } from '../icons';
 import { resolveAssetUrl } from '@/lib/cdn/url';
+import type { HOME_HERO } from '@/lib/content/pages/site-data-home';
 import { sectionDomId, useMergedSection } from '@/lib/preview/context';
 
 const lineUp = {
@@ -19,6 +20,7 @@ const DEFAULT_BODY =
 const DEFAULT_FILM = '/videos/hero.mp4';
 const DEFAULT_POSTER = '/images/campus/SBS_1131.JPG';
 type HeroProps = {
+  text: typeof HOME_HERO;
   headlineLead?: string;
   headlineAccent?: string;
   body?: string;
@@ -28,7 +30,7 @@ type HeroProps = {
   poster?: string;
 };
 
-export default function Hero(props: HeroProps) {
+export default function Hero({ text, ...props }: HeroProps) {
   const { headlineLead, headlineAccent, body, film, poster } = useMergedSection('home/hero', props);
 
   const lead = headlineLead?.trim() || DEFAULT_HEADLINE_LEAD;
@@ -150,17 +152,17 @@ export default function Hero(props: HeroProps) {
 
               <div className="mt-7 md:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link
-                  href="#programs"
+                  href={text.primaryHref}
                   className="inline-flex items-center gap-2 rounded-full g2 bg-[#e85d04] text-white px-7 py-3.5 text-[0.8rem] font-bold uppercase tracking-[0.08em] shadow-[0_10px_28px_-10px_rgba(232,93,4,0.7)] hover:bg-[#c94f02] hover:-translate-y-[1px] transition-all duration-200"
                 >
-                  Explore Programmes
+                  {text.primaryLabel}
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  href="/about"
+                  href={text.secondaryHref}
                   className="inline-flex items-center gap-2 text-[0.8rem] font-bold uppercase tracking-[0.08em] text-white border-b-2 border-white/60 hover:border-white pb-1 transition-colors"
                 >
-                  About the Institute
+                  {text.secondaryLabel}
                 </Link>
               </div>
             </motion.div>

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 
 import { resolveAssetUrl } from '@/lib/cdn/url';
-import { asGalleryItems, asText } from '@/lib/content/sections';
+import { asGalleryItems, asText } from '@/lib/content/values';
+import type { HOME_EVENTS } from '@/lib/content/pages/site-data-home';
 import { sectionDomId, useMergedSection } from '@/lib/preview/context';
 
 type Slide = {
@@ -75,6 +76,7 @@ const SLIDES: Slide[] = [
 ];
 
 type EventsProps = {
+  text: typeof HOME_EVENTS;
   /** Gallery items from the CMS; falls back to the bundled SLIDES. */
   slides?: unknown;
 };
@@ -115,7 +117,7 @@ function slidesFrom(value: unknown): Slide[] {
   return mapped.length > 0 ? mapped : SLIDES;
 }
 
-export default function Events(props: EventsProps) {
+export default function Events({ text, ...props }: EventsProps) {
   // Live-preview draft wins over the saved props; the fallback is unchanged.
   const { slides } = useMergedSection('home/events', props);
   const SLIDE_LIST = slidesFrom(slides);
@@ -245,7 +247,7 @@ export default function Events(props: EventsProps) {
           className="font-display italic text-white/85 text-[clamp(1.25rem,1.6vw,1.8rem)] tracking-tight"
           style={{ textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}
         >
-          Our Clubs
+          {text.signature}
         </span>
       </div>
 
@@ -287,7 +289,7 @@ export default function Events(props: EventsProps) {
         onClick={() => jump((safeActive + 1) % SLIDE_LIST.length)}
         className="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-[7] inline-flex items-center gap-2 px-7 py-3 rounded-full g2 bg-white text-ink font-sans font-bold text-[0.78rem] tracking-[0.22em] uppercase hover:bg-warm transition-colors"
       >
-        Watch Next Event
+        {text.nextButton}
       </button>
 
       {/* Bottom-right thumbnail nav */}

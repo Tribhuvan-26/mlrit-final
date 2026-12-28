@@ -2,7 +2,8 @@
 
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import PlacementHeadContact from '@/components/placements/PlacementHeadContact';
-import { RECRUITERS, MOUS, type RecruiterLogo } from '@/lib/placements';
+import type { PLACEMENTS_RECRUITERS } from '@/lib/content/pages/placements-data';
+import type { Mou, RecruiterLogo } from '@/lib/placements';
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -15,19 +16,23 @@ const gradientText: React.CSSProperties = {
  * which forces a Client Component — so the CMS read has to happen in a server
  * parent and arrive as a prop.
  */
-export default function RecruitersPage({ logos }: { logos: RecruiterLogo[] }) {
+export default function RecruitersPage({ logos, mous, d }: {
+  logos: RecruiterLogo[];
+  mous: Mou[];
+  d: typeof PLACEMENTS_RECRUITERS;
+}) {
   return (
     <>
       {/* Recruiters */}
       <section className="bg-ink-2 text-white py-6 md:py-14 overflow-hidden">
         <div className="w-full px-4 md:px-10 lg:px-12">
           <Reveal>
-            <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-warm/55">Our Recruiters</span>
+            <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-warm/55">{d.eyebrow}</span>
             <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-white text-[clamp(2rem,3.6vw,3rem)] leading-[1.04]">
-              Top Hiring <span className="font-display italic font-medium text-warm">Partners.</span>
+              {d.heading} <span className="font-display italic font-medium text-warm">{d.headingItalic}</span>
             </h2>
             <p className="mt-4 text-white/55 max-w-[680px]">
-              Leading organisations across IT, product, consulting, and core engineering sectors recruit regularly from MLRIT.
+              {d.intro}
             </p>
             <PlacementHeadContact className="mt-6" />
           </Reveal>
@@ -48,8 +53,8 @@ export default function RecruitersPage({ logos }: { logos: RecruiterLogo[] }) {
         {/* Names cloud */}
         <div className="w-full px-4 md:px-10 lg:px-12 mt-6 md:mt-10">
           <Stagger className="flex flex-wrap gap-2" delay={0.025}>
-            {RECRUITERS.map((n) => (
-              <StaggerItem key={n}>
+            {d.names.map((n, i) => (
+              <StaggerItem key={i}>
                 <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 font-mono text-[0.72rem] tracking-[0.06em] text-white/80">
                   {n}
                 </span>
@@ -72,17 +77,17 @@ export default function RecruitersPage({ logos }: { logos: RecruiterLogo[] }) {
       <section className="bg-cream py-6 md:py-14">
         <div className="w-full px-4 md:px-10 lg:px-12">
           <Reveal>
-            <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">Industry Partnerships</span>
+            <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">{d.mouEyebrow}</span>
             <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2rem,3.6vw,3rem)] leading-[1.04]">
-              MoUs and <span className="font-display italic font-medium" style={gradientText}>Centres of Excellence.</span>
+              {d.mouHeading} <span className="font-display italic font-medium" style={gradientText}>{d.mouHeadingItalic}</span>
             </h2>
             <p className="mt-4 max-w-[720px] text-muted leading-relaxed">
-              Formal partnerships and Centres of Excellence with leading industry organisations — providing students with advanced domain training and direct placement pathways.
+              {d.mouIntro}
             </p>
           </Reveal>
           <Stagger className="mt-6 md:mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5" delay={0.08}>
-            {MOUS.map((m) => (
-              <StaggerItem key={m.name}>
+            {mous.map((m, i) => (
+              <StaggerItem key={i}>
                 <div className="rounded-2xl border border-border bg-white p-4 md:p-7 h-full hover:border-primary hover:-translate-y-1 transition-all">
                   <div className="flex items-start justify-between gap-3">
                     <div className="font-sans font-extrabold text-foreground text-lg">{m.name}</div>
@@ -97,7 +102,7 @@ export default function RecruitersPage({ logos }: { logos: RecruiterLogo[] }) {
                   <p className="mt-3 text-muted leading-relaxed text-[0.95rem]">{m.domain}</p>
                   {m.package && (
                     <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-warm-light border border-border font-mono text-[0.72rem] font-semibold tracking-wide text-foreground">
-                      Pkg · {m.package}
+                      {d.mouPackagePrefix} {m.package}
                     </div>
                   )}
                 </div>

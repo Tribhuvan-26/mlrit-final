@@ -250,10 +250,13 @@ def _extract_recruiters() -> Optional[str]:
 
 
 def _extract_fees() -> Optional[str]:
-    content = _read_file("app/admissions/fees/page.tsx")
-    if not content:
-        return None
-    const_text = _extract_const(content, "FEE_DATA")
+    return _extract_page_data("lib/content/pages/admissions-data.ts", "FEES")
+
+
+def _extract_page_data(path: str, const_name: str) -> Optional[str]:
+    """One page's copy, kept as a single exported object in lib/content/pages/."""
+    content = _read_file(path)
+    const_text = _extract_const(content, const_name) if content else None
     return _generic_block_text(const_text) if const_text else None
 
 
@@ -286,7 +289,7 @@ def _extract_iqac_content() -> Optional[str]:
         return text
 
     # Fall back to the live website page if the PDF is ever missing/unreadable.
-    return _extract_whole_file("app/iqac/page.tsx")
+    return _extract_whole_file("lib/iqac-content.ts")
 
 
 # Generic verb-phrases that, taken alone, sound admissions-related ("can I
@@ -311,7 +314,7 @@ WEBSITE_CONTENT_TOPICS: Dict[str, dict] = {
         "department_overridable": False,
         "nav_url": "/admissions/why-mlrit",
         "nav_target": None,
-        "extractor": lambda: _extract_whole_file("app/admissions/why-mlrit/page.tsx"),
+        "extractor": lambda: _extract_page_data("lib/content/pages/admissions-data-why.ts", "WHY_MLRIT"),
         "label": "MLRIT's Why-MLRIT page",
         # Fixed, deterministic closing line (not LLM-invented) — replaces
         # whatever free-form question the model would otherwise add, so the
@@ -334,7 +337,7 @@ WEBSITE_CONTENT_TOPICS: Dict[str, dict] = {
         "department_overridable": False,
         "nav_url": "/admissions",
         "nav_target": "admissions",
-        "extractor": lambda: _extract_whole_file("app/admissions/page.tsx"),
+        "extractor": lambda: _extract_page_data("lib/content/pages/admissions-data.ts", "ADMISSIONS_OVERVIEW"),
         "label": "the Admissions page",
     },
     "examinations_overview": {
@@ -591,7 +594,7 @@ WEBSITE_CONTENT_TOPICS: Dict[str, dict] = {
         "department_overridable": False,
         "nav_url": "/examinations/regulations",
         "nav_target": "examinations",
-        "extractor": lambda: _extract_whole_file("app/examinations/regulations/page.tsx"),
+        "extractor": lambda: _extract_page_data("lib/content/pages/examinations-data.ts", "REGULATIONS"),
         "label": "the Regulations page",
     },
 }

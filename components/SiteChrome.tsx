@@ -2,14 +2,18 @@
 
 import { usePathname } from 'next/navigation';
 
-import Chatbot from '@/components/Chatbot';
+import Chatbot, { type ChatbotText } from '@/components/Chatbot';
 import Footer, { type FooterContent } from '@/components/Footer';
 import { PageHeaderProvider, type HeaderOverride } from '@/lib/content/page-headers';
 import { PreviewProvider } from '@/lib/preview/context';
 import { BrochureProvider } from '@/lib/content/documents-client';
 import { DEFAULT_BROCHURE } from '@/lib/content/documents-shared';
-import Header from '@/components/Header';
-import SideButtons from '@/components/SideButtons';
+import Header, { type HeaderText } from '@/components/Header';
+import type { SearchText } from '@/components/SearchOverlay';
+import SideButtons, { type SideButtonsText } from '@/components/SideButtons';
+import { QuickNavTitle } from '@/components/SideQuickNav';
+import type { MenuItem } from '@/lib/content/menu';
+import type { SITE_FOOTER } from '@/lib/content/pages/site-data';
 import SmoothScroll from '@/components/SmoothScroll';
 
 /**
@@ -30,11 +34,23 @@ import SmoothScroll from '@/components/SmoothScroll';
 export default function SiteChrome({
   children,
   footer = {},
+  footerText,
+  menu,
+  headerText,
+  searchText,
+  sideButtonsText,
+  chatbotText,
   pageHeaders = {},
   brochureUrl = DEFAULT_BROCHURE,
 }: {
   children: React.ReactNode;
   footer?: FooterContent;
+  footerText: typeof SITE_FOOTER;
+  menu: MenuItem[];
+  headerText: HeaderText;
+  searchText: SearchText;
+  sideButtonsText: SideButtonsText;
+  chatbotText: ChatbotText;
   pageHeaders?: Record<string, HeaderOverride>;
   /** Prospectus link, shared by the side button and the chatbot. */
   brochureUrl?: string;
@@ -60,11 +76,13 @@ export default function SiteChrome({
         homepage sections use. Outside the preview iframe it does nothing. */}
     <PreviewProvider>
       <SmoothScroll />
-      <Header />
-      <main className="pt-[var(--header-h)]">{children}</main>
-      <Footer {...footer} />
-      <SideButtons brochureUrl={brochureUrl} />
-      <Chatbot brochureUrl={brochureUrl} />
+      <Header menu={menu} text={headerText} search={searchText} />
+      <main className="pt-[var(--header-h)]">
+        <QuickNavTitle.Provider value={headerText.quickNavTitle}>{children}</QuickNavTitle.Provider>
+      </main>
+      <Footer {...footer} text={footerText} />
+      <SideButtons brochureUrl={brochureUrl} text={sideButtonsText} />
+      <Chatbot brochureUrl={brochureUrl} text={chatbotText} />
     </PreviewProvider>
     </PageHeaderProvider>
     </BrochureProvider>

@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUp } from './icons';
-import { asRepeaterItems, asText } from '@/lib/content/sections';
+import { groupRows, isLink } from '@/lib/content/menu';
+import type { SITE_FOOTER } from '@/lib/content/pages/site-data';
+import { asRepeaterItems, asText } from '@/lib/content/values';
 
 // ── Main nav columns (kept clean — no Careers, no Academics) ──────────────
 const MAIN_COLS = [
@@ -50,67 +52,9 @@ const MAIN_COLS = [
   },
 ];
 
-// ── Useful Links — categorised, expandable ────────────────────────────────
-const USEFUL_SECTIONS = [
-  {
-    id: 'accreditation',
-    label: 'Accreditation & Rankings',
-    links: [
-      { label: 'AICTE Approvals',       href: '/old/aicte-approvals',       ext: false },
-      { label: 'NIRF Rankings',         href: '/old/nirf-ranked-institution', ext: false },
-      { label: 'NAAC SSR',              href: 'https://naac.mlrit.ac.in/',                   ext: true },
-      { label: 'NBA — DCP',             href: '/iqac/nba' },
-      { label: 'AQAR Reports',          href: '/iqac/aqar' },
-      { label: 'Rankings & Awards',     href: '/about/rankings-awards' },
-      { label: 'Mandatory Disclosures', href: '/old/mandatory-disclosures',  ext: false },
-    ],
-  },
-  {
-    id: 'governance',
-    label: 'Governance & Policies',
-    links: [
-      { label: 'UGC Undertaking',      href: 'https://files.mlrit.ac.in/uploads/UGC-2f_12b.pdf', ext: true },
-      { label: 'Service Rules',        href: 'https://files.mlrit.ac.in/uploads/gen/govern/Recruitment-policy-service%20rules.pdf', ext: true },
-      { label: 'Financial Statements', href: '/old/financial-statements',   ext: false },
-      { label: 'DPR',                  href: 'https://files.mlrit.ac.in/university/DPR.pdf', ext: true },
-      { label: 'Admission Policies',   href: '/admissions/policies' },
-      { label: 'OBE Portal',           href: 'https://103.15.62.235/ioncudos_mlrit_tier1/',  ext: true },
-      { label: 'Examination Policy',   href: '/examinations/exam-policy.pdf',                 ext: true },
-    ],
-  },
-  {
-    id: 'committees',
-    label: 'Committees & Cells',
-    links: [
-      { label: 'Anti-Ragging Committee',       href: 'https://files.mlrit.ac.in/uploads/Committees/Anti-Ragging_Disciplinary_Committee.pdf', ext: true },
-      { label: 'SC-ST Committee',              href: 'https://files.mlrit.ac.in/uploads/Committees/SC-ST_Committee.pdf', ext: true },
-      { label: 'ICC',                          href: 'https://files.mlrit.ac.in/ICC_Committee.pdf',  ext: true },
-      { label: 'Women Empowerment Cell',       href: "https://files.mlrit.ac.in/uploads/Committees/Women's_Empowerment_Cell.pdf", ext: true },
-      { label: 'Student Counsellor Committee', href: 'https://files.mlrit.ac.in/uploads/Committees/Student_Counsellor.pdf', ext: true },
-      { label: 'IIC',                          href: 'https://files.mlrit.ac.in/uploads/Committees/Institution_Industry_Cell.pdf', ext: true },
-      { label: 'RTI Committee',                href: 'https://files.mlrit.ac.in/uploads/Committees/RTI_Committee.pdf', ext: true },
-      { label: 'Grievance Portal',             href: 'https://mlrit.edugrievance.com/', ext: true },
-    ],
-  },
-  {
-    id: 'student',
-    label: 'Student Resources',
-    links: [
-      { label: 'Scholarships',      href: '/admissions/scholarships' },
-      { label: 'Admissions FAQ',    href: '/admissions/support' },
-      { label: 'Fee Structure',     href: '/admissions/fees' },
-      { label: 'Transport Fee Payment', href: 'https://formbuilder.ccavenue.com/live/kotak-mahindra/kmr-educational-society', ext: true },
-      { label: 'Sports',            href: '/campus/sports' },
-      { label: 'Student Clubs',      href: '/campus/clubs' },
-      { label: 'NSS Event Reports', href: '/old/nss-event-reports', ext: false },
-      { label: 'Virtual Tour',      href: '/student-life/discover-mlr' },
-      { label: 'LMS',               href: 'https://lms.mlrit.ac.in/',              ext: true },
-      { label: 'CampusHub',          href: 'https://campushub.mlrit.ac.in/', ext: true },
-    ],
-  },
-];
+type UsefulLink = (typeof SITE_FOOTER)['usefulLinks'][number];
 
-function UsefulLinkSection({ section, open, onToggle }: { section: typeof USEFUL_SECTIONS[0]; open: boolean; onToggle: () => void }) {
+function UsefulLinkSection({ label, links, open, onToggle }: { label: string; links: UsefulLink[]; open: boolean; onToggle: () => void }) {
   return (
     <div className="border-b border-border last:border-0">
       <button
@@ -118,7 +62,7 @@ function UsefulLinkSection({ section, open, onToggle }: { section: typeof USEFUL
         className="w-full flex items-center justify-between py-3 text-left group"
       >
         <span className={`font-sans font-semibold text-[0.85rem] transition-colors ${open ? 'text-primary' : 'text-foreground group-hover:text-primary'}`}>
-          {section.label}
+          {label}
         </span>
         <svg
           width="14" height="14" viewBox="0 0 14 14" fill="none"
@@ -129,19 +73,19 @@ function UsefulLinkSection({ section, open, onToggle }: { section: typeof USEFUL
       </button>
       <div
         className="overflow-hidden transition-all duration-300 ease-in-out"
-        style={{ maxHeight: open ? `${section.links.length * 36}px` : '0px' }}
+        style={{ maxHeight: open ? `${links.length * 36}px` : '0px' }}
       >
         <ul className="pb-3 space-y-0.5">
-          {section.links.map((l) => (
-            <li key={l.label}>
+          {links.map((l, i) => (
+            <li key={i}>
               <Link
                 href={l.href}
-                target={l.ext ? '_blank' : undefined}
-                rel={l.ext ? 'noopener noreferrer' : undefined}
+                target={l.external ? '_blank' : undefined}
+                rel={l.external ? 'noopener noreferrer' : undefined}
                 className="inline-flex items-center gap-1 py-1 text-[0.85rem] text-muted hover:text-primary transition-colors"
               >
                 {l.label}
-                {l.ext && <span className="text-[0.68rem] opacity-60">↗</span>}
+                {l.external && <span className="text-[0.68rem] opacity-60">↗</span>}
               </Link>
             </li>
           ))}
@@ -151,20 +95,22 @@ function UsefulLinkSection({ section, open, onToggle }: { section: typeof USEFUL
   );
 }
 
-function UsefulLinksAccordion() {
+function UsefulLinksAccordion({ title, rows }: { title: string; rows: UsefulLink[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const sections = groupRows(rows.filter((l) => l.group && l.label && isLink(l.href)), (l) => l.group);
   return (
     <div className="col-span-2 md:col-span-4 lg:col-span-1">
       <h5 className="text-primary font-bold text-[0.7rem] tracking-[0.2em] uppercase mb-4">
-        Useful Links
+        {title}
       </h5>
       <div className="divide-y divide-border border border-border rounded-xl overflow-hidden bg-white/60">
-        {USEFUL_SECTIONS.map((s) => (
-          <div key={s.id} className="px-4">
+        {sections.map(([label, links]) => (
+          <div key={label} className="px-4">
             <UsefulLinkSection
-              section={s}
-              open={openId === s.id}
-              onToggle={() => setOpenId(openId === s.id ? null : s.id)}
+              label={label}
+              links={links}
+              open={openId === label}
+              onToggle={() => setOpenId(openId === label ? null : label)}
             />
           </div>
         ))}
@@ -179,8 +125,6 @@ const DEFAULT_CRAFTED_NAME = 'The Students';
 const DEFAULT_CRAFTED_TAIL = ' of MLRIT';
 const DEFAULT_COPYRIGHT = '© 2026 KMR Educational Society';
 const DEFAULT_BADGES = ['Affiliated to JNTUH', 'Approved by AICTE'];
-const DEFAULT_DISCLOSURES_LABEL = 'Disclosures';
-const DEFAULT_DISCLOSURES_HREF = '/old/mandatory-disclosures';
 
 export type FooterContent = {
   links?: unknown;
@@ -226,7 +170,7 @@ function columnsFrom(value: unknown): FooterColumn[] {
   return columns.length > 0 ? columns : (MAIN_COLS as FooterColumn[]);
 }
 
-export default function Footer(props: FooterContent = {}) {
+export default function Footer({ text, ...props }: FooterContent & { text: typeof SITE_FOOTER }) {
   const columns = columnsFrom(props.links);
 
   const badgeRows = asRepeaterItems(props.badges);
@@ -272,14 +216,14 @@ export default function Footer(props: FooterContent = {}) {
           ))}
 
           {/* Useful Links — 5th column with single-open accordion */}
-          <UsefulLinksAccordion />
+          <UsefulLinksAccordion title={text.usefulTitle} rows={text.usefulLinks} />
 
         </div>
       </div>
 
       {/* Back to top — sits above the watermark, clear of the floating chat button */}
       <div className="w-full px-6 md:px-10 lg:px-12 pt-6 flex justify-end">
-        <BackToTop />
+        <BackToTop label={text.backToTop} />
       </div>
 
       {/* Big watermark + crafted line */}
@@ -314,21 +258,25 @@ export default function Footer(props: FooterContent = {}) {
               {badge}
             </span>
           ))}
+          <span>
+            <span className="text-subtle mr-1">·</span>
+            <Link href={text.cookiesHref} className="hover:text-primary transition-colors">{text.cookiesLabel}</Link>
+          </span>
         </div>
       </div>
     </footer>
   );
 }
 
-function BackToTop() {
+function BackToTop({ label }: { label: string }) {
   return (
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       className="ml-auto inline-flex items-center gap-3.5 text-[0.7rem] font-bold tracking-[0.2em] uppercase text-foreground hover:text-primary transition-colors group"
-      aria-label="Back to top"
+      aria-label={label}
     >
-      Back to top
+      {label}
       <span className="w-11 h-11 lg:w-10 lg:h-10 rounded-full border-[1.4px] border-foreground inline-flex items-center justify-center transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white group-hover:-translate-y-0.5">
         <ArrowUp className="w-4 h-4" />
       </span>

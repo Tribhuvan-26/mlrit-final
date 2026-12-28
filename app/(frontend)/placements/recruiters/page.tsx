@@ -1,6 +1,10 @@
-import { asGalleryItems } from '@/lib/content/sections';
+import { getSection } from '@/lib/content/client';
+import { getPageData } from '@/lib/content/page-data';
+import { PLACEMENTS_RECRUITERS } from '@/lib/content/pages/placements-data';
+import { asGalleryItems } from '@/lib/content/values';
 import { recruiterLogosFrom } from '@/lib/placements';
 
+import { getMous } from '../saved';
 import RecruitersPage from './RecruitersPage';
 
 // Logos come from the same CMS field the homepage marquee reads, so the two
@@ -8,17 +12,14 @@ import RecruitersPage from './RecruitersPage';
 // to the bundled list inside recruiterLogosFrom().
 export const revalidate = 60;
 
-/** Never let a CMS lookup take the page down — fall back to bundled logos. */
-async function getRecruiterLogos() {
-  try {
-    const { getSection } = await import('@/lib/content/client');
-    const row = await getSection('placements', 'recruiters');
-    return recruiterLogosFrom(asGalleryItems((row?.content as Record<string, unknown>)?.logos));
-  } catch {
-    return recruiterLogosFrom(undefined);
-  }
-}
-
 export default async function PlacementsRecruitersRoute() {
-  return <RecruitersPage logos={await getRecruiterLogos()} />;
+  // Never let a CMS lookup take the page down — fall back to bundled logos.
+  const row = await getSection('placements', 'recruiters').catch(() => null);
+  return (
+    <RecruitersPage
+      logos={recruiterLogosFrom(asGalleryItems(row?.content.logos))}
+      mous={await getMous()}
+      d={await getPageData('placements/recruiters', PLACEMENTS_RECRUITERS)}
+    />
+  );
 }

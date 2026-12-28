@@ -3,11 +3,13 @@ import PageHeader from '@/components/PageHeader';
 import { Section, H2 } from '@/components/PageSection';
 import IQACQuickNav from '@/components/IQACQuickNav';
 import { LinkList } from '@/components/IQACBits';
-import { IQAC_FEEDBACK_LINKS } from '@/lib/iqac-content';
+import { getPageData } from '@/lib/content/page-data';
+import { FEEDBACK } from '@/lib/content/pages/iqac-data';
 
 export const metadata: Metadata = { title: 'Feedback & SSS — IQAC — MLRIT' };
 
-export default function FeedbackPage() {
+export default async function FeedbackPage() {
+  const d = await getPageData('iqac/feedback', FEEDBACK);
   return (
     <>
       <PageHeader
@@ -21,8 +23,8 @@ export default function FeedbackPage() {
       <IQACQuickNav active="/iqac/feedback" />
 
       <Section compact>
-        <H2 italic="">Feedback &amp; SSS</H2>
-        <LinkList items={IQAC_FEEDBACK_LINKS} />
+        <H2 italic="">{d.heading}</H2>
+        <LinkList items={d.links} comingSoon={d.comingSoon} />
       </Section>
     </>
   );

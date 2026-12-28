@@ -4,7 +4,10 @@ import Link from 'next/link';
 import { getAllFaculty, getFacultyBySlug } from '@/lib/faculty-store';
 import PageHeader from '@/components/PageHeader';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
+import { getPageData } from '@/lib/content/page-data';
+import { FACULTY_PROFILE_PAGE } from '@/lib/content/pages/departments-data';
+import { fillText } from '@/lib/fill-text';
 
 // Faculty live in the CMS, so a profile added after the build is rendered on
 // its first visit and every page refreshes within a minute of an edit.
@@ -29,20 +32,6 @@ export async function generateMetadata(
       : `${f.designation}, ${f.name} at MLR Institute of Technology.`,
   };
 }
-
-const DEPT_LABELS: Record<string, string> = {
-  cse:          'Computer Science & Engineering',
-  'cse-ds':     'Computer Science & Data Science',
-  aiml:         'CSE (AI & ML)',
-  csit:         'Computer Science & Information Technology',
-  it:           'Information Technology',
-  ece:          'Electronics & Communication Engineering',
-  eee:          'Electrical & Electronics Engineering',
-  mechanical:   'Mechanical Engineering',
-  aeronautical: 'Aeronautical Engineering',
-  mba:          'Master of Business Administration',
-  hs:           'Humanities & Sciences',
-};
 
 const DEPT_SLUGS: Record<string, string> = {
   cse:          'cse',
@@ -119,7 +108,8 @@ export default async function FacultyProfilePage(
   const f = await getFacultyBySlug(params.slug);
   if (!f) notFound();
 
-  const deptLabel = DEPT_LABELS[f.department] ?? f.department;
+  const t = await getPageData('site/faculty-profile', FACULTY_PROFILE_PAGE);
+  const deptLabel = t.departmentNames.find((d) => d.dept === f.department)?.name || f.department;
   const deptPageSlug = DEPT_SLUGS[f.department];
 
   const initials = f.name
@@ -133,7 +123,7 @@ export default async function FacultyProfilePage(
   return (
     <>
       <PageHeader
-        eyebrow="Faculty"
+        eyebrow={t.heroEyebrow}
         title={f.name}
         dek={`${f.designation} · ${deptLabel}`}
         crumbs={[
@@ -197,7 +187,7 @@ export default async function FacultyProfilePage(
                   <div>
                     <div className="font-mono text-[0.68rem] tracking-[0.16em] uppercase text-muted mb-1">{copy('teachingExperience', 'Teaching Experience')}</div>
                     <div className="font-sans font-bold text-foreground text-[0.9rem]">
-                      {/^\d+(\.\d+)?$/.test(f.experience) ? `${f.experience} years` : f.experience}
+                      {/^\d+(\.\d+)?$/.test(f.experience) ? fillText(t.experienceYears, { years: f.experience }) : f.experience}
                     </div>
                   </div>
                 )}
@@ -239,7 +229,7 @@ export default async function FacultyProfilePage(
                           rel="noopener noreferrer"
                           className="text-[0.82rem] text-primary hover:underline truncate"
                         >
-                          ORCID
+                          {t.orcid}
                         </a>
                       )}
                       {f.profileLinks.linkedin && (
@@ -262,7 +252,7 @@ export default async function FacultyProfilePage(
                     href={`/departments/${deptPageSlug}`}
                     className="inline-flex items-center gap-2 text-[0.82rem] font-medium text-muted hover:text-primary transition-colors"
                   >
-                    <span aria-hidden>←</span> {deptLabel} Department
+                    <span aria-hidden>←</span> {fillText(t.backLink, { department: deptLabel })}
                   </Link>
                 </div>
               )}

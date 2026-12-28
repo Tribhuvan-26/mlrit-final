@@ -2,14 +2,13 @@
 
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import type { SCOPE } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof SCOPE;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// The single-line SCOPE quotation — grounded in what actually sets the club
-// apart: it doesn't just run events, it builds and maintains real platforms.
-const QUOTE = "We don't just run events. We build platforms.";
-
-export default function ScopeQuote() {
+export default function ScopeQuote({ content }: { content: Content }) {
   const ref = useRef<HTMLElement>(null);
   // once:false so re-entering section re-triggers the dropdown
   const inView = useInView(ref, { once: false, margin: '-20% 0px -20% 0px' });
@@ -29,7 +28,7 @@ export default function ScopeQuote() {
             transition={{ duration: 0.55, ease: EASE, delay: 0.05 }}
             className="font-mono text-[0.68rem] font-bold tracking-[0.32em] uppercase text-white/35"
           >
-            SCOPE · MLRIT
+            {content.quoteEyebrow}
           </motion.div>
         </div>
 
@@ -43,7 +42,7 @@ export default function ScopeQuote() {
             className="font-sans font-black text-white leading-[1.05] tracking-tighter-2"
             style={{ fontSize: 'clamp(2rem, 5.5vw, 4.5rem)' }}
           >
-            &ldquo;{QUOTE}&rdquo;
+            &ldquo;{content.quote}&rdquo;
           </motion.blockquote>
         </div>
 

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
+import { getPageData } from '@/lib/content/page-data';
+import { CIRCULARS } from '@/lib/content/pages/examinations-data';
 import { circularsFrom } from '@/lib/content/circulars';
 import type { CircularCategory } from '@/lib/content/circulars-data';
 import ExaminationsHero from '@/components/ExaminationsHero';
@@ -22,16 +24,13 @@ const BADGE_STYLES: Record<CircularCategory, string> = {
   Condonation: 'bg-purple-50 border-purple-200 text-purple-700',
 };
 
-const NAV_ITEMS = [
-  { id: 'circulars', label: 'Circulars' },
-];
-
 export const revalidate = 60;
 
 export default async function CircularsPage() {
   const row = await getSection('examinations', 'circulars').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('examinations/circulars', CIRCULARS);
   const circulars = circularsFrom(c.circularList);
 
   return (
@@ -51,7 +50,7 @@ export default async function CircularsPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'circulars', label: d.sideLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -61,7 +60,7 @@ export default async function CircularsPage() {
 
           <Reveal>
             <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">
-              {circulars.length} Circulars
+              {circulars.length} {d.countUnit}
             </span>
             <h2 className="mt-3 font-sans font-black tracking-tighter text-foreground text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.04]">{copy('recent', 'Recent')}<span className="font-display italic font-medium text-primary">{copy('circulars', 'circulars.')}</span>
             </h2>
@@ -100,11 +99,11 @@ export default async function CircularsPage() {
                 <path d="M8 7v5M8 5v.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
               </svg>
               <p className="text-muted text-[0.85rem] leading-relaxed">
-                For queries about a specific circular, contact the COE office at{' '}
-                <a href="mailto:coe@mlrinstitutions.ac.in" className="text-secondary font-semibold hover:underline">{copy('coeMlrinstitutionsAcIn', 'coe@mlrinstitutions.ac.in')}</a>{' '}
-                or visit the{' '}
-                <a href="/examinations/contact" className="text-secondary font-semibold hover:underline">{copy('contactUs', 'Contact Us')}</a>{' '}
-                page.
+                {d.noteIntro}{' '}
+                <a href={d.emailLink} className="text-secondary font-semibold hover:underline">{copy('coeMlrinstitutionsAcIn', 'coe@mlrinstitutions.ac.in')}</a>{' '}
+                {d.noteMiddle}{' '}
+                <a href={d.contactLink} className="text-secondary font-semibold hover:underline">{copy('contactUs', 'Contact Us')}</a>{' '}
+                {d.noteEnd}
               </p>
             </div>
           </Reveal>

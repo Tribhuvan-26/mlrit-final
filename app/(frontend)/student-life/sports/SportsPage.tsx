@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  useRef, useEffect, useState, useId, useCallback,
+  Fragment, useRef, useEffect, useState, useId, useCallback,
 } from 'react';
 import {
   motion,
@@ -13,6 +13,7 @@ import {
 } from 'framer-motion';
 import { Download, Eye, Trophy, ArrowRight, ChevronDown, X, ChevronLeft, ChevronRight, Images } from 'lucide-react';
 import Link from 'next/link';
+import type { SPORTS } from '@/lib/content/pages/student-life-data-sports';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 // Tighter springs → no perceptible lag
@@ -21,149 +22,14 @@ const SPRING_FAST = { stiffness: 220, damping: 32, mass: 0.5 };
 // Ultra-snappy spring for cursor follower
 const SPRING_CURSOR = { stiffness: 380, damping: 34, mass: 0.3 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// DATA
-// ─────────────────────────────────────────────────────────────────────────────
+type Data = typeof SPORTS;
+type Discipline = Data['sports'][number] & { color: string; images: string[] };
 
-const STATS = [
-  { num: '26,000+', label: 'Sq ft indoor stadium' },
-  { num: '1,000',   label: 'Gallery seating' },
-  { num: '10',      label: 'Badminton courts' },
-  { num: '20',      label: 'Table-tennis tables' },
-  { num: '4',       label: 'Floodlit cricket ground' },
-  { num: '32',      label: 'Stadium guest rooms' },
+// Card colour per sport, in list order.
+const SPORT_COLORS = [
+  '#166534', '#b45309', '#15803d', '#c2410c', '#0369a1', '#0f766e', '#7c3aed',
+  '#1e3a5f', '#78350f', '#be185d', '#0891b2', '#374151', '#065f46', '#b91c1c',
 ];
-
-const SPORTS_DISCIPLINES = [
-  {
-    name: 'Cricket',
-    facility: 'Floodlit ground · 4 × 77,000 W lights · full grass outfield',
-    color: '#166534',
-    thumb: '/images/sports/cricket-match.png',
-    images: ['/images/sports/cricket-match.png'],
-  },
-  {
-    name: 'Volleyball',
-    facility: '2 outdoor regulation courts · sand & hard surface',
-    color: '#b45309',
-    thumb: '/images/sports/volleyball-match.png',
-    images: ['/images/sports/volleyball-match.png'],
-  },
-  {
-    name: 'Football',
-    facility: 'Full grass field · training and competitive matches',
-    color: '#15803d',
-    thumb: '/images/sports/football-team.png',
-    images: ['/images/sports/football-team.png'],
-  },
-  {
-    name: 'Basketball',
-    facility: 'Full-size outdoor court · marked and lit',
-    color: '#c2410c',
-    thumb: '/images/sports/basketball-court.png',
-    images: ['/images/sports/basketball-court.png'],
-  },
-  {
-    name: 'Badminton',
-    facility: '10 professional indoor courts · tournament-grade surface',
-    color: '#0369a1',
-    thumb: '/images/sports/badminton-courts.png',
-    images: ['/images/sports/badminton-courts.png'],
-  },
-  {
-    name: 'Table Tennis',
-    facility: '20 tables in dedicated indoor hall · international standard',
-    color: '#0f766e',
-    thumb: '/images/sports/table-tennis.png',
-    images: ['/images/sports/table-tennis.png'],
-  },
-  {
-    name: 'Kabaddi',
-    facility: '2 dedicated kabaddi courts · grass surface',
-    color: '#7c3aed',
-    thumb: '/images/sports/kabaddi.png',
-    images: ['/images/sports/kabaddi.png'],
-  },
-  {
-    name: 'Chess',
-    facility: 'Dedicated chess hall · national-standard boards · coaching sessions',
-    color: '#1e3a5f',
-    thumb: '/images/sports/chess.png',
-    images: ['/images/sports/chess.png'],
-  },
-  {
-    name: 'Carroms',
-    facility: 'Indoor carrom room · multiple boards · inter-college tournaments',
-    color: '#78350f',
-    thumb: '/images/sports/carrom-tables.png',
-    images: ['/images/sports/carrom-tables.png'],
-  },
-  {
-    name: 'Gym & Fitness',
-    facility: 'Modern strength & conditioning gym · cardio + free weights',
-    color: '#be185d',
-    thumb: '/images/sports/gym.png',
-    images: ['/images/sports/gym.png'],
-  },
-  {
-    name: 'Squash',
-    facility: 'Regulation singles court · glass-back wall',
-    color: '#0891b2',
-    thumb: '/images/sports/squash-court.png',
-    images: ['/images/sports/squash-court.png'],
-  },
-  {
-    name: 'Fencing',
-    facility: 'Dedicated fencing training hall · full piste length',
-    color: '#374151',
-    thumb: '/images/sports/fencing.png',
-    images: ['/images/sports/fencing.png'],
-  },
-  {
-    name: 'Snooker',
-    facility: '4 full-size tables · climate-controlled room',
-    color: '#065f46',
-    thumb: '/images/sports/snooker-room.png',
-    images: ['/images/sports/snooker-room.png', '/images/sports/snooker-action.png'],
-  },
-  {
-    name: 'Athletics',
-    facility: 'Running track · field events area · all-weather surface',
-    color: '#b91c1c',
-    thumb: '/images/sports/marathon-runner.png',
-    images: ['/images/sports/marathon-runner.png'],
-  },
-];
-
-const TRAINERS = [
-  { name: 'Sardar Inderpal Singh', role: 'HOD, Physical Education',  photo: '/images/sports/trainers/sardar-inderpal-singh.jpg' },
-  { name: 'P. Srinivas',           role: 'Senior Physical Director',  photo: '/images/sports/trainers/p-srinivas.jpg' },
-  { name: 'Ch. Ramesh',            role: 'Asst. Physical Director',   photo: '/images/sports/trainers/ch-ramesh.jpg' },
-  { name: 'K. Srinivas',           role: 'Physical Director',         photo: '/images/sports/trainers/k-srinivas.jpg' },
-];
-
-const ACCOLADES = [
-  { name: 'Harikishore',      sport: 'Gymnastics',     level: 'All India University', photo: '/images/sports/accolades/harikishore.jpg' },
-  { name: 'Sindhu',           sport: 'Weight Lifting',  level: 'All India University', photo: '/images/sports/accolades/sindhu.jpg' },
-  { name: 'A. Nithin',        sport: 'Cricket',         level: 'State U-25',           photo: '/images/sports/accolades/a-nithin.jpg' },
-  { name: 'N. Surya Teja',    sport: 'Cricket',         level: 'Ranji Trophy',         photo: '/images/sports/accolades/n-surya-teja.jpg' },
-  { name: 'A. Vinay',         sport: 'Cricket',         level: 'Ranji Trophy',         photo: '/images/sports/accolades/a-vinay.jpg' },
-  { name: 'A. Prudhvi Reddy', sport: 'Basketball',      level: 'International',        photo: '/images/sports/accolades/a-prudhvi-reddy.jpg' },
-  { name: 'K. Tarun Reddy',   sport: 'Badminton',       level: 'International',        photo: '/images/sports/accolades/k-tarun-reddy.jpg' },
-  { name: 'Sanskruthi',       sport: 'Softball',        level: 'National',             photo: null },
-];
-
-// Sports quota lists — only 2022-23 document is publicly available from the official site.
-// Later years require updated PDFs from the Sports office.
-const QUOTA_DOCS = [
-  { year: '2022–23', label: 'Sports Quota List 2022–23', href: 'https://files.mlrit.ac.in/uploads/Sports-Quota-Students-List-2022-23.pdf' },
-];
-
-// ─────────────────────────────────────────────────────────────────────────────
-// HERO TEXT — three bold words; video plays inside letterforms via SVG mask
-// ─────────────────────────────────────────────────────────────────────────────
-
-const HERO_WORDS = ['DREAM.', 'WORK.', 'ACHIEVE.'];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 1. VIDEO-TEXT HERO — SVG mask (Magic UI approach)
@@ -171,7 +37,7 @@ const HERO_WORDS = ['DREAM.', 'WORK.', 'ACHIEVE.'];
 //    Video plays INSIDE the letterforms via SVG <mask> + <foreignObject>
 // ─────────────────────────────────────────────────────────────────────────────
 
-function VideoTextHero() {
+function VideoTextHero({ d }: { d: Data }) {
   const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const maskId     = useId().replace(/:/g, '');
@@ -224,7 +90,7 @@ function VideoTextHero() {
 
   const fontSize = Math.min(Math.max(svgSize.w * 0.148, 60), 200);
   const lineH    = fontSize * 1.05;
-  const totalH   = HERO_WORDS.length * lineH;
+  const totalH   = d.heroWords.length * lineH;
   const startY   = (svgSize.h - totalH) / 2 + fontSize * 0.82;
 
   return (
@@ -234,7 +100,7 @@ function VideoTextHero() {
       className="relative w-full overflow-hidden bg-black"
       style={{ height: '100svh', minHeight: 520 }}
     >
-      <h1 id="sports-hero-heading" className="sr-only">Sports at MLRIT</h1>
+      <h1 id="sports-hero-heading" className="sr-only">{d.heroTitle}</h1>
 
       <motion.div
         aria-hidden="true"
@@ -244,7 +110,7 @@ function VideoTextHero() {
         {/* Full video always playing underneath */}
         {!prefersReduced && (
           <video
-            src="/videos/sports.mp4"
+            src={d.heroVideo}
             muted loop playsInline autoPlay preload="metadata"
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -282,7 +148,9 @@ function VideoTextHero() {
                       className="font-sans font-black uppercase text-white/90 leading-[1.0]"
                       style={{ fontSize: 'clamp(3rem,12vw,10rem)', letterSpacing: '-0.04em' }}
                     >
-                      DREAM.<br />WORK.<br />ACHIEVE.
+                      {d.heroWords.map((word, i) => (
+                        <Fragment key={i}>{i > 0 && <br />}{word}</Fragment>
+                      ))}
                     </p>
                   </div>
                 </>
@@ -299,7 +167,7 @@ function VideoTextHero() {
                       {/* White = keep black overlay opaque (hides video) */}
                       <rect width={svgSize.w} height={svgSize.h} fill="white" />
                       {/* Black text = punch holes → video shows through here */}
-                      {HERO_WORDS.map((word, i) => (
+                      {d.heroWords.map((word, i) => (
                         <text
                           key={i}
                           x={svgSize.w / 2}
@@ -347,9 +215,9 @@ function VideoTextHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
         >
-          <p className="font-mono text-[0.62rem] tracking-[0.22em] uppercase text-white/40 mb-1">Sports at MLRIT</p>
+          <p className="font-mono text-[0.62rem] tracking-[0.22em] uppercase text-white/40 mb-1">{d.heroTitle}</p>
           <p className="font-sans font-medium text-white/70 text-[0.9rem] max-w-[300px] leading-snug">
-            12 disciplines · Floodlit cricket · Champions since 2005
+            {d.heroTagline}
           </p>
         </motion.div>
         <motion.div
@@ -358,10 +226,10 @@ function VideoTextHero() {
           transition={{ duration: 0.7, delay: 0.7, ease: EASE }}
         >
           <Link
-            href="/student-life/discover-mlr"
+            href={d.heroButtonLink}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 text-white text-[0.82rem] font-sans font-semibold hover:bg-white/20 transition-colors backdrop-blur-sm border border-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
-            Virtual Tour <ArrowRight className="w-3.5 h-3.5" />
+            {d.heroButton} <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </motion.div>
       </motion.div>
@@ -382,8 +250,8 @@ function VideoTextHero() {
 // 2. STAT TICKER — orange band after hero
 // ─────────────────────────────────────────────────────────────────────────────
 
-function StatTicker() {
-  const doubled = [...STATS, ...STATS];
+function StatTicker({ stats }: { stats: Data['stats'] }) {
+  const doubled = [...stats, ...stats];
   return (
     <div className="bg-primary overflow-hidden py-4" aria-hidden="true">
       <motion.div
@@ -393,7 +261,7 @@ function StatTicker() {
       >
         {doubled.map((s, i) => (
           <div key={i} className="flex items-center gap-4 md:gap-6 px-5 md:px-8 border-r border-white/20 last:border-0">
-            <span className="font-sans font-black text-white text-[1.6rem] leading-none tracking-tighter-2">{s.num}</span>
+            <span className="font-sans font-black text-white text-[1.6rem] leading-none tracking-tighter-2">{s.value}</span>
             <span className="font-mono text-[0.6rem] tracking-[0.18em] uppercase text-white/70">{s.label}</span>
           </div>
         ))}
@@ -408,7 +276,7 @@ function StatTicker() {
 
 // Goal + Motto cards animate in using the SECTION as the scroll target,
 // not the card itself — avoids overflow-hidden clipping the ref observation.
-function GoalCard({ sectionProgress }: { sectionProgress: ReturnType<typeof useScroll>['scrollYProgress'] }) {
+function GoalCard({ d, sectionProgress }: { d: Data; sectionProgress: ReturnType<typeof useScroll>['scrollYProgress'] }) {
   const prefersReduced = useReducedMotion();
   const y  = useSpring(useTransform(sectionProgress, [0, 0.5], [72, 0]), SPRING_SLOW);
   const op = useSpring(useTransform(sectionProgress, [0, 0.45], [0, 1]), SPRING_FAST);
@@ -417,22 +285,21 @@ function GoalCard({ sectionProgress }: { sectionProgress: ReturnType<typeof useS
       style={prefersReduced ? {} : { y, opacity: op }}
       className="rounded-3xl bg-primary p-6 md:p-12 text-white"
     >
-      <span className="font-mono text-[0.65rem] font-bold tracking-[0.22em] uppercase text-white/60">Goal</span>
+      <span className="font-mono text-[0.65rem] font-bold tracking-[0.22em] uppercase text-white/60">{d.goalLabel}</span>
       <h2
         id="goal-heading"
         className="mt-5 font-sans font-black tracking-tighter-2 text-white text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.15]"
       >
-        Sportsmanship &amp; Teamwork
+        {d.goalTitle}
       </h2>
       <p className="mt-4 text-white/80 leading-[1.75] text-[1rem]">
-        To inculcate the spirit of sportsmanship and teamwork among the students of
-        MLR Institute of Technology.
+        {d.goalText}
       </p>
     </motion.div>
   );
 }
 
-function MottoCard({ sectionProgress }: { sectionProgress: ReturnType<typeof useScroll>['scrollYProgress'] }) {
+function MottoCard({ d, sectionProgress }: { d: Data; sectionProgress: ReturnType<typeof useScroll>['scrollYProgress'] }) {
   const prefersReduced = useReducedMotion();
   const y  = useSpring(useTransform(sectionProgress, [0.05, 0.55], [90, 0]), SPRING_SLOW);
   const op = useSpring(useTransform(sectionProgress, [0.05, 0.5], [0, 1]), SPRING_FAST);
@@ -441,17 +308,22 @@ function MottoCard({ sectionProgress }: { sectionProgress: ReturnType<typeof use
       style={prefersReduced ? {} : { y, opacity: op }}
       className="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-12"
     >
-      <span className="font-mono text-[0.65rem] font-bold tracking-[0.22em] uppercase text-white/40">Motto</span>
+      <span className="font-mono text-[0.65rem] font-bold tracking-[0.22em] uppercase text-white/40">{d.mottoLabel}</span>
       <blockquote className="mt-5">
-        <p className="font-display italic font-bold text-white text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.2] tracking-tight">&ldquo;Win if you can.</p>
-        <p className="font-display italic font-bold text-white text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.2] tracking-tight">Lose if you must.</p>
-        <p className="font-display italic font-bold text-primary text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.2] tracking-tight">But never quit.&rdquo;</p>
+        {d.mottoLines.map((line, i) => {
+          const last = i === d.mottoLines.length - 1;
+          return (
+            <p key={i} className={`font-display italic font-bold ${last ? 'text-primary' : 'text-white'} text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.2] tracking-tight`}>
+              {i === 0 && <>&ldquo;</>}{line}{last && <>&rdquo;</>}
+            </p>
+          );
+        })}
       </blockquote>
     </motion.div>
   );
 }
 
-function GoalSection() {
+function GoalSection({ d }: { d: Data }) {
   const sectionRef = useRef<HTMLElement>(null);
   // Track the section entering the viewport — wider range so animation is visible
   const { scrollYProgress } = useScroll({
@@ -462,8 +334,8 @@ function GoalSection() {
     <section ref={sectionRef} aria-labelledby="goal-heading" className="bg-foreground">
       <div className="max-w-[1100px] mx-auto px-4 md:px-10 lg:px-16 py-7 md:py-14">
         <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-          <GoalCard sectionProgress={scrollYProgress} />
-          <MottoCard sectionProgress={scrollYProgress} />
+          <GoalCard d={d} sectionProgress={scrollYProgress} />
+          <MottoCard d={d} sectionProgress={scrollYProgress} />
         </div>
       </div>
     </section>
@@ -478,50 +350,22 @@ function GoalSection() {
 //    Phase 2 (55–100%): stats float up beneath
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Three real paragraphs — each word transitions from light/thin → bold/dark on scroll
-const PARA_A = [
-  'Sports', 'shape', 'the', 'whole', 'person,',
-  'and', 'at', 'MLRIT,', 'that', 'truth', 'has', 'driven',
-  'everything', 'we', 'build.', 'Since', '2005,', 'our',
-  'athletes', 'have', 'competed,', 'trained,', 'and', 'won',
-  'on', 'national', 'and', 'international', 'stages', 'across',
-  'twelve', 'disciplines', '—', 'cricket,', 'volleyball,',
-  'badminton,', 'kabaddi,', 'basketball,', 'and', 'more.',
-];
-
-const PARA_B = [
-  'Our', 'infrastructure', 'rivals', 'dedicated', 'sports',
-  'institutes.', 'A', 'floodlit', 'cricket', 'ground,',
-  'twelve', 'professional', 'indoor', 'courts,', 'a',
-  'world-class', 'gym,', 'and', 'specialist', 'coaching',
-  '—', 'every', 'facility', 'built', 'with', 'one',
-  'purpose:', 'to', 'give', 'our', 'students', 'every', 'advantage.',
-];
-
-const PARA_C = [
-  'Across', 'twelve', 'sports,', 'sports-quota', 'seats', 'are',
-  'reserved', 'every', 'year', 'for', 'those', 'who', 'earn', 'them',
-  '—', 'because', 'we', 'believe', 'champions', 'deserve', 'an',
-  'education', 'that', 'matches', 'their', 'ambition.',
-];
-
-const ALL_PARAS = [PARA_A, PARA_B, PARA_C];
-const TOTAL_WORDS = PARA_A.length + PARA_B.length + PARA_C.length;
-
 // Framer-style text reveal: each word starts dim (#3a3a3a) and lights up to white
 // as the scroll progress sweeps past it — exactly like a spotlight on dark bg.
 function BoldWord({
   word,
   globalIdx,
+  totalWords,
   progress,
 }: {
   word: string;
   globalIdx: number;
+  totalWords: number;
   progress: ReturnType<typeof useScroll>['scrollYProgress'];
 }) {
   const scrollBand = 0.82;
-  const half   = scrollBand / TOTAL_WORDS;
-  const center = (globalIdx / TOTAL_WORDS) * scrollBand + half * 0.5;
+  const half   = scrollBand / totalWords;
+  const center = (globalIdx / totalWords) * scrollBand + half * 0.5;
   const lo = Math.max(0, center - half * 2);
   const hi = Math.min(1, center + half * 0.5);
 
@@ -540,7 +384,9 @@ function BoldWord({
   );
 }
 
-function ScrollOverview() {
+function ScrollOverview({ d }: { d: Data }) {
+  const paragraphs = d.legacyParagraphs.map((text) => text.split(/\s+/));
+  const totalWords = paragraphs.flat().length;
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] });
@@ -561,14 +407,14 @@ function ScrollOverview() {
           {/* Section label */}
           <p className="font-mono text-[0.65rem] font-bold tracking-[0.22em] uppercase text-primary flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block" aria-hidden="true" />
-            Our Legacy
+            {d.legacyLabel}
           </p>
 
-          <h2 id="overview-heading" className="sr-only">Sports at MLRIT — Our Legacy</h2>
+          <h2 id="overview-heading" className="sr-only">{d.heroTitle} — {d.legacyLabel}</h2>
 
-          {/* Three editorial paragraphs — each word lights up white as it scrolls into focus */}
+          {/* Editorial paragraphs — each word lights up white as it scrolls into focus */}
           <div className="space-y-5">
-            {ALL_PARAS.map((para, pIdx) => {
+            {paragraphs.map((para, pIdx) => {
               const startIdx = runningIdx;
               runningIdx += para.length;
               return (
@@ -583,6 +429,7 @@ function ScrollOverview() {
                           key={wIdx}
                           word={word}
                           globalIdx={startIdx + wIdx}
+                          totalWords={totalWords}
                           progress={scrollYProgress}
                         />
                       ))
@@ -604,10 +451,12 @@ function ScrollOverview() {
 
 function PhotoLightbox({
   sport,
+  titleEnd,
   images,
   onClose,
 }: {
   sport: string;
+  titleEnd: string;
   images: string[];
   onClose: () => void;
 }) {
@@ -651,7 +500,7 @@ function PhotoLightbox({
       >
         <div>
           <p className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-white/40">{sport}</p>
-          <p className="font-sans font-black text-white text-[1.1rem] leading-tight">{sport} — Facilities</p>
+          <p className="font-sans font-black text-white text-[1.1rem] leading-tight">{sport} — {titleEnd}</p>
         </div>
         <div className="flex items-center gap-4">
           <span className="font-mono text-[0.7rem] text-white/40 tabular-nums">
@@ -795,8 +644,10 @@ function CursorCard({
   cursorX,
   cursorY,
   onOpen,
+  viewPhotos,
 }: {
-  sport: typeof SPORTS_DISCIPLINES[number] | null;
+  viewPhotos: string;
+  sport: Discipline | null;
   visible: boolean;
   cursorX: ReturnType<typeof useSpring>;
   cursorY: ReturnType<typeof useSpring>;
@@ -832,12 +683,14 @@ function CursorCard({
         style={{ background: sport.color }}
       >
         <div className="relative h-[155px] overflow-hidden">
-          <img
-            src={sport.thumb}
-            alt={sport.name}
-            className="w-full h-full object-cover"
-            draggable={false}
-          />
+          {sport.photo && (
+            <img
+              src={sport.photo}
+              alt={sport.name}
+              className="w-full h-full object-cover"
+              draggable={false}
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
           <p className="absolute bottom-3 left-4 font-sans font-black text-white text-[1rem] leading-none tracking-tight">
             {sport.name}
@@ -848,7 +701,7 @@ function CursorCard({
             {sport.facility}
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 font-sans font-semibold text-white text-[0.72rem]">
-            <Images className="w-3 h-3" aria-hidden="true" /> View photos
+            <Images className="w-3 h-3" aria-hidden="true" /> {viewPhotos}
           </p>
         </div>
       </div>
@@ -864,7 +717,7 @@ function DisciplineRow({
   onLeave,
   onViewPhotos,
 }: {
-  sport: typeof SPORTS_DISCIPLINES[number];
+  sport: Discipline;
   index: number;
   isHovered: boolean;
   onHover: () => void;
@@ -919,9 +772,14 @@ function DisciplineRow({
   );
 }
 
-function SportsDisciplineIndex() {
-  const [lightbox, setLightbox]       = useState<typeof SPORTS_DISCIPLINES[number] | null>(null);
-  const [hoveredSport, setHoveredSport] = useState<typeof SPORTS_DISCIPLINES[number] | null>(null);
+function SportsDisciplineIndex({ d }: { d: Data }) {
+  const disciplines: Discipline[] = d.sports.map((sport, i) => ({
+    ...sport,
+    color: SPORT_COLORS[i % SPORT_COLORS.length],
+    images: [sport.photo, ...d.morePhotos.filter((p) => p.sport === sport.name).map((p) => p.image)].filter(Boolean),
+  }));
+  const [lightbox, setLightbox]       = useState<Discipline | null>(null);
+  const [hoveredSport, setHoveredSport] = useState<Discipline | null>(null);
   const sectionRef    = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
   const { x: cursorX, y: cursorY } = useCursorPos();
@@ -939,27 +797,27 @@ function SportsDisciplineIndex() {
         >
           <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-bold tracking-[0.22em] uppercase text-primary">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Sports Offered
+            {d.sportsLabel}
           </span>
           <h2
             id="disciplines-heading"
             className="mt-4 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(1.9rem,3.2vw,2.8rem)] leading-[1.05]"
           >
-            12 disciplines.{' '}
-            <span className="font-display italic font-medium text-secondary">One campus.</span>
+            {d.sportsHeading}{' '}
+            <span className="font-display italic font-medium text-secondary">{d.sportsItalic}</span>
           </h2>
         </motion.div>
 
         <div role="list">
-          {SPORTS_DISCIPLINES.map((sport, i) => (
+          {disciplines.map((sport, i) => (
             <DisciplineRow
-              key={sport.name}
+              key={i}
               sport={sport}
               index={i}
               isHovered={hoveredSport?.name === sport.name}
               onHover={() => setHoveredSport(sport)}
               onLeave={() => setHoveredSport(null)}
-              onViewPhotos={() => setLightbox(sport)}
+              onViewPhotos={() => sport.images.length && setLightbox(sport)}
             />
           ))}
         </div>
@@ -972,7 +830,8 @@ function SportsDisciplineIndex() {
           visible={!!hoveredSport}
           cursorX={cursorX}
           cursorY={cursorY}
-          onOpen={() => hoveredSport && setLightbox(hoveredSport)}
+          onOpen={() => hoveredSport?.images.length && setLightbox(hoveredSport)}
+          viewPhotos={d.viewPhotos}
         />
       )}
 
@@ -980,6 +839,7 @@ function SportsDisciplineIndex() {
         {lightbox && (
           <PhotoLightbox
             sport={lightbox.name}
+            titleEnd={d.galleryTitleEnd}
             images={lightbox.images}
             onClose={() => setLightbox(null)}
           />
@@ -993,7 +853,7 @@ function SportsDisciplineIndex() {
 // 7. SPORTS QUOTA — scroll entry
 // ─────────────────────────────────────────────────────────────────────────────
 
-function QuotaDocRow({ doc }: { doc: (typeof QUOTA_DOCS)[number] }) {
+function QuotaDocRow({ d, doc }: { d: Data; doc: Data['quotaDocs'][number] }) {
   const prefersReduced = useReducedMotion();
   const rowRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: rp } = useScroll({ target: rowRef, offset: ['start 96%', 'start 70%'] });
@@ -1013,20 +873,20 @@ function QuotaDocRow({ doc }: { doc: (typeof QUOTA_DOCS)[number] }) {
         <span className="font-sans font-medium text-foreground text-[0.92rem] truncate">{doc.label}</span>
       </div>
       <div className="flex items-center gap-2 flex-none">
-        <a href={doc.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${doc.label}`}
+        <a href={doc.file} target="_blank" rel="noopener noreferrer" aria-label={`View ${doc.label}`}
            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[0.78rem] font-sans font-semibold text-muted hover:text-foreground border border-border hover:border-foreground transition-colors">
-          <Eye className="w-3.5 h-3.5" aria-hidden="true" /> View
+          <Eye className="w-3.5 h-3.5" aria-hidden="true" /> {d.docViewLabel}
         </a>
-        <a href={doc.href} download target="_blank" rel="noopener noreferrer" aria-label={`Download ${doc.label}`}
+        <a href={doc.file} download target="_blank" rel="noopener noreferrer" aria-label={`Download ${doc.label}`}
            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[0.78rem] font-sans font-semibold bg-foreground text-white hover:bg-primary transition-colors">
-          <Download className="w-3.5 h-3.5" aria-hidden="true" /> PDF
+          <Download className="w-3.5 h-3.5" aria-hidden="true" /> {d.docDownloadLabel}
         </a>
       </div>
     </motion.div>
   );
 }
 
-function QuotaSection() {
+function QuotaSection({ d }: { d: Data }) {
   const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'start 55%'] });
@@ -1044,30 +904,28 @@ function QuotaSection() {
         >
           <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-bold tracking-[0.22em] uppercase text-primary">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Sports Quota
+            {d.quotaLabel}
           </span>
           <h2
             id="quota-heading"
             className="mt-4 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(1.9rem,3.2vw,2.8rem)] leading-[1.05]"
           >
-            Seats reserved for{' '}
-            <span className="font-display italic font-medium text-secondary">athletes.</span>
+            {d.quotaHeading}{' '}
+            <span className="font-display italic font-medium text-secondary">{d.quotaItalic}</span>
           </h2>
           <div className="mt-5 md:mt-8 flex flex-col sm:flex-row rounded-2xl overflow-hidden bg-secondary text-white">
-            <div className="flex-1 px-5 md:px-8 py-5 md:py-7 border-b sm:border-b-0 sm:border-r border-white/10">
-              <div className="font-sans font-black tracking-tighter-2 text-[clamp(2rem,3vw,2.8rem)] leading-none">10</div>
-              <div className="mt-2 font-mono text-[0.62rem] tracking-[0.18em] uppercase text-white/55">Free sports-quota seats every year</div>
-            </div>
-            <div className="flex-1 px-5 md:px-8 py-5 md:py-7">
-              <div className="font-sans font-black tracking-tighter-2 text-[clamp(2rem,3vw,2.8rem)] leading-none">2020–26</div>
-              <div className="mt-2 font-mono text-[0.62rem] tracking-[0.18em] uppercase text-white/55">Continuous intake, year on year</div>
-            </div>
+            {d.quotaStats.map((s, i) => (
+              <div key={i} className="flex-1 px-5 md:px-8 py-5 md:py-7 border-b sm:border-b-0 sm:border-r last:border-0 border-white/10">
+                <div className="font-sans font-black tracking-tighter-2 text-[clamp(2rem,3vw,2.8rem)] leading-none">{s.value}</div>
+                <div className="mt-2 font-mono text-[0.62rem] tracking-[0.18em] uppercase text-white/55">{s.label}</div>
+              </div>
+            ))}
           </div>
         </motion.div>
 
         <div className="space-y-3" role="list" aria-label="Sports quota documents">
-          {QUOTA_DOCS.map((doc) => (
-            <QuotaDocRow key={doc.year} doc={doc} />
+          {d.quotaDocs.map((doc, i) => (
+            <QuotaDocRow key={i} d={d} doc={doc} />
           ))}
         </div>
       </div>
@@ -1079,7 +937,7 @@ function QuotaSection() {
 // 8. TRAINERS
 // ─────────────────────────────────────────────────────────────────────────────
 
-function TrainerCard({ t }: { t: (typeof TRAINERS)[number] }) {
+function TrainerCard({ t }: { t: Data['trainers'][number] }) {
   const prefersReduced = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: cp } = useScroll({ target: cardRef, offset: ['start 95%', 'start 60%'] });
@@ -1094,8 +952,10 @@ function TrainerCard({ t }: { t: (typeof TRAINERS)[number] }) {
       className="group rounded-2xl bg-white border border-border overflow-hidden hover:-translate-y-1.5 hover:shadow-card-strong transition-all duration-300"
     >
       <div className="aspect-[3/4] overflow-hidden bg-neutral-100">
-        <img src={t.photo} alt={`Portrait of ${t.name}`}
-          className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700" loading="lazy" />
+        {t.photo && (
+          <img src={t.photo} alt={`Portrait of ${t.name}`}
+            className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700" loading="lazy" />
+        )}
       </div>
       <div className="p-3 sm:p-4 md:p-5">
         <p className="font-sans font-bold text-foreground text-[0.88rem] sm:text-[1rem] leading-snug">{t.name}</p>
@@ -1105,7 +965,7 @@ function TrainerCard({ t }: { t: (typeof TRAINERS)[number] }) {
   );
 }
 
-function TrainersSection() {
+function TrainersSection({ d }: { d: Data }) {
   const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'start 60%'] });
@@ -1123,20 +983,20 @@ function TrainersSection() {
         >
           <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-bold tracking-[0.22em] uppercase text-primary">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Coaching Staff
+            {d.trainersLabel}
           </span>
           <h2
             id="trainers-heading"
             className="mt-4 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(1.9rem,3.2vw,2.8rem)] leading-[1.05]"
           >
-            The people who{' '}
-            <span className="font-display italic font-medium text-secondary">build champions.</span>
+            {d.trainersHeading}{' '}
+            <span className="font-display italic font-medium text-secondary">{d.trainersItalic}</span>
           </h2>
         </motion.div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
-          {TRAINERS.map((t) => (
-            <TrainerCard key={t.name} t={t} />
+          {d.trainers.map((t, i) => (
+            <TrainerCard key={i} t={t} />
           ))}
         </div>
       </div>
@@ -1148,7 +1008,7 @@ function TrainersSection() {
 // 9. ACCOLADES
 // ─────────────────────────────────────────────────────────────────────────────
 
-function AccoladeCard({ a, idx }: { a: (typeof ACCOLADES)[number]; idx: number }) {
+function AccoladeCard({ a, idx }: { a: Data['accolades'][number]; idx: number }) {
   const prefersReduced = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: cp } = useScroll({ target: cardRef, offset: ['start 95%', 'start 65%'] });
@@ -1186,7 +1046,7 @@ function AccoladeCard({ a, idx }: { a: (typeof ACCOLADES)[number]; idx: number }
   );
 }
 
-function AccoladesSection() {
+function AccoladesSection({ d }: { d: Data }) {
   const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'start 60%'] });
@@ -1205,20 +1065,20 @@ function AccoladesSection() {
           >
             <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-bold tracking-[0.22em] uppercase text-primary">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
-              Sports Accolades
+              {d.accoladesLabel}
             </span>
             <h2
               id="accolades-heading"
               className="mt-4 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(1.9rem,3.2vw,2.8rem)] leading-[1.05]"
             >
-              Our athletes.{' '}
-              <span className="font-display italic font-medium text-secondary">Our pride.</span>
+              {d.accoladesHeading}{' '}
+              <span className="font-display italic font-medium text-secondary">{d.accoladesItalic}</span>
             </h2>
           </motion.div>
           <div className="flex-1 rounded-2xl overflow-hidden" style={{ height: 'clamp(160px,18vw,240px)' }}>
             <img
-              src="/images/sports/trophy-cabinet.png"
-              alt="MLRIT trophy cabinet — decades of sports achievements"
+              src={d.trophyImage}
+              alt={d.trophyAlt}
               className="w-full h-full object-cover object-center"
               loading="lazy"
             />
@@ -1226,8 +1086,8 @@ function AccoladesSection() {
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
-          {ACCOLADES.map((a, i) => (
-            <AccoladeCard key={a.name} a={a} idx={i} />
+          {d.accolades.map((a, i) => (
+            <AccoladeCard key={i} a={a} idx={i} />
           ))}
         </div>
       </div>
@@ -1239,7 +1099,7 @@ function AccoladesSection() {
 // 10. CLOSING
 // ─────────────────────────────────────────────────────────────────────────────
 
-function ClosingStatement() {
+function ClosingStatement({ d }: { d: Data }) {
   const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'center center'] });
@@ -1259,26 +1119,24 @@ function ClosingStatement() {
           style={prefersReduced ? {} : { y: springY, opacity: springO }}
           className="font-display italic font-bold text-white text-[clamp(2rem,4.5vw,4rem)] leading-[1.18] tracking-tight max-w-[860px] mx-auto"
         >
-          &ldquo;The discipline, focus, and resilience you build on the field
-          follow you into every career you choose.&rdquo;
+          &ldquo;{d.closingQuote}&rdquo;
         </motion.p>
 
         <motion.div
           style={prefersReduced ? {} : { y: springY2, opacity: springO2 }}
           className="mt-8 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <Link
-            href="/student-life/discover-mlr"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary text-white font-sans font-bold text-[0.92rem] hover:bg-primary-hover transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-          >
-            Take a virtual tour <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/campus/clubs"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/20 text-white font-sans font-bold text-[0.92rem] hover:border-white/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-          >
-            Explore student clubs
-          </Link>
+          {d.closingButtons.map((b, i) => (
+            <Link
+              key={i}
+              href={b.href}
+              className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-full ${
+                i === 0 ? 'bg-primary hover:bg-primary-hover' : 'border border-white/20 hover:border-white/50'
+              } text-white font-sans font-bold text-[0.92rem] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
+            >
+              {b.label} {i === 0 && <ArrowRight className="w-4 h-4" />}
+            </Link>
+          ))}
         </motion.div>
       </div>
     </section>
@@ -1291,18 +1149,18 @@ function ClosingStatement() {
 //        → Quota → Trainers → Accolades → Closing
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function SportsPage() {
+export default function SportsPage({ d }: { d: Data }) {
   return (
     <>
-      <VideoTextHero />
-      <StatTicker />
-      <GoalSection />
-      <ScrollOverview />
-      <SportsDisciplineIndex />
-      <QuotaSection />
-      <TrainersSection />
-      <AccoladesSection />
-      <ClosingStatement />
+      <VideoTextHero d={d} />
+      <StatTicker stats={d.stats} />
+      <GoalSection d={d} />
+      <ScrollOverview d={d} />
+      <SportsDisciplineIndex d={d} />
+      <QuotaSection d={d} />
+      <TrainersSection d={d} />
+      <AccoladesSection d={d} />
+      <ClosingStatement d={d} />
     </>
   );
 }

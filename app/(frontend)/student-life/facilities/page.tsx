@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
+import { getPageData } from '@/lib/content/page-data';
+import { FACILITIES } from '@/lib/content/pages/student-life-data';
 import FacilitiesGrid from './FacilitiesGrid';
 
 export const metadata: Metadata = {
@@ -8,7 +10,8 @@ export const metadata: Metadata = {
     'Solar-powered 31-acre green campus with cafeteria, STI Hub, hospital, stationery store, and ATM — everything you need within walking distance.',
 };
 
-export default function FacilitiesPage() {
+export default async function FacilitiesPage() {
+  const d = await getPageData('student-life/facilities', FACILITIES);
   return (
     <>
       <PageHeader
@@ -23,7 +26,7 @@ export default function FacilitiesPage() {
           { label: 'Facilities & Amenities' },
         ]}
       />
-      <FacilitiesGrid />
+      <FacilitiesGrid d={d} />
     </>
   );
 }

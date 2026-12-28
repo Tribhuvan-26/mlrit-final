@@ -1,77 +1,13 @@
 'use client';
 
 
-import { asText } from '@/lib/content/sections';
-import { SUPPORT_CONTACTS } from '@/lib/content/support-contacts';
+import { asText } from '@/lib/content/values';
 import { useState, useMemo } from 'react';
 import PageHeader from '@/components/PageHeader';
 import Reveal from '@/components/motion/Reveal';
 import MapEmbed from '@/components/MapEmbed';
 import AdmissionsQuickNav from '@/components/AdmissionsQuickNav';
-
-// ── FAQ data ───────────────────────────────────────────────────────────────
-const FAQS = [
-  {
-    id: 'q1',
-    q: 'What is the last date to apply for admissions AY 2025–26?',
-    a: 'MLRIT admissions are linked to the AP/TS EAMCET, ICET and PGECET state counselling schedules. Typically, the convener quota counselling runs from July to September. Management quota admissions continue until seats are filled. Visit the Admissions section of this site for the latest dates.',
-    tags: ['dates', 'apply', 'deadline'],
-  },
-  {
-    id: 'q2',
-    q: 'What is the minimum EAMCET rank required for CSE at MLRIT?',
-    a: 'Cutoff ranks vary each year based on the number of applicants and seat availability. Historically, CSE and AIML have the highest demand. We recommend checking the previous year\'s closing ranks on the official EAMCET counselling website and contacting our admissions office for updated guidance.',
-    tags: ['eamcet', 'rank', 'cutoff', 'cse'],
-  },
-  {
-    id: 'q3',
-    q: 'Does MLRIT offer hostel / residential facilities?',
-    a: 'Yes. Separate hostel facilities are available for male and female students within or near the campus. Hostel fee ranges from ₹55,000 to ₹75,000 per year depending on the room type. Contact the hostel warden office at warden@mlrit.ac.in for availability.',
-    tags: ['hostel', 'accommodation', 'residential'],
-  },
-  {
-    id: 'q4',
-    q: 'Can I apply for lateral entry (direct second year)?',
-    a: 'Yes. Diploma holders in the relevant engineering branch with a minimum 60% aggregate are eligible for lateral entry admission to the second year of B.Tech. Admissions are through the AP/TS ECET (Engineering Common Entrance Test) state counselling.',
-    tags: ['lateral entry', 'diploma', 'ecet', 'second year'],
-  },
-  {
-    id: 'q5',
-    q: 'What documents are needed at the time of admission?',
-    a: 'You will need: SSC and Intermediate original mark sheets, EAMCET/ICET/PGECET hall ticket and score card, provisional allotment letter, transfer certificate, Aadhaar card, caste/income certificate (if applicable) and 4 passport-size photographs. Carry one set of photocopies.',
-    tags: ['documents', 'certificates', 'verification'],
-  },
-  {
-    id: 'q6',
-    q: 'What is the total annual fee for B.Tech?',
-    a: 'The annual tuition fee for B.Tech programmes is ₹1,60,000 for AY 2025–26 (convener quota). Additional charges include admission fee (one-time ₹5,000), library, sports and exam fees totalling approximately ₹15,000 per year. Refer to the full fee structure page for details.',
-    tags: ['fee', 'tuition', 'btech', 'cost'],
-  },
-  {
-    id: 'q7',
-    q: 'Are there scholarships available for meritorious students?',
-    a: 'Yes. MLRIT offers Merit Scholarships (top 10% EAMCET rank), Sports Scholarships and SC/ST fee reimbursement under the AP ePass / TS ePass scheme. Management quota merit awards are also available. Visit the Scholarships page for full details.',
-    tags: ['scholarship', 'merit', 'fee waiver', 'financial aid'],
-  },
-  {
-    id: 'q8',
-    q: 'How do I check my application status?',
-    a: 'You can check your application and admission status by logging into the MLRIT student portal at portal.mlrit.ac.in using your application number. For any issues, contact the admissions office directly.',
-    tags: ['application status', 'portal', 'check'],
-  },
-  {
-    id: 'q9',
-    q: 'Does MLRIT accept students from states other than AP/TS?',
-    a: 'Yes. Students from other states can seek admission through the management quota. They must meet the standard eligibility criteria (10+2 with PCM, minimum 45% aggregate for B.Tech) and should contact the admissions office directly for the management quota application process.',
-    tags: ['other state', 'management quota', 'eligibility', 'out of state'],
-  },
-  {
-    id: 'q10',
-    q: 'What is the placement track record of MLRIT?',
-    a: 'The 2025–26 batch received 621 placement offers from 200+ companies. The highest package was ₹51 LPA. Key recruiters include TCS, Infosys, Wipro, Cognizant, Amazon, Microsoft, Deloitte and many more. The placement cell offers training, mock interviews and internship facilitation.',
-    tags: ['placement', 'jobs', 'salary', 'companies', 'package'],
-  },
-];
+import type { SUPPORT } from '@/lib/content/pages/admissions-data-guides';
 
 function HighlightText({ text, query }: { text: string; query: string }) {
   if (!query.trim()) return <>{text}</>;
@@ -90,21 +26,22 @@ function HighlightText({ text, query }: { text: string; query: string }) {
   );
 }
 
-export default function SupportPageView({ content }: { content: Record<string, unknown> }) {
+export default function SupportPageView({ content, data }: { content: Record<string, unknown>; data: typeof SUPPORT }) {
   const copy = (key: string, fallback: string) => asText(content[key], fallback);
   const [query, setQuery]   = useState('');
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<number | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
-    if (!q) return FAQS;
-    return FAQS.filter(
+    const faqs = data.faqs.map((f, id) => ({ ...f, id }));
+    if (!q) return faqs;
+    return faqs.filter(
       f =>
-        f.q.toLowerCase().includes(q) ||
-        f.a.toLowerCase().includes(q) ||
-        f.tags.some(t => t.includes(q)),
+        f.question.toLowerCase().includes(q) ||
+        f.answer.toLowerCase().includes(q) ||
+        f.searchWords.some(t => t.toLowerCase().includes(q)),
     );
-  }, [query]);
+  }, [query, data.faqs]);
 
   return (
     <>
@@ -160,7 +97,7 @@ export default function SupportPageView({ content }: { content: Record<string, u
           {/* Results count */}
           {query && (
             <p className="text-muted text-[0.85rem] font-mono mb-5">
-              {filtered.length} {filtered.length === 1 ? 'result' : 'results'} for &ldquo;{query}&rdquo;
+              {filtered.length} {filtered.length === 1 ? data.resultWord : data.resultsWord} &ldquo;{query}&rdquo;
             </p>
           )}
 
@@ -168,7 +105,7 @@ export default function SupportPageView({ content }: { content: Record<string, u
           <div className="flex flex-col gap-3 mb-8 md:mb-16">
             {filtered.length === 0 ? (
               <div className="bg-white border border-border rounded-2xl p-6 md:p-10 text-center shadow-card-soft">
-                <p className="text-muted">No results found for &ldquo;<strong className="text-foreground">{query}</strong>&rdquo;. Try a different keyword or contact us below.</p>
+                <p className="text-muted">{data.noResultsText} &ldquo;<strong className="text-foreground">{query}</strong>&rdquo;. {data.noResultsHint}</p>
               </div>
             ) : (
               filtered.map((faq, i) => {
@@ -182,7 +119,7 @@ export default function SupportPageView({ content }: { content: Record<string, u
                         aria-expanded={isOpen}
                       >
                         <span className={`font-sans font-semibold text-[0.97rem] transition-colors ${isOpen ? 'text-secondary' : 'text-foreground'}`}>
-                          <HighlightText text={faq.q} query={query} />
+                          <HighlightText text={faq.question} query={query} />
                         </span>
                         <span className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all mt-0.5 ${isOpen ? 'bg-secondary text-white rotate-180' : 'bg-border text-muted'}`}>
                           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
@@ -198,7 +135,7 @@ export default function SupportPageView({ content }: { content: Record<string, u
                         }}
                       >
                         <p className="px-4 pb-4 md:px-6 md:pb-5 text-muted text-[0.92rem] leading-relaxed">
-                          <HighlightText text={faq.a} query={query} />
+                          <HighlightText text={faq.answer} query={query} />
                         </p>
                       </div>
                     </div>
@@ -220,7 +157,7 @@ export default function SupportPageView({ content }: { content: Record<string, u
                     <caption className="sr-only">MLRIT heads and key contacts with phone numbers and email addresses</caption>
                     <thead className="bg-warm-light border-b border-border">
                       <tr>
-                        <th scope="col" className="w-14 px-4 py-3 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-muted">S.No</th>
+                        <th scope="col" className="w-14 px-4 py-3 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-muted">{data.serialNumberHeading}</th>
                         <th scope="col" className="px-5 py-3 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-muted">{copy('name', 'Name')}</th>
                         <th scope="col" className="px-5 py-3 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-muted">{copy('designation', 'Designation')}</th>
                         <th scope="col" className="px-5 py-3 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-muted">{copy('contact', 'Contact No')}</th>
@@ -228,11 +165,11 @@ export default function SupportPageView({ content }: { content: Record<string, u
                       </tr>
                     </thead>
                     <tbody>
-                      {SUPPORT_CONTACTS.map((c, i) => (
-                        <tr key={c.sno} className={`border-t border-border ${i % 2 === 0 ? '' : 'bg-warm-light/20'}`}>
-                          <td className="px-4 py-3 font-mono text-[0.78rem] text-muted">{c.sno}</td>
+                      {data.contacts.map((c, i) => (
+                        <tr key={i} className={`border-t border-border ${i % 2 === 0 ? '' : 'bg-warm-light/20'}`}>
+                          <td className="px-4 py-3 font-mono text-[0.78rem] text-muted">{i + 1}</td>
                           <td className="px-5 py-3 font-sans font-semibold text-foreground">{c.name}</td>
-                          <td className="px-5 py-3 text-muted">{c.role}</td>
+                          <td className="px-5 py-3 text-muted">{c.designation}</td>
                           <td className="px-5 py-3 whitespace-nowrap">
                             <a
                               href={`tel:+91${c.phone}`}
@@ -252,7 +189,7 @@ export default function SupportPageView({ content }: { content: Record<string, u
                                 {c.email}
                               </a>
                             ) : (
-                              <span className="text-subtle italic text-[0.8rem]">Not provided</span>
+                              <span className="text-subtle italic text-[0.8rem]">{data.noEmailText}</span>
                             )}
                           </td>
                         </tr>
@@ -265,15 +202,15 @@ export default function SupportPageView({ content }: { content: Record<string, u
               {/* Mobile: stacked cards keep every field readable without a
                   horizontally scrolling five-column table. */}
               <ul className="md:hidden space-y-3">
-                {SUPPORT_CONTACTS.map((c) => (
-                  <li key={c.sno} className="rounded-2xl border border-border bg-white shadow-card-soft p-4">
+                {data.contacts.map((c, i) => (
+                  <li key={i} className="rounded-2xl border border-border bg-white shadow-card-soft p-4">
                     <div className="flex items-start gap-3">
                       <span className="w-7 h-7 rounded-full bg-warm-light border border-border font-mono text-[0.7rem] text-muted flex items-center justify-center flex-shrink-0 mt-0.5">
-                        {c.sno}
+                        {i + 1}
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="font-sans font-semibold text-foreground text-[0.95rem] leading-snug">{c.name}</p>
-                        <p className="text-muted text-[0.82rem] mt-0.5">{c.role}</p>
+                        <p className="text-muted text-[0.82rem] mt-0.5">{c.designation}</p>
                         <div className="mt-3 flex flex-col gap-2">
                           <a
                             href={`tel:+91${c.phone}`}
@@ -298,7 +235,7 @@ export default function SupportPageView({ content }: { content: Record<string, u
                               <span className="break-all">{c.email}</span>
                             </a>
                           ) : (
-                            <span className="text-subtle italic text-[0.82rem]">Email — Not provided</span>
+                            <span className="text-subtle italic text-[0.82rem]">{data.noEmailTextMobile}</span>
                           )}
                         </div>
                       </div>
@@ -316,7 +253,7 @@ export default function SupportPageView({ content }: { content: Record<string, u
             <div className="grid md:grid-cols-2 gap-5 md:gap-8 items-start">
               <div>
                 <h2 className="font-sans font-black tracking-tighter-2 text-[1.15rem] md:text-[1.4rem] text-foreground mb-2">{copy('reachUs', 'Reach Us')}</h2>
-                <p className="text-muted text-[0.9rem] mb-5">Get in touch or find us on campus — we&apos;re always here to help.</p>
+                <p className="text-muted text-[0.9rem] mb-5">{data.reachUsText}</p>
                 <div className="bg-white border border-border rounded-2xl p-5 md:p-7 shadow-card-soft space-y-5">
                   <div>
                     <p className="font-mono text-[0.65rem] font-bold tracking-[0.18em] uppercase text-muted mb-1">{copy('officialAddress', 'Official Address')}</p>
@@ -326,22 +263,20 @@ export default function SupportPageView({ content }: { content: Record<string, u
                   <div>
                     <p className="font-mono text-[0.65rem] font-bold tracking-[0.18em] uppercase text-muted mb-2">{copy('generalEnquiries', 'General Enquiries')}</p>
                     <div className="space-y-1.5">
-                      <a href="tel:+919652226061" className="flex items-center gap-2 text-secondary font-semibold text-[0.93rem] hover:underline">
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden><path d="M12 9.17a.7.7 0 01-.23.46l-.94.94a.7.7 0 01-.55.19C4.61 10.76 3.28 4.67 3.28 4.67a.7.7 0 01.23-.7l.94-.94a.7.7 0 01.47-.19l1.75 3.5a.7.7 0 01-.19.89l-.56.56a4.2 4.2 0 00.35.35 4.2 4.2 0 00.35.35l.56-.56a.7.7 0 01.89-.19l3.5 1.75z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                        +91 96522 26061
-                      </a>
-                      <a href="tel:18005724363" className="flex items-center gap-2 text-secondary font-semibold text-[0.93rem] hover:underline">
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden><path d="M12 9.17a.7.7 0 01-.23.46l-.94.94a.7.7 0 01-.55.19C4.61 10.76 3.28 4.67 3.28 4.67a.7.7 0 01.23-.7l.94-.94a.7.7 0 01.47-.19l1.75 3.5a.7.7 0 01-.19.89l-.56.56a4.2 4.2 0 00.35.35 4.2 4.2 0 00.35.35l.56-.56a.7.7 0 01.89-.19l3.5 1.75z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                        1800 572 4363 (Toll Free)
-                      </a>
-                      <a href="mailto:info@mlrinstitutions.ac.in" className="flex items-center gap-2 text-secondary font-semibold text-[0.93rem] hover:underline">
+                      {data.enquiryPhones.map((phone, i) => (
+                        <a key={i} href={phone.link} className="flex items-center gap-2 text-secondary font-semibold text-[0.93rem] hover:underline">
+                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden><path d="M12 9.17a.7.7 0 01-.23.46l-.94.94a.7.7 0 01-.55.19C4.61 10.76 3.28 4.67 3.28 4.67a.7.7 0 01.23-.7l.94-.94a.7.7 0 01.47-.19l1.75 3.5a.7.7 0 01-.19.89l-.56.56a4.2 4.2 0 00.35.35 4.2 4.2 0 00.35.35l.56-.56a.7.7 0 01.89-.19l3.5 1.75z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                          {phone.label}
+                        </a>
+                      ))}
+                      <a href={`mailto:${copy('infoMlrinstitutionsAcIn', 'info@mlrinstitutions.ac.in')}`} className="flex items-center gap-2 text-secondary font-semibold text-[0.93rem] hover:underline">
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden><rect x="1" y="3" width="12" height="8" rx="1" stroke="currentColor" strokeWidth="1.2"/><path d="M1 5l6 3.5L13 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>{copy('infoMlrinstitutionsAcIn', 'info@mlrinstitutions.ac.in')}</a>
                     </div>
                   </div>
                   <div className="h-px bg-border" />
                   <div>
                     <p className="font-mono text-[0.65rem] font-bold tracking-[0.18em] uppercase text-muted mb-1">{copy('eapcetCode', 'EAPCET Code')}</p>
-                    <p className="font-sans font-black text-foreground text-[1.2rem] tracking-tight">MLID</p>
+                    <p className="font-sans font-black text-foreground text-[1.2rem] tracking-tight">{data.eapcetCodeValue}</p>
                   </div>
                 </div>
               </div>
@@ -358,12 +293,8 @@ export default function SupportPageView({ content }: { content: Record<string, u
                 <p className="text-white/75 text-[0.93rem] mt-2 mb-8">{copy('ourAdmissionsTeamIs', 'Our admissions team is available Monday to Saturday, 9 AM – 5 PM.')}</p>
               </div>
               <div className="grid md:grid-cols-3 gap-px bg-white/10">
-                {[
-                  { label: 'Admissions Helpdesk', value: '+91 96522 26061', sub: 'Mon–Sat, 9 AM – 5 PM', href: 'tel:+919652226061' },
-                  { label: 'Email', value: 'admissions@mlrinstitutions.ac.in', sub: 'Response within 1 business day', href: 'mailto:admissions@mlrinstitutions.ac.in' },
-                  { label: 'Toll Free', value: '1800 572 4363', sub: 'Free from any network', href: 'tel:18005724363' },
-                ].map(c => (
-                  <a key={c.label} href={c.href}
+                {data.helpCards.map((c, i) => (
+                  <a key={i} href={c.link}
                     className="flex flex-col gap-2 px-5 py-5 md:px-8 md:py-7 bg-green-hero hover:bg-white/5 transition-colors group"
                   >
                     <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-white/60">{c.label}</span>

@@ -2,21 +2,18 @@ import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import { getRows } from '@/lib/content/rows';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 import { Section, H2, Lede } from '@/components/PageSection';
 import Reveal from '@/components/motion/Reveal';
 import IQACQuickNav from '@/components/IQACQuickNav';
 import SideQuickNav from '@/components/SideQuickNav';
+import { getPageData } from '@/lib/content/page-data';
+import { INITIATIVES_PAGE } from '@/lib/content/pages/iqac-data';
 
 export const metadata: Metadata = {
   title: 'Quality Initiatives — IQAC — MLRIT',
   description: 'Major quality initiatives coordinated by IQAC at MLR Institute of Technology to promote and sustain excellence across academic and administrative activities.',
 };
-
-const NAV_ITEMS = [
-  { id: 'initiatives', label: 'Major Initiatives' },
-  { id: 'responsibilities', label: 'Key Responsibilities' },
-];
 
 /** Fallback, used until the CMS section is saved. */
 const FALLBACK_INITIATIVES = [
@@ -56,6 +53,7 @@ const FALLBACK_RESPONSIBILITIES = [
 export const revalidate = 60;
 
 export default async function InitiativesPage() {
+  const d = await getPageData('iqac/initiatives', INITIATIVES_PAGE);
   const row = await getSection('iqac', 'initiatives').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
@@ -64,6 +62,11 @@ export default async function InitiativesPage() {
   const INITIATIVES = saved_initiatives.length > 0 ? saved_initiatives.map((r) => asText(r.text)).filter(Boolean) : FALLBACK_INITIATIVES;
   const saved_responsibilities = await getRows('iqac', 'initiatives', 'responsibilities');
   const RESPONSIBILITIES = saved_responsibilities.length > 0 ? saved_responsibilities.map((r) => asText(r.text)).filter(Boolean) : FALLBACK_RESPONSIBILITIES;
+
+  const navItems = [
+    { id: 'initiatives', label: d.navInitiatives },
+    { id: 'responsibilities', label: copy('keyResponsibilities', 'Key Responsibilities') },
+  ];
 
   return (
     <>
@@ -80,7 +83,7 @@ export default async function InitiativesPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={navItems} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">

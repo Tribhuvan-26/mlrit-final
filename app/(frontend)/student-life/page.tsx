@@ -2,9 +2,10 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import MemoryLane from './MemoryLane';
 import CurvedLoopText from './CurvedLoopText';
-import { MEMORY_LANE_ITEMS } from './data';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { getPageData } from '@/lib/content/page-data';
+import { STUDENT_LIFE_OVERVIEW } from '@/lib/content/pages/student-life-data';
+import { asText } from '@/lib/content/values';
 
 export const metadata: Metadata = {
   title: 'Student Life | MLR Institute of Technology',
@@ -12,16 +13,10 @@ export const metadata: Metadata = {
     'Life at MLRIT goes far beyond academics — shared moments, lasting friendships, and a campus that becomes home.',
 };
 
-const STATS = [
-  { value: '20+', label: 'Student Clubs' },
-  { value: '5000+', label: 'Students' },
-  { value: '30+', label: 'Annual Events' },
-  { value: '18+', label: 'Sports Teams' },
-];
-
 export default async function StudentLifeOverviewPage() {
   const row = await getSection('student-life', 'overview').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
+  const d = await getPageData('student-life/overview', STUDENT_LIFE_OVERVIEW);
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
   return (
     // Page-level cream canvas — editorial off-white foundation
@@ -38,7 +33,7 @@ export default async function StudentLifeOverviewPage() {
       >
         {/* z-0: Background photo */}
         <Image
-          src="/images/campus/life-at-mlr-overview-bg.jpg"
+          src={d.heroImage}
           alt=""
           fill
           priority
@@ -88,8 +83,8 @@ export default async function StudentLifeOverviewPage() {
           }}
         >
           <Image
-            src="/images/student-life/hero-person.png"
-            alt="MLRIT Chairman"
+            src={d.personImage}
+            alt={d.personAlt}
             fill
             quality={85}
             sizes={copy('maxWidth768px80vw', '(max-width: 768px) 80vw, 38vw')}
@@ -108,12 +103,12 @@ export default async function StudentLifeOverviewPage() {
             maxWidth: 'clamp(180px, 23.96vw, 345px)',
           }}
         >
-          &ldquo;Where everything falls right in place with time and people&rdquo;
+          &ldquo;{d.heroQuote}&rdquo;
         </p>
       </section>
 
       {/* ─── WELCOME + MEMORY LANE ────────────────────────────────────────── */}
-      <MemoryLane items={MEMORY_LANE_ITEMS} />
+      <MemoryLane items={d.memoryPhotos} />
 
       {/* ─── STATS ────────────────────────────────────────────────────────── */}
       <section
@@ -130,7 +125,7 @@ export default async function StudentLifeOverviewPage() {
               color: '#0f0f0f',
             }}
           >{copy('welcomeToStudentLife', 'Welcome to Student Life')}<br />
-            at <em className="font-display italic" style={{ fontStyle: 'italic' }}>{copy('mlrInstituteOfTechnology', 'MLR Institute of Technology')}</em>
+            {d.welcomeJoiner} <em className="font-display italic" style={{ fontStyle: 'italic' }}>{copy('mlrInstituteOfTechnology', 'MLR Institute of Technology')}</em>
           </h2>
           <p
             className="mt-3 font-sans"
@@ -140,9 +135,9 @@ export default async function StudentLifeOverviewPage() {
 
         {/* Stats row */}
         <div className="flex flex-wrap justify-center">
-          {STATS.map((stat, i) => (
+          {d.stats.map((stat, i) => (
             <div
-              key={stat.label}
+              key={i}
               className="flex flex-col items-center px-5 md:px-12 py-4"
               style={{
                 borderLeft: i > 0 ? '1px solid rgba(15,15,15,0.10)' : 'none',
@@ -191,8 +186,8 @@ export default async function StudentLifeOverviewPage() {
             }}
           >
             <Image
-              src="/images/campus/campus-life-collage.png"
-              alt="Students celebrating on campus — classroom, canteen, and sports"
+              src={d.engagementsImage}
+              alt={d.engagementsAlt}
               fill
               quality={85}
               sizes={copy('maxWidth1360px100vw', '(max-width: 1360px) 100vw, 1360px')}

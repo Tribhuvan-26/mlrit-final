@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import { Section } from '@/components/PageSection';
-import { getSyllabusCourses } from '@/lib/syllabus-data';
+import { getProgramSyllabus, getSyllabusDocuments } from '@/lib/syllabus-store';
+import { fillText } from '@/lib/fill-text';
+import { getPageData } from '@/lib/content/page-data';
+import { SYLLABUS_REGULATION_PAGE } from '@/lib/content/pages/departments-data';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 
 type Params = { program: string; regulation: string };
 
@@ -33,9 +36,15 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
   const params = await props.params;
+  const [t, syllabus, { regulations }] = await Promise.all([
+    getPageData('site/syllabus-regulation', SYLLABUS_REGULATION_PAGE),
+    getProgramSyllabus(params.program),
+    getSyllabusDocuments(),
+  ]);
+  const names = { program: params.program.toUpperCase(), regulation: params.regulation.toUpperCase() };
   const semesters = Array.from({ length: 8 }, (_, i) => {
     const semNum = i + 1;
-    return { semNum, courses: getSyllabusCourses(params.program, params.regulation, semNum) };
+    return { semNum, courses: syllabus[params.regulation]?.[semNum] ?? [] };
   });
 
   const hasCourses = semesters.some((s) => s.courses.length > 0);
@@ -43,10 +52,10 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
   return (
     <>
       <PageHeader
-        eyebrow={`${params.regulation.toUpperCase()} · ${params.program.toUpperCase()}`}
-        title="Full programme"
-        italic="syllabus."
-        dek={`All eight semesters of the ${params.program.toUpperCase()} programme under ${params.regulation.toUpperCase()}. Click any subject to open its syllabus PDF.`}
+        eyebrow={fillText(t.heroEyebrow, names)}
+        title={t.heroTitle}
+        italic={t.heroItalic}
+        dek={fillText(t.heroText, names)}
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Departments' },
@@ -59,9 +68,9 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
       <Section>
         {!hasCourses ? (
           <p className="text-muted leading-relaxed">
-            Subject-wise data for {params.regulation.toUpperCase()} hasn&apos;t been published yet.{' '}
+            {fillText(t.notPublished, names)}{' '}
             <Link href={`/departments/${params.program}`} className="text-primary font-semibold hover:underline">
-              ← Back to {params.program.toUpperCase()}
+              {fillText(t.backLink, names)}
             </Link>
           </p>
         ) : (
@@ -70,10 +79,10 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
               courses.length === 0 ? null : (
                 <div key={semNum}>
                   <p className="font-mono text-[0.66rem] font-bold tracking-[0.2em] uppercase text-primary mb-1">
-                    Year {Math.ceil(semNum / 2)} · Semester {((semNum - 1) % 2) + 1}
+                    {fillText(t.yearSemester, { year: Math.ceil(semNum / 2), semester: ((semNum - 1) % 2) + 1 })}
                   </p>
                   <h3 className="font-sans font-extrabold text-foreground text-xl tracking-tight mb-3 md:mb-5">
-                    Semester {semNum}
+                    {fillText(t.semesterTitle, { semester: semNum })}
                   </h3>
                   <div className="overflow-hidden rounded-2xl border border-border bg-white">
                     <table className="w-full text-left text-[0.94rem]">
@@ -121,7 +130,7 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
       <Section surface>
         <p className="font-mono text-[0.66rem] font-bold tracking-[0.2em] uppercase text-muted mb-4">{copy('otherRegulations', 'Other Regulations')}</p>
         <div className="flex flex-wrap gap-2">
-          {REGULATIONS.filter((r) => r !== params.regulation).map((r) => (
+          {regulations.map((r) => r.slug).reverse().filter((r) => r !== params.regulation).map((r) => (
             <Link
               key={r}
               href={`/departments/syllabus/${params.program}/${r}`}

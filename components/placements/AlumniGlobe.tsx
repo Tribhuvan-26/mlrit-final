@@ -1,91 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import createGlobe from 'cobe';
 import Reveal from '@/components/motion/Reveal';
+import type { PLACEMENTS_ALUMNI } from '@/lib/content/pages/placements-data-alumni';
 
-/* ─── Data grouped by country ────────────────────────────────── */
-type Company = { company: string; location: string; role: string; package: string; src: string; };
-
-type Country = {
-  name: string;
-  flag: string;
-  lat: number;   // label anchor lat
-  lon: number;   // label anchor lon
-  companies: Company[];
-};
-
-const COUNTRIES: Country[] = [
-  {
-    name: 'India', flag: '🇮🇳', lat: 20.5, lon: 78.9,
-    companies: [
-      { company: 'Tech Mahindra', location: 'Hyderabad', role: 'Software Engineer',  package: '6 LPA',   src: '/placements/p4.jpg'  },
-      { company: 'Infosys',       location: 'Bengaluru', role: 'Software Engineer',  package: '4 LPA',   src: '/placements/p5.jpg'  },
-      { company: 'Cognizant',     location: 'Chennai',   role: 'Programmer Analyst', package: '4 LPA',   src: '/placements/p6.jpg'  },
-      { company: 'Hyundai Transys',location: 'Hyderabad',role: 'Engineer Trainee',   package: '4.5 LPA', src: '/placements/p11.png' },
-      { company: 'NTT Data',      location: 'Hyderabad', role: 'Associate Analyst',  package: '4.5 LPA', src: '/placements/p13.png' },
-      { company: 'Boeing India',  location: 'Bengaluru', role: 'Systems Engineer',   package: '12 LPA',  src: '/placements/p14.png' },
-      { company: 'Wipro',         location: 'Hyderabad', role: 'Project Engineer',   package: '4 LPA',   src: '/placements/p15.png' },
-      { company: 'DXC Technology',location: 'Hyderabad', role: 'Software Engineer',  package: '5 LPA',   src: '/placements/p16.png' },
-    ],
-  },
-  {
-    name: 'USA', flag: '🇺🇸', lat: 39.5, lon: -98.35,
-    companies: [
-      { company: 'Capgemini',  location: 'San Jose', role: 'Software Engineer', package: '33 LPA', src: '/placements/p1.jpg'  },
-      { company: 'Amazon',     location: 'Seattle',  role: 'SDE I',             package: '58 LPA', src: '/placements/p12.png' },
-    ],
-  },
-  {
-    name: 'UK', flag: '🇬🇧', lat: 51.5, lon: -0.12,
-    companies: [
-      { company: 'Capgemini', location: 'London', role: 'Assoc. Consultant', package: '4.5 LPA', src: '/placements/p1.jpg' },
-    ],
-  },
-  {
-    name: 'UAE', flag: '🇦🇪', lat: 23.4, lon: 53.8,
-    companies: [
-      { company: 'Tata Technologies', location: 'Dubai', role: 'Software Engineer', package: '6 LPA', src: '/placements/p3.jpg' },
-    ],
-  },
-  {
-    name: 'Singapore', flag: '🇸🇬', lat: 1.35, lon: 103.82,
-    companies: [
-      { company: 'Virtusa', location: 'Singapore', role: 'Data Engineer', package: '5.5 LPA', src: '/placements/p2.jpg' },
-    ],
-  },
-  {
-    name: 'Canada', flag: '🇨🇦', lat: 56.13, lon: -106.35,
-    companies: [
-      { company: 'Wipro', location: 'Toronto', role: 'Project Engineer', package: '4 LPA', src: '/placements/p15.png' },
-    ],
-  },
-  {
-    name: 'Germany', flag: '🇩🇪', lat: 51.16, lon: 10.45,
-    companies: [
-      { company: 'EPAM Systems', location: 'Munich', role: 'Fullstack Developer', package: '8 LPA', src: '/placements/p9.png' },
-    ],
-  },
-  {
-    name: 'Australia', flag: '🇦🇺', lat: -25.27, lon: 133.78,
-    companies: [
-      { company: 'Cyient', location: 'Melbourne', role: 'Engineer Trainee', package: '6 LPA', src: '/placements/p10.png' },
-    ],
-  },
-  {
-    name: 'Japan', flag: '🇯🇵', lat: 36.2, lon: 138.25,
-    companies: [
-      { company: 'NTT Data', location: 'Tokyo', role: 'Associate Analyst', package: '4.5 LPA', src: '/placements/p13.png' },
-    ],
-  },
-];
+type Data = typeof PLACEMENTS_ALUMNI;
+type Country = Data['countries'][number] & { companies: Data['companies'] };
 
 const THETA = 0.3;
-
-/* ─── cobe marker list (one per company for density on globe) ── */
-const ALL_MARKERS = COUNTRIES.flatMap(c =>
-  c.companies.map(() => ({ location: [c.lat, c.lon] as [number, number], size: 0.04 }))
-);
 
 /* ─── Projection math (mirrors cobe W()) ─────────────────────── */
 function latLonToVec(lat: number, lon: number): [number, number, number] {
@@ -113,7 +36,7 @@ function projectVec(vec: [number, number, number], phi: number) {
 }
 
 /* ─── Country panel (slide-in from right) ────────────────────── */
-function CountryPanel({ country, onClose }: { country: Country; onClose: () => void }) {
+function CountryPanel({ country, d, onClose }: { country: Country; d: Data; onClose: () => void }) {
   useEffect(() => {
     const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', h);
@@ -142,7 +65,7 @@ function CountryPanel({ country, onClose }: { country: Country; onClose: () => v
               <h3 className="font-sans font-extrabold text-white text-xl">{country.name}</h3>
             </div>
             <p className="font-mono text-white/40 text-[0.7rem] mt-1 tracking-wide">
-              {country.companies.length} {country.companies.length === 1 ? 'placement' : 'placements'}
+              {country.companies.length} {country.companies.length === 1 ? d.placementWord : d.placementsWord}
             </p>
           </div>
           <button onClick={onClose}
@@ -163,8 +86,8 @@ function CountryPanel({ country, onClose }: { country: Country; onClose: () => v
               {/* logo */}
               <div className="shrink-0 w-20 h-14 rounded-xl bg-white flex items-center justify-center p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.src} alt={c.company}
-                  className="max-w-full max-h-full object-contain" />
+                {c.logo && <img src={c.logo} alt={c.company}
+                  className="max-w-full max-h-full object-contain" />}
               </div>
               {/* info */}
               <div className="min-w-0">
@@ -184,7 +107,7 @@ function CountryPanel({ country, onClose }: { country: Country; onClose: () => v
 }
 
 /* ─── Main ───────────────────────────────────────────────────── */
-export default function AlumniGlobe() {
+export default function AlumniGlobe({ d }: { d: Data }) {
   const canvasRef  = useRef<HTMLCanvasElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const btnRefs    = useRef<(HTMLButtonElement | null)[]>([]);
@@ -194,19 +117,22 @@ export default function AlumniGlobe() {
 
   const [active, setActive] = useState<Country | null>(null);
 
-  const vecs = useRef(COUNTRIES.map(c => latLonToVec(c.lat, c.lon)));
+  const countries = useMemo<Country[]>(() => d.countries.map(c => ({
+    ...c,
+    companies: d.companies.filter(co => co.country.toLowerCase() === c.name.toLowerCase()),
+  })), [d]);
 
   const updateLabels = useCallback((phi: number) => {
-    COUNTRIES.forEach((_, i) => {
+    countries.forEach((c, i) => {
       const btn = btnRefs.current[i];
       if (!btn) return;
-      const { x, y, visible } = projectVec(vecs.current[i], phi);
+      const { x, y, visible } = projectVec(latLonToVec(c.lat, c.lon), phi);
       btn.style.left    = `${x * 100}%`;
       btn.style.top     = `${y * 100}%`;
       btn.style.opacity = visible ? '1' : '0';
       btn.style.pointerEvents = visible ? 'auto' : 'none';
     });
-  }, []);
+  }, [countries]);
 
   useEffect(() => {
     const canvas  = canvasRef.current;
@@ -228,7 +154,10 @@ export default function AlumniGlobe() {
         baseColor:   [0.14, 0.08, 0.03] as [number, number, number],
         markerColor: [1.00, 0.42, 0.04] as [number, number, number],
         glowColor:   [0.60, 0.28, 0.06] as [number, number, number],
-        markers: ALL_MARKERS,
+        // One marker per company, for density on the globe.
+        markers: countries.flatMap(c =>
+          c.companies.map(() => ({ location: [c.lat, c.lon] as [number, number], size: 0.04 }))
+        ),
       });
 
       globeRef.current = globe;
@@ -264,7 +193,7 @@ export default function AlumniGlobe() {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       globeRef.current?.destroy(); globeRef.current = null;
     };
-  }, [updateLabels]);
+  }, [updateLabels, countries]);
 
   return (
     <section className="relative overflow-hidden"
@@ -274,15 +203,15 @@ export default function AlumniGlobe() {
       <div className="relative z-10 w-full px-6 md:px-10 lg:px-12 pt-20 pb-10">
         <Reveal>
           <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-[#e8600a]/60 mb-3 inline-block">
-            Global Network
+            {d.globeEyebrow}
           </span>
           <h2 className="font-sans font-black tracking-tighter text-white text-[clamp(2rem,3.6vw,3rem)] leading-[1.04]">
-            Alumni Across{' '}
-            <span className="font-display italic font-medium text-[#e8600a]">the Globe.</span>
+            {d.globeHeading}{' '}
+            <span className="font-display italic font-medium text-[#e8600a]">{d.globeHeadingItalic}</span>
           </h2>
           <p className="mt-4 text-white/50 max-w-[560px] leading-relaxed text-[0.95rem]">
-            Our graduates are placed at leading companies worldwide.{' '}
-            <span className="text-[#e8600a]/60">Click a country</span> to see who landed there.
+            {d.globeIntro}{' '}
+            <span className="text-[#e8600a]/60">{d.globeHintHighlight}</span> {d.globeHint}
           </p>
         </Reveal>
       </div>
@@ -298,12 +227,12 @@ export default function AlumniGlobe() {
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-[1]">
             <span className="font-sans font-black text-[#e8600a]/[0.055] tracking-tighter"
               style={{ fontSize: 'clamp(5rem,15vw,12rem)', lineHeight: 1 }}>
-              MLR
+              {d.globeWatermark}
             </span>
           </div>
 
           {/* Country label buttons */}
-          {COUNTRIES.map((c, i) => (
+          {countries.map((c, i) => (
             <button
               key={i}
               ref={el => { btnRefs.current[i] = el; }}
@@ -343,16 +272,16 @@ export default function AlumniGlobe() {
 
       {/* Mobile: country cards grid */}
       <div className="md:hidden px-6 pb-10">
-        <p className="font-mono text-[0.7rem] text-white/40 mb-4 tracking-wide uppercase">Tap a country</p>
+        <p className="font-mono text-[0.7rem] text-white/40 mb-4 tracking-wide uppercase">{d.mobileHint}</p>
         <div className="grid grid-cols-2 gap-3">
-          {COUNTRIES.map((c, i) => (
+          {countries.map((c, i) => (
             <button key={i} onClick={() => setActive(c)}
               className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left
                 hover:border-[#e8600a]/40 active:scale-95 transition-all">
               <div className="text-2xl mb-2">{c.flag}</div>
               <p className="font-sans font-bold text-white text-[0.88rem]">{c.name}</p>
               <p className="font-mono text-[#e8600a] text-[0.65rem] mt-1">
-                {c.companies.length} {c.companies.length === 1 ? 'company' : 'companies'}
+                {c.companies.length} {c.companies.length === 1 ? d.companyWord : d.companiesWord}
               </p>
             </button>
           ))}
@@ -360,7 +289,7 @@ export default function AlumniGlobe() {
       </div>
 
       {/* Panel */}
-      {active && <CountryPanel country={active} onClose={() => setActive(null)} />}
+      {active && <CountryPanel country={active} d={d} onClose={() => setActive(null)} />}
     </section>
   );
 }

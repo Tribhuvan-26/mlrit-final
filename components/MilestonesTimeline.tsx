@@ -2,16 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const TIMELINE = [
-  { y: '2005', t: 'Foundation Stone',   d: 'MLR Institute of Technology established under KMR Educational Society at Dundigal, Hyderabad.',            img: '/images/about/milestone-2005.jpg' },
-  { y: '2008', t: 'First Graduation',   d: 'First batch of B.Tech graduates step out — placed across Wipro, Infosys and TCS.',                         img: '/images/about/milestone-2008.jpg' },
-  { y: '2012', t: 'NBA Cycle Begins',   d: 'CSE, ECE and Mechanical programmes earn first NBA accreditation cycle.',                                    img: '/images/about/milestone-2012.jpg' },
-  { y: '2017', t: 'IPFC Established',   d: 'Intellectual Property Facilitation Centre opens to support patent filings and IPR awareness.',              img: '/images/about/milestone-2017.jpg' },
-  { y: '2019', t: 'NAAC Accreditation', d: 'Institutional NAAC accreditation granted — recognises overall quality.',                                    img: '/images/about/milestone-2019.jpg' },
-  { y: '2022', t: 'Autonomous Status',  d: 'UGC grants autonomous status — institution designs its own regulations.',                                   img: '/images/about/milestone-2022.jpg' },
-  { y: '2025', t: 'Two Decades',        d: 'MLRIT crosses 20 years with 7,000+ alumni placed across the world.',                                       img: '/images/about/milestone-2025.jpg' },
-  { y: '2026', t: 'Trishna 2K26',       d: '21st Annual Day — 621 placement offers and a ₹51 LPA top package mark the strongest season yet.',          img: '/images/about/milestone-2026.jpg' },
-];
+import type { TIMELINE_TEXT } from '@/lib/content/pages/about-data';
+
+export type Milestone = { y: string; t: string; d: string; img: string };
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -24,7 +17,8 @@ const CARD_W = 460;
 const GAP     = 56;
 const SLOT    = CARD_W + GAP;
 
-export default function MilestonesTimeline() {
+export default function MilestonesTimeline({ items, text }: { items: Milestone[]; text: typeof TIMELINE_TEXT }) {
+  const TIMELINE = items;
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [active, setActive]     = useState(0);
   const [txPx,   setTxPx]       = useState(0);
@@ -85,16 +79,16 @@ export default function MilestonesTimeline() {
           <div className="relative w-full px-4 md:px-12 lg:px-16 pt-8 md:pt-14 pb-2 flex-shrink-0">
             <div className="flex items-baseline gap-4">
               <span className="font-mono text-[0.78rem] font-extrabold tracking-[0.28em] uppercase text-primary">
-                Milestones
+                {text.eyebrow}
               </span>
               <span className="font-mono text-[0.68rem] tracking-[0.2em] uppercase text-muted">
                 {String(active + 1).padStart(2, '0')} / {String(TIMELINE.length).padStart(2, '0')}
               </span>
             </div>
             <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2.2rem,5vw,4.4rem)] leading-[1.02]">
-              Two decades,{' '}
+              {text.titleLead}{' '}
               <span className="font-display italic font-medium" style={gradientText}>
-                in eight moments.
+                {text.titleAccent}
               </span>
             </h2>
           </div>
@@ -123,7 +117,7 @@ export default function MilestonesTimeline() {
 
                 return (
                   <div
-                    key={item.y}
+                    key={i}
                     style={{
                       width:  `${CARD_W}px`,
                       flexShrink: 0,
@@ -145,7 +139,7 @@ export default function MilestonesTimeline() {
                         transition: 'box-shadow 0.4s ease, border-color 0.4s ease',
                       }}
                     >
-                      <img
+                      {item.img && <img
                         src={item.img}
                         alt={item.t}
                         className="w-full h-full object-cover"
@@ -154,7 +148,7 @@ export default function MilestonesTimeline() {
                           transition: 'filter 0.4s ease, transform 0.6s ease',
                           transform: isActive ? 'scale(1.02)' : 'scale(1)',
                         }}
-                      />
+                      />}
                       {/* Year badge on image */}
                       <div
                         className="absolute top-4 left-4 px-3 py-1.5 rounded-full backdrop-blur-md font-mono font-bold text-[0.7rem] tracking-[0.18em] uppercase transition-all"
@@ -263,7 +257,7 @@ export default function MilestonesTimeline() {
           {/* ── Scroll hint ── */}
           {!started && (
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce pointer-events-none">
-              <span className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-muted">Scroll</span>
+              <span className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-muted">{text.scrollHint}</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M8 3v10M8 13l-4-4M8 13l4-4" stroke="#1F6B24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>

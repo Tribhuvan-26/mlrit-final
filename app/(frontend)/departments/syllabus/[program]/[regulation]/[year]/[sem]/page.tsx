@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import { Section, H2, Lede } from '@/components/PageSection';
-import { getSyllabusCourses } from '@/lib/syllabus-data';
+import { getSyllabusCourses, getSyllabusDocuments } from '@/lib/syllabus-store';
+import { fillText } from '@/lib/fill-text';
+import { getPageData } from '@/lib/content/page-data';
+import { SYLLABUS_SEMESTER_PAGE } from '@/lib/content/pages/departments-data';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 
 type Params = { program: string; regulation: string; year: string; sem: string };
 
@@ -40,11 +43,22 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
   const params = await props.params;
   const semNum = parseInt(params.sem.replace('sem', ''), 10);
-  const courses = getSyllabusCourses(params.program, params.regulation, semNum);
+  const [t, courses, { regulations }] = await Promise.all([
+    getPageData('site/syllabus-semester', SYLLABUS_SEMESTER_PAGE),
+    getSyllabusCourses(params.program, params.regulation, semNum),
+    getSyllabusDocuments(),
+  ]);
+  const names = {
+    program: params.program.toUpperCase(),
+    regulation: params.regulation.toUpperCase(),
+    year: params.year.replace('year', ''),
+    semester: semNum,
+    count: courses.length,
+  };
 
   // Helpers for related semester links
   const allSems = SEMS.map((s, i) => ({
-    label: `Sem ${i + 1}`,
+    label: fillText(t.semesterButton, { semester: i + 1 }),
     href: `/departments/syllabus/${params.program}/${params.regulation}/year${Math.ceil((i + 1) / 2)}/sem${i + 1}`,
     active: i + 1 === semNum,
   }));
@@ -52,10 +66,10 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
   return (
     <>
       <PageHeader
-        eyebrow={`${params.regulation.toUpperCase()} · ${params.program.toUpperCase()}`}
-        title={`Year ${params.year.replace('year', '')} ·`}
-        italic={`Sem ${semNum} Syllabus`}
-        dek={`Subject-wise syllabus PDFs for the ${params.program.toUpperCase()} programme under regulation ${params.regulation.toUpperCase()}. Click any subject to open its syllabus.`}
+        eyebrow={fillText(t.heroEyebrow, names)}
+        title={fillText(t.heroTitle, names)}
+        italic={fillText(t.heroItalic, names)}
+        dek={fillText(t.heroText, names)}
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Departments' },
@@ -68,25 +82,24 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
       />
 
       <Section>
-        <H2 italic="this semester">{copy('courses', 'Courses')}</H2>
+        <H2 italic={t.coursesItalic}>{copy('courses', 'Courses')}</H2>
         {courses.length === 0 ? (
           <>
             <Lede>
-              A subject-wise breakdown for {params.regulation.toUpperCase()} Semester {semNum} isn’t published yet.
-              You can still download the complete syllabus for this regulation.
+              {fillText(t.notPublished, names)}
             </Lede>
             <div className="mt-6">
               <Link
                 href={`/departments/${params.program}`}
                 className="inline-flex items-center gap-2 rounded-lg border-[1.5px] border-primary px-5 py-2.5 font-sans font-bold text-[0.86rem] text-primary transition-colors hover:bg-primary/[0.06]"
               >
-                ← Back to {params.program.toUpperCase()} · Academics
+                {fillText(t.backLink, names)}
               </Link>
             </div>
           </>
         ) : (
           <>
-            <Lede>{courses.length} subjects · click a row to open the syllabus PDF.</Lede>
+            <Lede>{fillText(t.subjectCount, names)}</Lede>
             <div className="mt-5 md:mt-8 overflow-hidden rounded-2xl border border-border bg-white">
               <table className="w-full text-left text-[0.94rem]">
                 <thead className="bg-warm-light/50">
@@ -128,12 +141,12 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
       </Section>
 
       <Section surface>
-        <H2 italic="in this regulation">{copy('otherSemesters', 'Other semesters')}</H2>
-        <Lede>Switch between semesters within {params.regulation.toUpperCase()} for the {params.program.toUpperCase()} programme.</Lede>
+        <H2 italic={t.otherSemestersItalic}>{copy('otherSemesters', 'Other semesters')}</H2>
+        <Lede>{fillText(t.otherSemestersText, names)}</Lede>
         <div className="mt-4 md:mt-6 flex flex-wrap gap-2">
           {allSems.map((s) => (
             <Link
-              key={s.label}
+              key={s.href}
               href={s.href}
               className={`px-3.5 py-2 rounded-full border text-sm transition-colors ${
                 s.active
@@ -146,11 +159,11 @@ export default async function SyllabusPage(props: { params: Promise<Params> }) {
           ))}
         </div>
         <div className="mt-5 md:mt-8 flex flex-wrap gap-2">
-          {REGULATIONS.filter((r) => r !== params.regulation).map((r) => (
+          {regulations.map((r) => r.slug).reverse().filter((r) => r !== params.regulation).map((r) => (
             <Link key={r}
                   href={`/departments/syllabus/${params.program}/${r}/year1/sem1`}
                   className="px-3.5 py-2 rounded-full border border-border bg-white hover:border-primary hover:text-primary transition-colors text-sm">
-              Switch to {r.toUpperCase()}
+              {fillText(t.regulationButton, { regulation: r.toUpperCase() })}
             </Link>
           ))}
         </div>

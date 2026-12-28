@@ -1,4 +1,4 @@
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 
 import { DEFAULT_BROCHURE } from '@/lib/content/documents-shared';
 

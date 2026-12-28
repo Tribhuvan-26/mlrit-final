@@ -4,174 +4,16 @@ import ExaminationsQuickNav from '@/components/ExaminationsQuickNav';
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import SideQuickNav from '@/components/SideQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
+import { getPageData } from '@/lib/content/page-data';
+import { PYQS } from '@/lib/content/pages/examinations-data-pyqs';
 
 export const metadata: Metadata = { title: 'Previous Question Papers — Examinations — MLRIT' };
 
-const BASE = 'https://exams.mlrinstitutions.ac.in/Old_Qp/';
+type Paper = (typeof PYQS.btechPapers)[number];
 
-/* ── Data ────────────────────────────────────────────────────────── */
-type Entry = { label: string; file: string };
-type YearGroup = { year: string; entries: Entry[] };
-
-const BTECH: YearGroup[] = [
-  {
-    year: '2026',
-    entries: [
-      { label: 'I B.Tech — January 2026',       file: '1-B.Tech(Jan26).rar' },
-      { label: 'II B.Tech — December 2025',     file: '2-B.Tech(Dec25).rar' },
-      { label: 'III B.Tech — November 2025',    file: '3-B.Tech(Nov25).rar' },
-      { label: 'IV B.Tech — November 2025',     file: '4-B.Tech(Nov25).rar' },
-    ],
-  },
-  {
-    year: '2025',
-    entries: [
-      { label: 'I B.Tech — July 2025',          file: '1-BTech(July25).rar' },
-      { label: 'II B.Tech — June 2025',         file: '2-BTech(June25).rar' },
-      { label: 'III B.Tech — June 2025',        file: '3-BTech(June25).rar' },
-      { label: 'IV B.Tech — May 2025',          file: '4-BTech(May25).rar' },
-      { label: 'I B.Tech — February 2025',      file: 'I-BTECH-Feb25.rar' },
-    ],
-  },
-  {
-    year: '2024',
-    entries: [
-      { label: 'IV B.Tech — December 2024',     file: 'IV-BTECH-Dec24.rar' },
-      { label: 'III B.Tech — December 2024',    file: 'III-BTECH-Dec24.rar' },
-      { label: 'II B.Tech — December 2024',     file: 'II-BTECH-Dec24.rar' },
-      { label: 'II B.Tech — August 2024',       file: 'II-B.Tech-August2024.rar' },
-      { label: 'III B.Tech — July 2024',        file: 'III-B.Tech-July2024.rar' },
-      { label: 'I B.Tech — July 2024',          file: 'I-B.Tech-July2024.rar' },
-      { label: 'IV-II B.Tech — July 2024',      file: 'IV-II-ADS-July2024.rar' },
-      { label: 'IV-II B.Tech — April 2024',     file: '4-2-RegularApril-2024.rar' },
-      { label: 'I B.Tech — January 2024',       file: 'I-B.Tech(July24).rar' },
-      { label: 'II B.Tech — February 2024',     file: 'II-B.Tech(Feb24).rar' },
-      { label: 'III B.Tech — January 2024',     file: 'III-B.Tech(Jan224).rar' },
-    ],
-  },
-  {
-    year: '2023',
-    entries: [
-      { label: 'IV B.Tech — November 2023',     file: '4-1-November2023.rar' },
-      { label: 'I B.Tech — September 2023',     file: 'I-B.Tech-September2023.rar' },
-      { label: 'II B.Tech — August 2023',       file: 'II-B.Tech-August2023.rar' },
-      { label: 'III B.Tech — June 2023',        file: '3-B.Tech-June2023.rar' },
-      { label: 'IV B.Tech — May 2023',          file: '4-B.Tech-May2023.rar' },
-      { label: 'I B.Tech — March 2023',         file: 'B.Tech-March2023.rar' },
-      { label: 'II B.Tech — February 2023',     file: 'B.Tech-February2023.rar' },
-    ],
-  },
-  {
-    year: '2022',
-    entries: [
-      { label: 'III & IV B.Tech — December 2022', file: 'B.Tech-December2022.rar' },
-      { label: 'B.Tech — June 2022',            file: 'B.Tech-June2022.rar' },
-    ],
-  },
-  {
-    year: '2021',
-    entries: [
-      { label: 'B.Tech — December 2021',        file: 'B.Tech-December2021.rar' },
-      { label: 'B.Tech — July 2021',            file: 'B.Tech-July2021.rar' },
-      { label: 'B.Tech — February 2021',        file: 'B.Tech-February2021.rar' },
-    ],
-  },
-  {
-    year: '2020',
-    entries: [
-      { label: 'B.Tech — October 2020',         file: 'B.Tech-October2020.rar' },
-      { label: 'B.Tech — September 2020',       file: 'B.Tech-September2020.rar' },
-      { label: 'B.Tech — April 2020',           file: 'B.Tech-April2020.rar' },
-    ],
-  },
-  {
-    year: '2019',
-    entries: [
-      { label: 'B.Tech — December 2019',        file: 'B.Tech-December2019.rar' },
-      { label: 'B.Tech — May 2019',             file: 'B.Tech-May2019.rar' },
-    ],
-  },
-  {
-    year: '2018',
-    entries: [
-      { label: 'B.Tech — December 2018',        file: 'B.Tech-December2018.rar' },
-      { label: 'B.Tech — May 2018',             file: 'B.Tech-May2018.rar' },
-    ],
-  },
-  {
-    year: '2017',
-    entries: [
-      { label: 'B.Tech — December 2017',        file: 'B.Tech-December2017.rar' },
-      { label: 'B.Tech — June 2017',            file: 'B.Tech-June2017.rar' },
-      { label: 'B.Tech — May 2017',             file: 'B.Tech-May2017.rar' },
-    ],
-  },
-  {
-    year: '2016',
-    entries: [
-      { label: 'B.Tech — December 2016',        file: 'B.Tech-December2016.rar' },
-      { label: 'B.Tech — June 2016',            file: 'B.Tech-June2016.rar' },
-    ],
-  },
-];
-
-const PG: YearGroup[] = [
-  {
-    year: '2026',
-    entries: [
-      { label: 'I PG — February 2026',          file: 'I-PG(Feb2026).rar' },
-      { label: 'II PG — January 2026',          file: '2-PG(Jan2026).rar' },
-    ],
-  },
-  {
-    year: '2025',
-    entries: [
-      { label: 'PG — July / August 2025',       file: 'PG-July&Aug 2025.rar' },
-      { label: 'PG — February / March 2025',    file: 'PG-Feb&March25.rar' },
-      { label: 'PG — March 2025',               file: 'PG-March2025.rar' },
-    ],
-  },
-  {
-    year: '2024',
-    entries: [
-      { label: 'PG — August 2024',              file: 'PG-August2024.rar' },
-      { label: 'PG — July 2024',                file: 'PG-July2024.rar' },
-      { label: 'MBA & M.Tech III & IV Sem — January 2024', file: 'MBA & M.Tech III & IV Sem Regular & Supple January-2024.rar' },
-      { label: 'MBA & M.Tech I & II Sem — March 2024',     file: 'MBA & M.Tech I, II Sem Regular & Supply March-2024.rar' },
-    ],
-  },
-  {
-    year: '2023',
-    entries: [
-      { label: 'PG — August 2023',              file: 'PG-August2023.rar' },
-      { label: 'PG — March 2023',               file: 'PG-March2023.rar' },
-    ],
-  },
-  {
-    year: '2022',
-    entries: [
-      { label: 'PG — October 2022',             file: 'PG-October2022.rar' },
-      { label: 'PG — September 2022',           file: 'PG-September2022.rar' },
-      { label: 'PG — April 2022',               file: 'PG-April2022.rar' },
-    ],
-  },
-  {
-    year: '2021',
-    entries: [
-      { label: 'PG — October 2021',             file: 'PG-October2021.rar' },
-      { label: 'PG — July 2021',                file: 'PG-July2021.rar' },
-      { label: 'PG — January 2021',             file: 'PG-January2021.rar' },
-    ],
-  },
-  {
-    year: '2020',
-    entries: [
-      { label: 'PG — October 2020',             file: 'PG-October2020.rar' },
-      { label: 'PG — September 2020',           file: 'PG-September2020.rar' },
-    ],
-  },
-];
+const byYear = (papers: Paper[]) =>
+  [...new Set(papers.map((p) => p.year))].map((year) => ({ year, entries: papers.filter((p) => p.year === year) }));
 
 /* ── Sub-components ──────────────────────────────────────────────── */
 const gradientText: React.CSSProperties = {
@@ -191,8 +33,9 @@ function DownloadIcon() {
   );
 }
 
-function YearSection({ group, badge, badgeClass }: {
-  group: YearGroup;
+function YearSection({ group, d, badge, badgeClass }: {
+  group: { year: string; entries: Paper[] };
+  d: typeof PYQS;
   badge: string;
   badgeClass: string;
 }) {
@@ -207,15 +50,15 @@ function YearSection({ group, badge, badgeClass }: {
           {group.year}
         </span>
         <div className="flex-1 h-px bg-border" />
-        <span className="font-mono text-muted text-[0.65rem]">{group.entries.length} set{group.entries.length !== 1 ? 's' : ''}</span>
+        <span className="font-mono text-muted text-[0.65rem]">{group.entries.length} {group.entries.length !== 1 ? d.setPlural : d.setSingular}</span>
       </div>
 
       {/* entry cards */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6 md:mb-10">
-        {group.entries.map((e) => (
+        {group.entries.map((e, i) => (
           <a
-            key={e.file}
-            href={BASE + encodeURIComponent(e.file)}
+            key={i}
+            href={e.link}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3.5
@@ -233,7 +76,7 @@ function YearSection({ group, badge, badgeClass }: {
               <p className="font-sans font-semibold text-foreground text-[0.83rem] leading-snug group-hover:text-secondary transition-colors truncate">
                 {e.label}
               </p>
-              <p className="font-mono text-muted text-[0.6rem] mt-0.5 uppercase tracking-wide">.rar archive</p>
+              <p className="font-mono text-muted text-[0.6rem] mt-0.5 uppercase tracking-wide">{d.fileNote}</p>
             </div>
             <div className="shrink-0 text-muted group-hover:text-secondary transition-colors">
               <DownloadIcon />
@@ -245,15 +88,12 @@ function YearSection({ group, badge, badgeClass }: {
   );
 }
 
-const NAV_ITEMS = [
-  { id: 'pyqs', label: 'PYQs' },
-];
-
 /* ── Page ────────────────────────────────────────────────────────── */
 export default async function PYQsPage() {
   const row = await getSection('examinations', 'pyqs').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('examinations/pyqs', PYQS);
   return (
     <>
       <ExaminationsHero
@@ -271,7 +111,7 @@ export default async function PYQsPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'pyqs', label: d.sideLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -283,16 +123,16 @@ export default async function PYQsPage() {
           <Reveal>
             <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">{copy('undergraduate', 'Undergraduate')}</span>
             <h2 className="mt-3 font-sans font-black tracking-tighter text-foreground text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.04]">
-              B.Tech{' '}
+              {d.btechHeading}{' '}
               <span className="font-display italic font-medium" style={gradientText}>{copy('questionPapers', 'Question Papers.')}</span>
             </h2>
             <p className="mt-3 text-muted text-[0.9rem] max-w-[540px] leading-relaxed">{copy('semesterWiseArchivesFrom', 'Semester-wise archives from 2016 to 2026, organised by year.')}</p>
           </Reveal>
 
           <Stagger className="mt-6 md:mt-10" delay={0.05}>
-            {BTECH.map((group) => (
+            {byYear(d.btechPapers).map((group) => (
               <StaggerItem key={group.year}>
-                <YearSection group={group} badge={copy('bTech', 'B.Tech')} badgeClass={copy('bgGreen50Border', 'bg-green-50 border-green-200 text-secondary')} />
+                <YearSection group={group} d={d} badge={copy('bTech', 'B.Tech')} badgeClass={copy('bgGreen50Border', 'bg-green-50 border-green-200 text-secondary')} />
               </StaggerItem>
             ))}
           </Stagger>
@@ -304,16 +144,16 @@ export default async function PYQsPage() {
           <Reveal>
             <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-primary">{copy('postgraduate', 'Postgraduate')}</span>
             <h2 className="mt-3 font-sans font-black tracking-tighter text-foreground text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.04]">
-              M.Tech &amp; MBA{' '}
+              {d.pgHeading}{' '}
               <span className="font-display italic font-medium" style={gradientText}>{copy('questionPapers', 'Question Papers.')}</span>
             </h2>
             <p className="mt-3 text-muted text-[0.9rem] max-w-[540px] leading-relaxed">{copy('pgProgrammeArchivesFrom', 'PG programme archives from 2020 to 2026.')}</p>
           </Reveal>
 
           <Stagger className="mt-6 md:mt-10" delay={0.05}>
-            {PG.map((group) => (
+            {byYear(d.pgPapers).map((group) => (
               <StaggerItem key={group.year}>
-                <YearSection group={group} badge={copy('mTechMba', 'M.Tech / MBA')} badgeClass={copy('bgOrange50Border', 'bg-orange-50 border-orange-200 text-primary')} />
+                <YearSection group={group} d={d} badge={copy('mTechMba', 'M.Tech / MBA')} badgeClass={copy('bgOrange50Border', 'bg-orange-50 border-orange-200 text-primary')} />
               </StaggerItem>
             ))}
           </Stagger>
@@ -327,16 +167,16 @@ export default async function PYQsPage() {
                 <path d="M8 7v5M8 5v.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
               </svg>
               <p className="text-muted text-[0.88rem] leading-relaxed">
-                Files are hosted on the{' '}
-                <a href="https://exams.mlrinstitutions.ac.in/" target="_blank" rel="noopener noreferrer"
+                {d.noteIntro}{' '}
+                <a href={d.portalLink} target="_blank" rel="noopener noreferrer"
                   className="text-secondary font-semibold hover:underline">{copy('mlritExamPortal', 'MLRIT Exam Portal')}</a>
-                . You need a RAR extractor such as{' '}
-                <a href="https://www.win-rar.com/" target="_blank" rel="noopener noreferrer"
+                {d.noteExtractor}{' '}
+                <a href={d.winrarLink} target="_blank" rel="noopener noreferrer"
                   className="text-secondary font-semibold hover:underline">{copy('winrar', 'WinRAR')}</a>{' '}
-                or{' '}
-                <a href="https://www.7-zip.org/" target="_blank" rel="noopener noreferrer"
+                {d.noteOr}{' '}
+                <a href={d.sevenZipLink} target="_blank" rel="noopener noreferrer"
                   className="text-secondary font-semibold hover:underline">{copy('text7Zip', '7-Zip')}</a>{' '}
-                to open the downloaded archives.
+                {d.noteEnd}
               </p>
             </div>
           </Reveal>

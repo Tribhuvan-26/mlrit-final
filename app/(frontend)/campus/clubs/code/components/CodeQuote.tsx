@@ -2,13 +2,13 @@
 
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import type { CODE } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof CODE;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// Drawn from CODE's own "what" — the bookend that defines the whole club.
-const QUOTE = 'From your first Hello, World to your final system design interview.';
-
-export default function CodeQuote() {
+export default function CodeQuote({ content }: { content: Content }) {
   const ref = useRef<HTMLElement>(null);
   // once:false so re-entering section re-triggers the dropdown
   const inView = useInView(ref, { once: false, margin: '-20% 0px -20% 0px' });
@@ -28,7 +28,7 @@ export default function CodeQuote() {
             transition={{ duration: 0.55, ease: EASE, delay: 0.05 }}
             className="font-mono text-[0.68rem] font-bold tracking-[0.32em] uppercase text-white/35"
           >
-            CODE · MLRIT
+            {content.quoteEyebrow}
           </motion.div>
         </div>
 
@@ -42,7 +42,7 @@ export default function CodeQuote() {
             className="font-sans font-black text-white leading-[1.05] tracking-tighter-2"
             style={{ fontSize: 'clamp(1.7rem, 4.6vw, 3.8rem)' }}
           >
-            &ldquo;{QUOTE}&rdquo;
+            &ldquo;{content.quote}&rdquo;
           </motion.blockquote>
         </div>
 

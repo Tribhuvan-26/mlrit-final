@@ -17,6 +17,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { Play, ArrowUpRight } from 'lucide-react';
+import type { DeptLabels } from '@/lib/content/pages/departments-data';
 import type { Department, DeptReel } from '@/lib/departments';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -37,9 +38,11 @@ function accentHex(a: Department['accent']): string {
 export default function DepartmentHero({
   department,
   reels = [],
+  labels: t,
 }: {
   department: Department;
   reels?: DeptReel[];
+  labels: DeptLabels;
 }) {
   const d = department;
   const accent = accentHex(d.accent);
@@ -146,10 +149,10 @@ export default function DepartmentHero({
             {/* TOP — chapter mark + breadcrumb */}
             <motion.div variants={fadeUp}>
               <Link
-                href="/academics/undergraduate"
+                href={t.backLink}
                 className="inline-flex items-center gap-2 font-mono text-[0.66rem] font-bold tracking-[0.28em] uppercase text-white/45 hover:text-white transition-colors"
               >
-                ← Academics
+                {t.backLabel}
               </Link>
               <div className="mt-4 flex items-center gap-3">
                 <span aria-hidden className="h-px w-8" style={{ backgroundColor: accent }} />
@@ -157,7 +160,7 @@ export default function DepartmentHero({
                   className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase"
                   style={{ color: accent }}
                 >
-                  Department · {d.degree}
+                  {t.heroEyebrow} {d.degree}
                 </span>
               </div>
             </motion.div>
@@ -220,11 +223,11 @@ export default function DepartmentHero({
                   className="absolute top-0 left-0 right-0 h-px bg-white/15 origin-left"
                 />
                 {[
-                  ['Degree',   d.degree],
-                  ['Duration', d.duration],
-                  ['Level',    d.level.toUpperCase()],
-                ].map(([k, v]) => (
-                  <div key={k}>
+                  [t.degreeLabel,   d.degree],
+                  [t.durationLabel, d.duration],
+                  [t.levelLabel,    d.levelLabel ?? d.level.toUpperCase()],
+                ].map(([k, v], i) => (
+                  <div key={i}>
                     <div className="font-mono text-[0.58rem] font-bold tracking-[0.24em] uppercase text-white/40">
                       {k}
                     </div>
@@ -238,18 +241,18 @@ export default function DepartmentHero({
               {/* CTA row */}
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/admissions/overview"
+                  href={t.admissionsLink}
                   style={{ backgroundColor: accent, color: '#fff' }}
                   className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full font-semibold text-[0.95rem] hover:-translate-y-[1px] transition-all duration-300 shadow-md"
                 >
-                  Admissions
+                  {t.admissionsButton}
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="#overview"
+                  href={t.programmeLink}
                   className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full font-semibold text-[0.95rem] bg-white/[0.06] text-white border border-white/15 hover:bg-white/[0.1] hover:border-white/30 hover:-translate-y-[1px] transition-all duration-300"
                 >
-                  Read the programme
+                  {t.programmeButton}
                 </Link>
               </div>
             </motion.div>
@@ -275,12 +278,12 @@ export default function DepartmentHero({
                     className="absolute inset-0"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    {reel.thumbnail && <img
                       src={reel.thumbnail}
                       alt=""
                       aria-hidden="true"
                       className="h-full w-full object-cover object-center"
-                    />
+                    />}
                   </motion.div>
                 </AnimatePresence>
 
@@ -297,7 +300,7 @@ export default function DepartmentHero({
                 {/* TOP-LEFT — mono caption */}
                 <div className="absolute top-5 left-5 md:top-6 md:left-6 z-[2]">
                   <div className="font-mono text-[0.62rem] font-bold tracking-[0.24em] uppercase text-white/70">
-                    In their words
+                    {t.reelCaption}
                   </div>
                 </div>
 
@@ -346,7 +349,7 @@ export default function DepartmentHero({
                           <Play className="w-3 h-3 fill-current translate-x-[1px]" />
                         </span>
                         <span className="font-mono text-[0.62rem] font-bold tracking-[0.22em] uppercase">
-                          Watch reel
+                          {t.reelButton}
                         </span>
                       </button>
                     </motion.div>
@@ -426,7 +429,7 @@ export default function DepartmentHero({
               onClick={() => setModalOpen(false)}
               className="absolute top-6 left-1/2 -translate-x-1/2 font-mono text-[0.7rem] font-extrabold tracking-[0.25em] uppercase text-white/70 hover:text-white transition-colors rounded px-2 py-1"
             >
-              Close
+              {t.reelClose}
             </button>
             <motion.a
               href={reel.reelUrl}
@@ -440,12 +443,12 @@ export default function DepartmentHero({
               className="group relative flex flex-col items-center justify-center w-[min(360px,90vw)] aspect-[9/16] md:h-[min(80vh,600px)] md:w-auto rounded-2xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.7)]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              {reel.thumbnail && <img
                 src={reel.thumbnail}
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
+              />}
               <span className="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-colors duration-300" />
               <span className="relative z-10 flex flex-col items-center gap-5 px-8 text-center">
                 <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-lg" aria-hidden="true">
@@ -463,9 +466,9 @@ export default function DepartmentHero({
                   <circle cx="34.5" cy="13.5" r="2.5" fill="#fff" />
                 </svg>
                 <div>
-                  <p className="font-sans font-black text-white text-[1.1rem] leading-snug">Watch on Instagram</p>
+                  <p className="font-sans font-black text-white text-[1.1rem] leading-snug">{t.reelTitle}</p>
                   <p className="mt-1 font-mono text-[0.65rem] font-bold tracking-[0.14em] uppercase text-white/60">
-                    Tap to open reel ↗
+                    {t.reelHint}
                   </p>
                 </div>
                 <div className="mt-2 border-t border-white/20 pt-4 w-full">

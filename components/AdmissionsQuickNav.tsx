@@ -1,41 +1,21 @@
 'use client';
 
 import Link from 'next/link';
+import { createContext, useContext } from 'react';
+import { ADMISSIONS_QUICK_NAV, sectionsOf } from '@/lib/content/pages/admissions-data-nav';
 import { useHideOnScroll } from '@/lib/useHideOnScroll';
 
-const ADMISSIONS_NAV = [
-  { label: 'Overview',      href: '/admissions',              sections: [] },
-  { label: 'Why MLRIT',     href: '/admissions/why-mlrit',    sections: [] },
-  { label: 'How to Apply',  href: '/admissions/how-to-apply', sections: [] },
-  { label: 'Eligibility',   href: '/admissions/eligibility',  sections: [] },
-  {
-    label: 'Counselling',
-    href: '/admissions/counselling',
-    sections: [
-      { id: 'process',      label: 'Admission Process'    },
-      { id: 'schedule',     label: 'Counselling Schedule' },
-      { id: 'documents',    label: 'Documents'            },
-      { id: 'cutoff',       label: 'Cutoff Ranks'         },
-      { id: 'instructions', label: 'Instructions'         },
-      { id: 'bcategory',    label: 'B-Category'           },
-    ],
-  },
-  {
-    label: 'Fee Structure',
-    href: '/admissions/fees',
-    sections: [
-      { id: 'fees',  label: 'Fee Structure' },
-      { id: 'other', label: 'Other Fees'   },
-    ],
-  },
-  { label: 'Scholarships', href: '/admissions/scholarships', sections: [] },
-  { label: 'Support',      href: '/admissions/support',      sections: [] },
-];
+const NavContext = createContext(ADMISSIONS_QUICK_NAV);
+
+/** Filled by app/(frontend)/admissions/layout.tsx, so client pages get the saved menu too. */
+export function AdmissionsNavProvider({ value, children }: { value: typeof ADMISSIONS_QUICK_NAV; children: React.ReactNode }) {
+  return <NavContext.Provider value={value}>{children}</NavContext.Provider>;
+}
 
 export default function AdmissionsQuickNav({ active }: { active: string }) {
   const hidden = useHideOnScroll();
-  const activeItem = ADMISSIONS_NAV.find((l) => l.href === active);
-  const activeSections = activeItem?.sections ?? [];
+  const nav = useContext(NavContext);
+  const activeSections = sectionsOf(nav, active);
 
   return (
     <nav
@@ -47,12 +27,12 @@ export default function AdmissionsQuickNav({ active }: { active: string }) {
       <span aria-hidden className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
       <div className="w-full px-4 md:px-10 lg:px-12">
         <div className="flex flex-wrap gap-1 py-1.5 lg:hidden">
-          {ADMISSIONS_NAV.map((l) => (
+          {nav.links.map((l, i) => (
             <Link
-              key={l.href}
-              href={l.href}
+              key={i}
+              href={l.link}
               className={`px-2.5 py-1 rounded-full text-[0.7rem] leading-tight font-medium border transition-colors whitespace-nowrap ${
-                l.href === active
+                l.link === active
                   ? 'bg-primary text-white border-primary font-semibold'
                   : 'bg-white text-muted border-border hover:border-primary hover:text-foreground'
               }`}
@@ -63,8 +43,8 @@ export default function AdmissionsQuickNav({ active }: { active: string }) {
         </div>
         {activeSections.length > 0 && (
           <div className="flex flex-wrap gap-1 pb-1.5 border-t border-border/50 pt-1 lg:hidden">
-            {activeSections.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className="px-2 py-0.5 rounded-full text-[0.65rem] leading-tight font-medium bg-orange-50 text-primary border border-primary/20 hover:bg-primary/10 transition-colors whitespace-nowrap">
+            {activeSections.map((s, i) => (
+              <a key={i} href={`#${s.id}`} className="px-2 py-0.5 rounded-full text-[0.65rem] leading-tight font-medium bg-orange-50 text-primary border border-primary/20 hover:bg-primary/10 transition-colors whitespace-nowrap">
                 {s.label}
               </a>
             ))}
@@ -72,12 +52,12 @@ export default function AdmissionsQuickNav({ active }: { active: string }) {
         )}
 
         <div className="hidden lg:flex items-center gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-          {ADMISSIONS_NAV.map((l) => {
-            const isActive = l.href === active;
+          {nav.links.map((l, i) => {
+            const isActive = l.link === active;
             return (
               <Link
-                key={l.href}
-                href={l.href}
+                key={i}
+                href={l.link}
                 aria-current={isActive ? 'page' : undefined}
                 className={`group relative shrink-0 px-4 py-4 font-sans text-[0.9rem] whitespace-nowrap transition-all duration-300 ${
                   isActive ? 'text-primary font-bold' : 'text-muted hover:text-foreground font-medium'
