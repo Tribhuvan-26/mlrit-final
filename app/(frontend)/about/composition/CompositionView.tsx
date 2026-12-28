@@ -118,8 +118,10 @@ function Group({ title, people }: { title: string; people: Person[] }) {
 
 export type HodEntry = { dept: string; name: string; designation: string; img?: string };
 
-export default function CompositionView({ hods }: { hods: HodEntry[] }) {
-  const hodPeople: Person[] = hods.map((h) => ({ wing: h.dept, name: h.name, designation: h.designation, img: h.img }));
+const toPeople = (list: HodEntry[]): Person[] =>
+  list.map((h) => ({ wing: h.dept, name: h.name, designation: h.designation, img: h.img }));
+
+export default function CompositionView({ executive, incharge }: { executive: HodEntry[]; incharge: HodEntry[] }) {
   return (
     <section id="composition" className="bg-white py-10 md:py-20">
       <div className="w-full px-6 md:px-10 lg:px-12">
@@ -134,7 +136,8 @@ export default function CompositionView({ hods }: { hods: HodEntry[] }) {
 
         <div id="deans"><Group title="Deans" people={DEANS} /></div>
         <div id="associate-deans"><Group title="Associate Deans" people={ASSOCIATE_DEANS} /></div>
-        <div id="hods"><Group title="Heads of Department" people={hodPeople} /></div>
+        <div id="executive-hods"><Group title="Executive Heads of Department" people={toPeople(executive)} /></div>
+        <div id="incharge-hods"><Group title="In-charge Heads of Department" people={toPeople(incharge)} /></div>
       </div>
     </section>
   );
