@@ -1,4 +1,5 @@
 import { CIRCULAR_CATEGORIES, DEFAULT_CIRCULARS } from './circulars-data';
+import { DEFAULT_COOKIES, DEFAULT_COOKIE_CLOSING, DEFAULT_COOKIE_INTRO } from './cookies-data';
 import { DEFAULT_AWARDS, DEFAULT_LEADERS, DEFAULT_MILESTONES, DEFAULT_RANKING_STATS } from './about-data';
 
 /**
@@ -1962,6 +1963,29 @@ export const CONTENT_SECTIONS = {
         ],
         defaultItems: DEFAULT_AWARDS,
       },
+    ],
+  },
+  'site/cookies': {
+    label: 'Site — Cookie policy',
+    previewPath: '/cookies',
+    fields: [
+      { name: 'eyebrow', label: 'Small heading', defaultValue: 'Legal' },
+      { name: 'titleLead', label: 'Heading', defaultValue: 'How we use' },
+      { name: 'titleAccent', label: 'Heading, italic part', defaultValue: 'cookies.' },
+      { name: 'intro', label: 'Intro', multiline: true, defaultValue: DEFAULT_COOKIE_INTRO },
+      {
+        name: 'cookies',
+        label: 'Cookies we set',
+        type: 'repeater',
+        itemFields: [
+          { name: 'name', label: 'Cookie name' },
+          { name: 'purpose', label: 'What it is for', multiline: true },
+          { name: 'duration', label: 'How long it lasts' },
+          { name: 'kind', label: 'Type' },
+        ],
+        defaultItems: DEFAULT_COOKIES,
+      },
+      { name: 'closing', label: 'Closing note', multiline: true, defaultValue: DEFAULT_COOKIE_CLOSING },
     ],
   },
   'about/timeline': {

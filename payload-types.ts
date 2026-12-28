@@ -127,6 +127,7 @@ export interface Config {
     'site-footer': SiteFooter;
     'about-overview': AboutOverview;
     'about-rankings-awards': AboutRankingsAward;
+    'site-cookies': SiteCooky;
     'about-timeline': AboutTimeline;
     'about-legacy': AboutLegacy;
     'about-vision-mission': AboutVisionMission;
@@ -206,6 +207,7 @@ export interface Config {
     'site-footer': SiteFooterSelect<false> | SiteFooterSelect<true>;
     'about-overview': AboutOverviewSelect<false> | AboutOverviewSelect<true>;
     'about-rankings-awards': AboutRankingsAwardsSelect<false> | AboutRankingsAwardsSelect<true>;
+    'site-cookies': SiteCookiesSelect<false> | SiteCookiesSelect<true>;
     'about-timeline': AboutTimelineSelect<false> | AboutTimelineSelect<true>;
     'about-legacy': AboutLegacySelect<false> | AboutLegacySelect<true>;
     'about-vision-mission': AboutVisionMissionSelect<false> | AboutVisionMissionSelect<true>;
@@ -325,6 +327,7 @@ export interface User {
         | 'site/footer'
         | 'about/overview'
         | 'about/rankings-awards'
+        | 'site/cookies'
         | 'about/timeline'
         | 'about/legacy'
         | 'about/vision-mission'
@@ -1902,6 +1905,34 @@ export interface AboutRankingsAward {
         id?: string | null;
       }[]
     | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-cookies".
+ */
+export interface SiteCooky {
+  id: number;
+  eyebrow?: string | null;
+  titleLead?: string | null;
+  titleAccent?: string | null;
+  intro?: string | null;
+  cookies?:
+    | {
+        name?: string | null;
+        purpose?: string | null;
+        duration?: string | null;
+        kind?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  closing?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -3650,6 +3681,31 @@ export interface AboutRankingsAwardsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-cookies_select".
+ */
+export interface SiteCookiesSelect<T extends boolean = true> {
+  eyebrow?: T;
+  titleLead?: T;
+  titleAccent?: T;
+  intro?: T;
+  cookies?:
+    | T
+    | {
+        name?: T;
+        purpose?: T;
+        duration?: T;
+        kind?: T;
+        itemId?: T;
+        id?: T;
+      };
+  closing?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

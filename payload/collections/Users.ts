@@ -17,6 +17,11 @@ import { hiddenUnlessOwner, isOwner, isOwnerField, isSignedIn } from '../access'
 export const Users: CollectionConfig = {
   slug: 'users',
   auth: {
+    // A session lasts one working day at most, and five wrong passwords lock the
+    // account for fifteen minutes, which makes guessing a password impractical.
+    tokenExpiration: 60 * 60 * 8,
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000,
     cookies: {
       // The session cookie must not travel over plain HTTP in production.
       // Tied to NODE_ENV rather than hardcoded true so local development over
