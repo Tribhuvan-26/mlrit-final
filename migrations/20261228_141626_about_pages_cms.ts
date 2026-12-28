@@ -9,164 +9,126 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TYPE "payload"."enum_users_sections" ADD VALUE IF NOT EXISTS 'about/timeline' BEFORE 'about/vision-mission';
   ALTER TYPE "payload"."enum_users_sections" ADD VALUE IF NOT EXISTS 'about/legacy' BEFORE 'about/vision-mission';
   CREATE TABLE "payload"."about_rankings_awards_stats" (
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" varchar PRIMARY KEY NOT NULL,
-  "value" varchar,
-  "label" varchar,
-  "sub" varchar,
-  "item_id" varchar
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
+  	"value" varchar,
+  	"label" varchar,
+  	"sub" varchar,
+  	"item_id" varchar
   );
   CREATE TABLE "payload"."about_rankings_awards_awards" (
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" varchar PRIMARY KEY NOT NULL,
-  "year" varchar,
-  "title" varchar,
-  "org" varchar,
-  "item_id" varchar
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
+  	"year" varchar,
+  	"title" varchar,
+  	"org" varchar,
+  	"item_id" varchar
   );
   CREATE TABLE "payload"."_about_rankings_awards_v_version_stats" (
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" serial PRIMARY KEY NOT NULL,
-  "value" varchar,
-  "label" varchar,
-  "sub" varchar,
-  "item_id" varchar,
-  "_uuid" varchar
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"value" varchar,
+  	"label" varchar,
+  	"sub" varchar,
+  	"item_id" varchar,
+  	"_uuid" varchar
   );
   CREATE TABLE "payload"."_about_rankings_awards_v_version_awards" (
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" serial PRIMARY KEY NOT NULL,
-  "year" varchar,
-  "title" varchar,
-  "org" varchar,
-  "item_id" varchar,
-  "_uuid" varchar
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"year" varchar,
+  	"title" varchar,
+  	"org" varchar,
+  	"item_id" varchar,
+  	"_uuid" varchar
   );
   CREATE TABLE "payload"."about_timeline_milestones" (
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" varchar PRIMARY KEY NOT NULL,
-  "year" varchar,
-  "title" varchar,
-  "description" varchar,
-  "image" varchar,
-  "item_id" varchar
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
+  	"year" varchar,
+  	"title" varchar,
+  	"description" varchar,
+  	"image" varchar,
+  	"item_id" varchar
   );
   CREATE TABLE "payload"."about_timeline" (
-  "id" serial PRIMARY KEY NOT NULL,
-  "_status" "payload"."enum_about_timeline_status" DEFAULT 'draft',
-  "updated_at" timestamp(3) with time zone,
-  "created_at" timestamp(3) with time zone
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"_status" "payload"."enum_about_timeline_status" DEFAULT 'draft',
+  	"updated_at" timestamp(3) with time zone,
+  	"created_at" timestamp(3) with time zone
   );
   CREATE TABLE "payload"."_about_timeline_v_version_milestones" (
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" serial PRIMARY KEY NOT NULL,
-  "year" varchar,
-  "title" varchar,
-  "description" varchar,
-  "image" varchar,
-  "item_id" varchar,
-  "_uuid" varchar
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"year" varchar,
+  	"title" varchar,
+  	"description" varchar,
+  	"image" varchar,
+  	"item_id" varchar,
+  	"_uuid" varchar
   );
   CREATE TABLE "payload"."_about_timeline_v" (
-  "id" serial PRIMARY KEY NOT NULL,
-  "version__status" "payload"."enum__about_timeline_v_version_status" DEFAULT 'draft',
-  "version_updated_at" timestamp(3) with time zone,
-  "version_created_at" timestamp(3) with time zone,
-  "created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
-  "updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
-  "latest" boolean
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"version__status" "payload"."enum__about_timeline_v_version_status" DEFAULT 'draft',
+  	"version_updated_at" timestamp(3) with time zone,
+  	"version_created_at" timestamp(3) with time zone,
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"latest" boolean
   );
   CREATE TABLE "payload"."about_legacy_leaders" (
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" varchar PRIMARY KEY NOT NULL,
-  "tag" varchar,
-  "name" varchar,
-  "role" varchar,
-  "image" varchar,
-  "message" varchar,
-  "accent" varchar,
-  "item_id" varchar
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
+  	"tag" varchar,
+  	"name" varchar,
+  	"role" varchar,
+  	"image" varchar,
+  	"message" varchar,
+  	"accent" varchar,
+  	"item_id" varchar
   );
   CREATE TABLE "payload"."about_legacy" (
-  "id" serial PRIMARY KEY NOT NULL,
-  "eyebrow" varchar DEFAULT 'People',
-  "title_lead" varchar DEFAULT 'Leadership and',
-  "title_accent" varchar DEFAULT 'governance.',
-  "intro" varchar DEFAULT 'Meet the people who founded, lead and shape MLR Institute of Technology.',
-  "_status" "payload"."enum_about_legacy_status" DEFAULT 'draft',
-  "updated_at" timestamp(3) with time zone,
-  "created_at" timestamp(3) with time zone
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"eyebrow" varchar DEFAULT 'People',
+  	"title_lead" varchar DEFAULT 'Leadership and',
+  	"title_accent" varchar DEFAULT 'governance.',
+  	"intro" varchar DEFAULT 'Meet the people who founded, lead and shape MLR Institute of Technology.',
+  	"_status" "payload"."enum_about_legacy_status" DEFAULT 'draft',
+  	"updated_at" timestamp(3) with time zone,
+  	"created_at" timestamp(3) with time zone
   );
   CREATE TABLE "payload"."_about_legacy_v_version_leaders" (
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" serial PRIMARY KEY NOT NULL,
-  "tag" varchar,
-  "name" varchar,
-  "role" varchar,
-  "image" varchar,
-  "message" varchar,
-  "accent" varchar,
-  "item_id" varchar,
-  "_uuid" varchar
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"tag" varchar,
+  	"name" varchar,
+  	"role" varchar,
+  	"image" varchar,
+  	"message" varchar,
+  	"accent" varchar,
+  	"item_id" varchar,
+  	"_uuid" varchar
   );
   CREATE TABLE "payload"."_about_legacy_v" (
-  "id" serial PRIMARY KEY NOT NULL,
-  "version_eyebrow" varchar DEFAULT 'People',
-  "version_title_lead" varchar DEFAULT 'Leadership and',
-  "version_title_accent" varchar DEFAULT 'governance.',
-  "version_intro" varchar DEFAULT 'Meet the people who founded, lead and shape MLR Institute of Technology.',
-  "version__status" "payload"."enum__about_legacy_v_version_status" DEFAULT 'draft',
-  "version_updated_at" timestamp(3) with time zone,
-  "version_created_at" timestamp(3) with time zone,
-  "created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
-  "updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
-  "latest" boolean
-  );
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" varchar PRIMARY KEY NOT NULL,
-  "title" varchar,
-  "file" varchar,
-  "item_id" varchar
-  );
-  "id" serial PRIMARY KEY NOT NULL,
-  "eyebrow" varchar DEFAULT '09 · Downloads',
-  "title_lead" varchar DEFAULT 'Forms and documents',
-  "title_accent" varchar DEFAULT 'for researchers.',
-  "intro" varchar DEFAULT 'Forms and policy documents with a download link are ready to open; for any other document, request it from the R&D Cell by writing to',
-  "email" varchar DEFAULT 'deanresearch@mlrit.ac.in',
-  "note" varchar DEFAULT 'Documents are dispatched within two working days of request.',
-  "updated_at" timestamp(3) with time zone,
-  "created_at" timestamp(3) with time zone
-  );
-  "_order" integer NOT NULL,
-  "_parent_id" integer NOT NULL,
-  "id" serial PRIMARY KEY NOT NULL,
-  "title" varchar,
-  "file" varchar,
-  "item_id" varchar,
-  "_uuid" varchar
-  );
-  "id" serial PRIMARY KEY NOT NULL,
-  "version_eyebrow" varchar DEFAULT '09 · Downloads',
-  "version_title_lead" varchar DEFAULT 'Forms and documents',
-  "version_title_accent" varchar DEFAULT 'for researchers.',
-  "version_intro" varchar DEFAULT 'Forms and policy documents with a download link are ready to open; for any other document, request it from the R&D Cell by writing to',
-  "version_email" varchar DEFAULT 'deanresearch@mlrit.ac.in',
-  "version_note" varchar DEFAULT 'Documents are dispatched within two working days of request.',
-  "version_updated_at" timestamp(3) with time zone,
-  "version_created_at" timestamp(3) with time zone,
-  "created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
-  "updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
-  "latest" boolean
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"version_eyebrow" varchar DEFAULT 'People',
+  	"version_title_lead" varchar DEFAULT 'Leadership and',
+  	"version_title_accent" varchar DEFAULT 'governance.',
+  	"version_intro" varchar DEFAULT 'Meet the people who founded, lead and shape MLR Institute of Technology.',
+  	"version__status" "payload"."enum__about_legacy_v_version_status" DEFAULT 'draft',
+  	"version_updated_at" timestamp(3) with time zone,
+  	"version_created_at" timestamp(3) with time zone,
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"latest" boolean
   );
   ALTER TABLE "payload"."about_rankings_awards_stats" ADD CONSTRAINT "about_rankings_awards_stats_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "payload"."about_rankings_awards"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload"."about_rankings_awards_awards" ADD CONSTRAINT "about_rankings_awards_awards_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "payload"."about_rankings_awards"("id") ON DELETE cascade ON UPDATE no action;
