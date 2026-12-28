@@ -59,11 +59,16 @@ export function TestimonialCarousel({ className, testimonials }: TestimonialCaro
   const rootRef = useRef<HTMLDivElement>(null);
   // Nothing loads or rotates until the carousel is near the viewport.
   const [inView, setInView] = useState(false);
+  const inViewRef = useRef(false);
+  const mutedRef = useRef(true);
 
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '400px 0px' });
+    const io = new IntersectionObserver(([e]) => {
+      inViewRef.current = e.isIntersecting;
+      setInView(e.isIntersecting);
+    }, { rootMargin: '400px 0px' });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -79,21 +84,45 @@ export function TestimonialCarousel({ className, testimonials }: TestimonialCaro
     setCurrentIndex((i) => (i >= testimonials.length ? 0 : i));
   }, [testimonials.length]);
 
-  // Each slide mounts a fresh <video> (AnimatePresence swaps it after the
-  // exit animation), so the new clip starts itself via autoPlay + onLoadedData.
-  // This effect only handles scrolling in/out of view and the mute toggle on
-  // the clip that is already mounted.
-  const inViewRef = useRef(false);
+  // Keep refs in sync so the mount callback below can read current values
+  // without being re-created on every render.
+  useEffect(() => { mutedRef.current = muted; }, [muted]);
+
+  // Called when a video element mounts (AnimatePresence creates a new element
+  // per slide after the exit animation completes). Play immediately if the
+  // carousel is in view and the element is actually visible.
+  const playVideo = (v: HTMLVideoElement | null) => {
+    if (!v || !inViewRef.current) return;
+    if (v.offsetParent === null) return;
+    v.muted = mutedRef.current;
+    v.load();
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+
+  const desktopRefCallback = (v: HTMLVideoElement | null) => {
+    desktopVid.current = v;
+    playVideo(v);
+  };
+
+  const mobileRefCallback = (v: HTMLVideoElement | null) => {
+    mobileVid.current = v;
+    playVideo(v);
+  };
+
+  // Pause/resume in response to inView changes, and apply mute toggles to
+  // whichever video is currently mounted.
   useEffect(() => {
     inViewRef.current = inView;
     [desktopVid.current, mobileVid.current].forEach((v) => {
       if (!v) return;
-      v.muted = muted;
       if (!inView) { v.pause(); return; }
-      // Desktop and mobile layouts are both mounted; only the displayed one plays.
       if (v.offsetParent === null) return;
-      const p = v.play();
-      if (p && p.catch) p.catch(() => {});
+      v.muted = muted;
+      if (v.paused) {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      }
     });
   }, [muted, inView]);
 
@@ -142,7 +171,7 @@ export function TestimonialCarousel({ className, testimonials }: TestimonialCaro
               className="absolute inset-0"
             >
               <video
-                ref={desktopVid}
+                ref={desktopRefCallback}
                 className="w-full h-full object-cover"
                 poster={current.poster}
                 muted={muted}
@@ -222,7 +251,7 @@ export function TestimonialCarousel({ className, testimonials }: TestimonialCaro
               className="absolute inset-0"
             >
               <video
-                ref={mobileVid}
+                ref={mobileRefCallback}
                 className="w-full h-full object-cover"
                 poster={current.poster}
                 muted={muted}
