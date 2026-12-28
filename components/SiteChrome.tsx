@@ -15,6 +15,7 @@ import { QuickNavTitle } from '@/components/SideQuickNav';
 import type { MenuItem } from '@/lib/content/menu';
 import type { SITE_FOOTER } from '@/lib/content/pages/site-data';
 import SmoothScroll from '@/components/SmoothScroll';
+import CookieConsent from '@/components/CookieConsent';
 
 /**
  * Site chrome — header, footer, floating buttons, chatbot — around every page
@@ -83,6 +84,7 @@ export default function SiteChrome({
       <Footer {...footer} text={footerText} />
       <SideButtons brochureUrl={brochureUrl} text={sideButtonsText} />
       <Chatbot brochureUrl={brochureUrl} text={chatbotText} />
+      <CookieConsent />
     </PreviewProvider>
     </PageHeaderProvider>
     </BrochureProvider>
