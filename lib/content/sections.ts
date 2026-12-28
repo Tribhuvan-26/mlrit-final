@@ -1,4 +1,5 @@
 import { CIRCULAR_CATEGORIES, DEFAULT_CIRCULARS } from './circulars-data';
+import { DEFAULT_AWARDS, DEFAULT_LEADERS, DEFAULT_MILESTONES, DEFAULT_RANKING_STATS } from './about-data';
 
 /**
  * Every CMS-editable section, keyed by `${page}/${section}` — the same pair
@@ -1939,6 +1940,70 @@ export const CONTENT_SECTIONS = {
       { name: 'speakForThemselves', label: "speak for themselves.", defaultValue: "speak for themselves." },
       { name: 'recognitions', label: "recognitions.", defaultValue: "recognitions." },
       { name: 'timeline', label: "Timeline", defaultValue: "Timeline" },
+      {
+        name: 'stats',
+        label: 'Accreditation and ranking cards',
+        type: 'repeater',
+        itemFields: [
+          { name: 'value', label: 'Big text (e.g. NAAC, 621, ₹51 LPA)' },
+          { name: 'label', label: 'Title' },
+          { name: 'sub', label: 'Small line' },
+        ],
+        defaultItems: DEFAULT_RANKING_STATS,
+      },
+      {
+        name: 'awards',
+        label: 'Awards timeline',
+        type: 'repeater',
+        itemFields: [
+          { name: 'year', label: 'Year' },
+          { name: 'title', label: 'Award' },
+          { name: 'org', label: 'Awarded by' },
+        ],
+        defaultItems: DEFAULT_AWARDS,
+      },
+    ],
+  },
+  'about/timeline': {
+    label: 'About — Timeline',
+    previewPath: '/about/timeline',
+    fields: [
+      {
+        name: 'milestones',
+        label: 'Milestones',
+        type: 'repeater',
+        itemFields: [
+          { name: 'year', label: 'Year' },
+          { name: 'title', label: 'Title' },
+          { name: 'description', label: 'Description', multiline: true },
+          { name: 'image', label: 'Image', type: 'image' },
+        ],
+        defaultItems: DEFAULT_MILESTONES,
+      },
+    ],
+  },
+  'about/legacy': {
+    label: 'About — Legacy (founder messages)',
+    previewPath: '/about/legacy',
+    fields: [
+      { name: 'eyebrow', label: 'Small heading', defaultValue: 'People' },
+      { name: 'titleLead', label: 'Heading', defaultValue: 'Leadership and' },
+      { name: 'titleAccent', label: 'Heading, italic part', defaultValue: 'governance.' },
+      { name: 'intro', label: 'Intro', multiline: true, defaultValue: 'Meet the people who founded, lead and shape MLR Institute of Technology.' },
+      {
+        name: 'leaders',
+        label: 'Messages',
+        type: 'repeater',
+        itemFields: [
+          { name: 'tag', label: 'Tag (Founder, Patron…)' },
+          { name: 'name', label: 'Name' },
+          { name: 'role', label: 'Role' },
+          { name: 'image', label: 'Photo', type: 'image' },
+          { name: 'message', label: 'Message', multiline: true },
+          { name: 'accent', label: 'Accent colour (e.g. #01741f)' },
+        ],
+        defaultItems: DEFAULT_LEADERS,
+      },
     ],
   },
   'about/vision-mission': {

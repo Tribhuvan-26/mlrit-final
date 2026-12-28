@@ -127,6 +127,8 @@ export interface Config {
     'site-footer': SiteFooter;
     'about-overview': AboutOverview;
     'about-rankings-awards': AboutRankingsAward;
+    'about-timeline': AboutTimeline;
+    'about-legacy': AboutLegacy;
     'about-vision-mission': AboutVisionMission;
     'academics-overview': AcademicsOverview;
     'admissions-b-category': AdmissionsBCategory;
@@ -204,6 +206,8 @@ export interface Config {
     'site-footer': SiteFooterSelect<false> | SiteFooterSelect<true>;
     'about-overview': AboutOverviewSelect<false> | AboutOverviewSelect<true>;
     'about-rankings-awards': AboutRankingsAwardsSelect<false> | AboutRankingsAwardsSelect<true>;
+    'about-timeline': AboutTimelineSelect<false> | AboutTimelineSelect<true>;
+    'about-legacy': AboutLegacySelect<false> | AboutLegacySelect<true>;
     'about-vision-mission': AboutVisionMissionSelect<false> | AboutVisionMissionSelect<true>;
     'academics-overview': AcademicsOverviewSelect<false> | AcademicsOverviewSelect<true>;
     'admissions-b-category': AdmissionsBCategorySelect<false> | AdmissionsBCategorySelect<true>;
@@ -321,6 +325,8 @@ export interface User {
         | 'site/footer'
         | 'about/overview'
         | 'about/rankings-awards'
+        | 'about/timeline'
+        | 'about/legacy'
         | 'about/vision-mission'
         | 'academics/overview'
         | 'admissions/b-category'
@@ -392,8 +398,6 @@ export interface User {
 export interface Media {
   id: number;
   alt?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -618,8 +622,6 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
-  prefix?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1876,6 +1878,88 @@ export interface AboutRankingsAward {
   speakForThemselves?: string | null;
   recognitions?: string | null;
   timeline?: string | null;
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        sub?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  awards?:
+    | {
+        year?: string | null;
+        title?: string | null;
+        org?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-timeline".
+ */
+export interface AboutTimeline {
+  id: number;
+  milestones?:
+    | {
+        year?: string | null;
+        title?: string | null;
+        description?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-legacy".
+ */
+export interface AboutLegacy {
+  id: number;
+  eyebrow?: string | null;
+  titleLead?: string | null;
+  titleAccent?: string | null;
+  intro?: string | null;
+  leaders?:
+    | {
+        tag?: string | null;
+        name?: string | null;
+        role?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        message?: string | null;
+        accent?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -3548,6 +3632,70 @@ export interface AboutRankingsAwardsSelect<T extends boolean = true> {
   speakForThemselves?: T;
   recognitions?: T;
   timeline?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        sub?: T;
+        itemId?: T;
+        id?: T;
+      };
+  awards?:
+    | T
+    | {
+        year?: T;
+        title?: T;
+        org?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-timeline_select".
+ */
+export interface AboutTimelineSelect<T extends boolean = true> {
+  milestones?:
+    | T
+    | {
+        year?: T;
+        title?: T;
+        description?: T;
+        image?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-legacy_select".
+ */
+export interface AboutLegacySelect<T extends boolean = true> {
+  eyebrow?: T;
+  titleLead?: T;
+  titleAccent?: T;
+  intro?: T;
+  leaders?:
+    | T
+    | {
+        tag?: T;
+        name?: T;
+        role?: T;
+        image?: T;
+        message?: T;
+        accent?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

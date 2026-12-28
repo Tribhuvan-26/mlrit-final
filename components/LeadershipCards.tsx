@@ -2,26 +2,8 @@
 
 import LeaderScrollStack, { LeaderStackItem } from './LeaderScrollStack';
 
-// Legacy page: Founding family leadership only
-const LEADERS = [
-  {
-    tag: 'Founder',
-    name: 'Sri Marri Laxman Reddy',
-    role: 'Founder, KMR Educational Society',
-    img: '/images/leadership/marri-laxman-reddy.jpg',
-    message: 'Our founding vision was simple — give every student from Telangana access to world-class engineering education, right here at home. In 2005, we laid the foundation stone at Dundigal with a single promise: right education, bright placements.',
-    accent: '#01741f',
-  },
-  {
-    tag: 'Patron',
-    name: 'Sri Marri Rajashekhar Reddy',
-    role: 'Founder Secretary · MLA, Malkajgiri',
-    img: '/images/leadership/marri-rajashekhar-reddy.jpg',
-    message: 'MLRIT stands as proof that public service and quality education can go hand in hand. We continue to invest in infrastructure, faculty and student welfare because we believe every engineer we produce is a gift to the nation.',
-    accent: '#015416',
-  },
-
-];
+export type Leader = { tag: string; name: string; role: string; img: string; message: string; accent: string };
+export type LeadershipCopy = { eyebrow: string; titleLead: string; titleAccent: string; intro: string };
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -29,20 +11,20 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-export default function LeadershipCards() {
+export default function LeadershipCards({ leaders: LEADERS, copy }: { leaders: Leader[]; copy: LeadershipCopy }) {
   return (
     <section className="bg-[#f7f5f0] py-8 md:py-20">
       <div className="w-full px-4 md:px-10 lg:px-12">
 
         {/* Heading */}
         <div className="mb-4">
-          <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">People</span>
+          <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">{copy.eyebrow}</span>
           <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2rem,3.6vw,3rem)] leading-[1.04]">
-            Leadership and{' '}
-            <span className="font-display italic font-medium" style={gradientText}>governance.</span>
+            {copy.titleLead}{' '}
+            <span className="font-display italic font-medium" style={gradientText}>{copy.titleAccent}</span>
           </h2>
           <p className="mt-3 text-muted text-[1rem] leading-relaxed max-w-[520px]">
-            Meet the people who founded, lead and shape MLR Institute of Technology.
+            {copy.intro}
           </p>
         </div>
       </div>

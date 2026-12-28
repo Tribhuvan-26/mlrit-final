@@ -2,16 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const TIMELINE = [
-  { y: '2005', t: 'Foundation Stone',   d: 'MLR Institute of Technology established under KMR Educational Society at Dundigal, Hyderabad.',            img: '/images/about/milestone-2005.jpg' },
-  { y: '2008', t: 'First Graduation',   d: 'First batch of B.Tech graduates step out — placed across Wipro, Infosys and TCS.',                         img: '/images/about/milestone-2008.jpg' },
-  { y: '2012', t: 'NBA Cycle Begins',   d: 'CSE, ECE and Mechanical programmes earn first NBA accreditation cycle.',                                    img: '/images/about/milestone-2012.jpg' },
-  { y: '2017', t: 'IPFC Established',   d: 'Intellectual Property Facilitation Centre opens to support patent filings and IPR awareness.',              img: '/images/about/milestone-2017.jpg' },
-  { y: '2019', t: 'NAAC Accreditation', d: 'Institutional NAAC accreditation granted — recognises overall quality.',                                    img: '/images/about/milestone-2019.jpg' },
-  { y: '2022', t: 'Autonomous Status',  d: 'UGC grants autonomous status — institution designs its own regulations.',                                   img: '/images/about/milestone-2022.jpg' },
-  { y: '2025', t: 'Two Decades',        d: 'MLRIT crosses 20 years with 7,000+ alumni placed across the world.',                                       img: '/images/about/milestone-2025.jpg' },
-  { y: '2026', t: 'Trishna 2K26',       d: '21st Annual Day — 621 placement offers and a ₹51 LPA top package mark the strongest season yet.',          img: '/images/about/milestone-2026.jpg' },
-];
+export type Milestone = { y: string; t: string; d: string; img: string };
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -24,7 +15,8 @@ const CARD_W = 460;
 const GAP     = 56;
 const SLOT    = CARD_W + GAP;
 
-export default function MilestonesTimeline() {
+export default function MilestonesTimeline({ items }: { items: Milestone[] }) {
+  const TIMELINE = items;
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [active, setActive]     = useState(0);
   const [txPx,   setTxPx]       = useState(0);
