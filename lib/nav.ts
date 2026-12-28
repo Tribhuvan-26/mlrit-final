@@ -32,6 +32,7 @@ export const NAV_PRIMARY: NavItem[] = [
         heading: 'Internal Governance',
         links: [
           { label: 'Internal Governance', href: '/about/internal-governance' },
+          { label: 'Composition',         href: '/about/composition' },
         ],
       },
     ],

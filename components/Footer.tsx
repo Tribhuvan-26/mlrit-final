@@ -15,6 +15,7 @@ const MAIN_COLS = [
       { label: 'Legacy',            href: '/about/legacy' },
       { label: 'Rankings & Awards', href: '/about/rankings-awards' },
       { label: 'Internal Governance', href: '/about/internal-governance' },
+      { label: 'Composition', href: '/about/composition' },
     ],
   },
   {
