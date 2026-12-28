@@ -1,6 +1,19 @@
+import { fieldsFrom, type AutoData, type Extra } from './auto';
 import { CIRCULAR_CATEGORIES, DEFAULT_CIRCULARS } from './circulars-data';
 import { DEFAULT_COOKIES, DEFAULT_COOKIE_CLOSING, DEFAULT_COOKIE_INTRO } from './cookies-data';
 import { DEFAULT_AWARDS, DEFAULT_LEADERS, DEFAULT_MILESTONES, DEFAULT_RANKING_STATS } from './about-data';
+import { IQAC_EXTRA, IQAC_SECTIONS } from './pages/iqac';
+import { ADMISSIONS_EXTRA, ADMISSIONS_SECTIONS } from './pages/admissions';
+import { PLACEMENTS_EXTRA, PLACEMENTS_SECTIONS } from './pages/placements';
+import { RESEARCH_EXTRA, RESEARCH_SECTIONS } from './pages/research';
+import { EXAMINATIONS_EXTRA, EXAMINATIONS_SECTIONS } from './pages/examinations';
+import { CAMPUS_EXTRA, CAMPUS_SECTIONS } from './pages/campus';
+import { CLUBS_EXTRA, CLUBS_SECTIONS } from './pages/clubs';
+import { STUDENT_LIFE_EXTRA, STUDENT_LIFE_SECTIONS } from './pages/student-life';
+import { DEPARTMENTS_EXTRA, DEPARTMENTS_SECTIONS } from './pages/departments';
+import { ABOUT_EXTRA, ABOUT_SECTIONS } from './pages/about';
+import { SITE_EXTRA, SITE_SECTIONS } from './pages/site';
+import { INFO_EXTRA, INFO_SECTIONS } from './pages/info';
 
 /**
  * Every CMS-editable section, keyed by `${page}/${section}` — the same pair
@@ -9,7 +22,7 @@ import { DEFAULT_AWARDS, DEFAULT_LEADERS, DEFAULT_MILESTONES, DEFAULT_RANKING_ST
  * Adding an entry here is all that is needed to give a section an admin editor;
  * the write API reads this to know which fields are required.
  */
-export const CONTENT_SECTIONS = {
+const BASE_SECTIONS = {
   'home/hero': {
     label: 'Homepage — Hero',
     liveDraft: true,
@@ -2615,7 +2628,50 @@ export const CONTENT_SECTIONS = {
   },
 } as const;
 
-export type SectionKey = keyof typeof CONTENT_SECTIONS;
+const PAGE_SECTIONS = {
+  ...IQAC_SECTIONS,
+  ...ADMISSIONS_SECTIONS,
+  ...PLACEMENTS_SECTIONS,
+  ...RESEARCH_SECTIONS,
+  ...EXAMINATIONS_SECTIONS,
+  ...CAMPUS_SECTIONS,
+  ...CLUBS_SECTIONS,
+  ...STUDENT_LIFE_SECTIONS,
+  ...DEPARTMENTS_SECTIONS,
+  ...ABOUT_SECTIONS,
+  ...SITE_SECTIONS,
+  ...INFO_SECTIONS,
+};
+
+/** Every editable section except those above lives in lib/content/pages/. */
+export type SectionKey = keyof typeof BASE_SECTIONS | keyof typeof PAGE_SECTIONS;
+
+/** Content the page files add to a section declared above, by section key. */
+export const EXTRA_CONTENT: Record<string, Extra> = {
+  ...IQAC_EXTRA,
+  ...ADMISSIONS_EXTRA,
+  ...PLACEMENTS_EXTRA,
+  ...RESEARCH_EXTRA,
+  ...EXAMINATIONS_EXTRA,
+  ...CAMPUS_EXTRA,
+  ...CLUBS_EXTRA,
+  ...STUDENT_LIFE_EXTRA,
+  ...DEPARTMENTS_EXTRA,
+  ...ABOUT_EXTRA,
+  ...SITE_EXTRA,
+  ...INFO_EXTRA,
+};
+
+function mergeSections(): Record<SectionKey, SectionConfig> {
+  const all: Record<string, SectionConfig> = { ...BASE_SECTIONS, ...PAGE_SECTIONS };
+  for (const [key, { data, labels }] of Object.entries(EXTRA_CONTENT)) {
+    if (!all[key]) throw new Error(`Extra fields for unknown section ${key}`);
+    all[key] = { ...all[key], data, fields: [...all[key].fields, ...fieldsFrom(data, labels)] };
+  }
+  return all as Record<SectionKey, SectionConfig>;
+}
+
+export const CONTENT_SECTIONS = /*#__PURE__*/ mergeSections();
 
 export type FieldType =
   | 'text'
@@ -2644,6 +2700,8 @@ export type RepeaterItemField = {
    * poster, which a single `key` cannot express.
    */
   readonly type?: 'text' | 'number' | 'select' | 'image' | 'video' | 'document';
+  /** Text columns only: a large box, for paragraphs and one-per-line lists. */
+  readonly multiline?: boolean;
   /** `select` columns only: the choices offered in the editor. */
   readonly options?: readonly string[];
 };
@@ -2842,6 +2900,8 @@ export const asGalleryItems = (value: unknown): GalleryItem[] => {
 /** Field config for a page/section pair, or null when it is not editable. */
 export type SectionConfig = {
   label: string;
+  /** The bundled content the fields were derived from (see auto.ts). */
+  data?: AutoData;
   fields: readonly FieldConfig[];
   /**
    * The page the live preview should load for this section.

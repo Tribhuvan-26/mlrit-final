@@ -86,6 +86,7 @@ const repeaterColumn = (column: RepeaterItemField): Field => {
       options: [...(column.options ?? [])],
     };
   }
+  if (column.multiline) return { name: column.name, type: 'textarea', label: column.label };
   return { name: column.name, type: 'text', label: column.label };
 };
 
@@ -132,7 +133,7 @@ export function toPayloadField(field: FieldConfig): Field {
     case 'image':
     case 'video':
     case 'document':
-      return mediaField(field.name, field.label, type);
+      return { ...mediaField(field.name, field.label, type), defaultValue: field.defaultValue } as Field;
 
     case 'gallery': {
       const accept = galleryAccept(field);
