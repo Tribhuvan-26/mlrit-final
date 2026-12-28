@@ -1,0 +1,42 @@
+import { ARCHIVE, IN_BRIEF, LEAD, LEAD_BODY, MID_STORIES, MOST_READ, NEWSLETTERS, PHOTO_ESSAY, TIER_STORIES, type Story } from '../../chronicles';
+
+const card = ({ section, title, href, img = '', meta = '' }: Story) => ({ section, title, meta, img, href });
+
+export const CHRONICLES = {
+  logo: '/legacy/mlrit-logo-450.png',
+  tickerLabel: 'Latest',
+  menu: [
+    { label: 'Front Page', link: '#top' },
+    { label: 'Recent Stories', link: '#recent' },
+    { label: 'In Brief', link: '#brief' },
+    { label: 'More Stories', link: '#issue' },
+    { label: 'Photo Essay', link: '#photo-essay' },
+    { label: 'Archive', link: '#archive' },
+    { label: 'Newsletters', link: '#newsletters' },
+  ],
+  leadSection: LEAD.section,
+  leadTitle: LEAD.title,
+  leadSummary: LEAD.dek ?? '',
+  leadByline: LEAD.meta ?? '',
+  leadImage: LEAD.img ?? '',
+  leadLink: LEAD.href,
+  leadBody: LEAD_BODY,
+  briefItems: IN_BRIEF,
+  liveStatus: 'Auto-updated',
+  liveEmptyStatus: 'Warming up',
+  liveEmptyText: "No live items yet — the scraper hasn't run, or the news service isn't reachable.",
+  mostReadStories: MOST_READ.map(({ section, title, href }) => ({ section, title, href })),
+  recentHeading: 'Recent Stories',
+  recentStories: MID_STORIES.map((s) => ({ ...card(s), dek: s.dek ?? '' })),
+  issueHeading: 'More From This Issue',
+  issueStories: TIER_STORIES.map(card),
+  photoHeading: 'Photo Essay',
+  photoEssay: PHOTO_ESSAY,
+  archiveHeading: 'From The Archives',
+  archiveStories: ARCHIVE.map(card),
+  newslettersHeading: 'Newsletters',
+  newslettersNote: 'PDF EDITIONS',
+  newsletterKicker: 'MLRIT NEWSLETTER',
+  newsletterButton: 'Download PDF ↓',
+  newsletters: NEWSLETTERS.map(({ label, href }) => ({ label, pdf: href })),
+};

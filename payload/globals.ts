@@ -1,11 +1,11 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import type { GlobalConfig } from 'payload';
 
 import { CONTENT_SECTIONS, type SectionConfig, type SectionKey } from '@/lib/content/sections';
 
 import { canEditSection, hiddenUnlessSection } from './access';
 import { toPayloadField } from './fields';
-import { SECTION_KEYS, toGlobalSlug } from './slug';
+import { SECTION_KEYS, sectionTag, toGlobalSlug } from './slug';
 
 /**
  * Admin sidebar grouping. Section labels read "Homepage — Hero", so the part
@@ -63,6 +63,7 @@ export const sectionGlobal = (key: SectionKey): GlobalConfig => {
           // `payload migrate`, the data migration script — where
           // revalidatePath has no store to act on and throws.
           try {
+            revalidateTag(sectionTag(toGlobalSlug(key)));
             revalidatePath('/');
             const path = config.previewPath;
             if (path && path !== '/') revalidatePath(path);

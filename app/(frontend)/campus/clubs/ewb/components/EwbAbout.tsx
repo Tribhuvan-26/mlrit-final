@@ -7,26 +7,11 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from 'framer-motion';
+import type { EWB } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof EWB;
 
 const EWB_GREEN = '#3FAE5C';
-
-const ABOUT_TEXT =
-  'The EWB-IUCEE-IEEE MLRIT Student Chapter began in 2016 as IUCEE-SPEED, ' +
-  'a student-driven platform for learning beyond the classroom. In 2020 it ' +
-  'evolved into the EWB-IUCEE Chapter focused on UN Sustainable Development ' +
-  'Goals, sustainability, and community-oriented engineering. In 2024, the ' +
-  'chapter collaborated with the IEEE Student Branch, expanding into ' +
-  'technical events, innovation, and industry interactions. Today it is a ' +
-  'student-led platform that transforms ideas into action through design ' +
-  'thinking, entrepreneurship, sustainability initiatives, and technical ' +
-  'learning.';
-
-const FACTS = [
-  ['Founded', '2016'],
-  ['Location', 'MLRIT · Dundigal'],
-  ['Focus', 'Sustainability · IEEE · IUCEE'],
-  ['Members', '60'],
-] as const;
 
 const DIM  = 'rgba(255,255,255,0.18)';
 const FULL = 'rgba(255,255,255,1.00)';
@@ -36,25 +21,27 @@ const REVEAL_END   = 0.92;
 const SPAN         = REVEAL_END - REVEAL_START;
 const WINDOW       = 0.018;
 
-export default function EwbAbout() {
+export default function EwbAbout({ content }: { content: Content }) {
   const sectionRef   = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const factsRef     = useRef<HTMLDivElement>(null);
   const reduced      = !!useReducedMotion();
 
+  const { aboutText } = content;
+
   // Per-character metadata: index in the flat string → scroll thresholds
   // Spaces are included as plain chars so natural text flow is preserved
   const chars = useMemo(() => {
-    const totalNonSpace = ABOUT_TEXT.replace(/ /g, '').length;
+    const totalNonSpace = aboutText.replace(/ /g, '').length;
     let nonSpaceIdx = 0;
-    return Array.from(ABOUT_TEXT).map((ch) => {
+    return Array.from(aboutText).map((ch) => {
       if (ch === ' ') return { ch, start: 0, end: 0, isSpace: true };
       const t     = nonSpaceIdx / (totalNonSpace - 1);
       const start = REVEAL_START + t * (SPAN - WINDOW);
       nonSpaceIdx++;
       return { ch, start, end: start + WINDOW, isSpace: false };
     });
-  }, []);
+  }, [aboutText]);
 
   const spanRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -134,7 +121,7 @@ export default function EwbAbout() {
           >
             <span aria-hidden className="h-px w-6" style={{ backgroundColor: EWB_GREEN }} />
             <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase" style={{ color: EWB_GREEN }}>
-              What is EWB?
+              {content.aboutHeading}
             </span>
           </div>
 
@@ -144,7 +131,7 @@ export default function EwbAbout() {
           <p
             className="font-sans font-semibold leading-[1.75]"
             style={{ fontSize: 'clamp(1.05rem, 2vw, 1.5rem)' }}
-            aria-label={ABOUT_TEXT}
+            aria-label={aboutText}
           >
             {chars.map((c, i) =>
               c.isSpace ? (
@@ -169,10 +156,10 @@ export default function EwbAbout() {
             className="mt-14 border-t border-white/10 pt-8 grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-8"
             style={{ opacity: 0, transform: 'translateY(16px)', willChange: 'opacity, transform' }}
           >
-            {FACTS.map(([k, v]) => (
-              <div key={k}>
-                <div className="font-mono text-[0.6rem] font-bold tracking-[0.22em] uppercase text-white/30">{k}</div>
-                <div className="mt-1.5 text-white/80 text-[0.9rem] leading-snug">{v}</div>
+            {content.facts.map(({ label, value }, i) => (
+              <div key={i}>
+                <div className="font-mono text-[0.6rem] font-bold tracking-[0.22em] uppercase text-white/30">{label}</div>
+                <div className="mt-1.5 text-white/80 text-[0.9rem] leading-snug">{value}</div>
               </div>
             ))}
           </div>

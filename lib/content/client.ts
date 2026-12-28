@@ -1,9 +1,10 @@
 import config from '@payload-config';
+import { unstable_cache } from 'next/cache';
 import { getPayload } from 'payload';
 
 import { getSectionConfig } from '@/lib/content/sections';
 import { toContent } from '@/payload/transform';
-import { toGlobalSlug } from '@/payload/slug';
+import { sectionTag, toGlobalSlug } from '@/payload/slug';
 
 export type SectionRow = {
   content: Record<string, unknown>;
@@ -36,16 +37,23 @@ export async function getSection(
 ): Promise<SectionRow | null> {
   if (!getSectionConfig(pageSlug, sectionKey)) return null;
 
-  const payload = await getPayload({ config });
-  const slug = toGlobalSlug(`${pageSlug}/${sectionKey}`) as Parameters<
-    typeof payload.findGlobal
-  >[0]['slug'];
+  const slug = toGlobalSlug(`${pageSlug}/${sectionKey}`);
 
-  const global = (await payload.findGlobal({
-    slug,
-    depth: 0,
-    overrideAccess: true,
-  })) as unknown as Record<string, unknown>;
+  // Pages share sections (the menu and footer are on all of them) and the
+  // database is a slow hop away. The tag, purged on publish (payload/globals.ts),
+  // is what refreshes every page showing the section, not only its own.
+  const global = await unstable_cache(
+    async () => {
+      const payload = await getPayload({ config });
+      return (await payload.findGlobal({
+        slug: slug as Parameters<typeof payload.findGlobal>[0]['slug'],
+        depth: 0,
+        overrideAccess: true,
+      })) as unknown as Record<string, unknown>;
+    },
+    ['section', slug],
+    { tags: [sectionTag(slug)], revalidate: 60 }
+  )();
 
   if (!global) return null;
 

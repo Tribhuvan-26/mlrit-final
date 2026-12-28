@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 
 import { resolveAssetUrl } from '@/lib/cdn/url';
-import { asGalleryItems, asRepeaterItems, asText } from '@/lib/content/sections';
+import { asGalleryItems, asRepeaterItems, asText } from '@/lib/content/values';
+import type { HOME_ACHIEVEMENTS } from '@/lib/content/pages/site-data-home';
 import { sectionDomId, useMergedSection } from '@/lib/preview/context';
 
 type Rank = { num: string; title: string; sub: string; tint: string };
@@ -61,6 +62,7 @@ const DEFAULT_BODY =
   'AICTE, NAAC, NBA, ARIIA and more — MLRIT is recognised by every leading national body for academic excellence, programme quality and innovation.';
 
 type AchievementsProps = {
+  text: typeof HOME_ACHIEVEMENTS;
   headlineLead?: string;
   headlineAccent?: string;
   body?: string;
@@ -70,7 +72,7 @@ type AchievementsProps = {
   ranks?: unknown;
 };
 
-export default function Achievements(props: AchievementsProps) {
+export default function Achievements({ text, ...props }: AchievementsProps) {
   const { headlineLead, headlineAccent, body, logos, ranks } = useMergedSection(
     'home/achievements',
     props
@@ -118,7 +120,7 @@ export default function Achievements(props: AchievementsProps) {
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 border border-orange-200 text-primary font-sans font-extrabold text-[0.78rem] tracking-[0.24em] uppercase">
-                Recognition
+                {text.badge}
               </span>
 
               <h2 className="mt-6 font-sans font-black tracking-tighter-2 leading-[0.98] text-foreground text-[clamp(2.6rem,5.4vw,4.8rem)]">
@@ -147,7 +149,7 @@ export default function Achievements(props: AchievementsProps) {
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
-              <RecognitionOrbit logos={displayLogos} />
+              <RecognitionOrbit logos={displayLogos} emblem={text.emblem} label={text.emblemLabel} />
             </motion.div>
           </div>
 
@@ -212,7 +214,7 @@ export default function Achievements(props: AchievementsProps) {
  * pauses the motion (globals.css) and names the logo under the emblem;
  * reduced-motion users get a still ring.
  */
-function RecognitionOrbit({ logos }: { logos: { name: string; src: string }[] }) {
+function RecognitionOrbit({ logos, emblem, label }: { logos: { name: string; src: string }[]; emblem: string; label: string }) {
   const [active, setActive] = useState<string | null>(null);
   const n = Math.max(logos.length, 1);
 
@@ -224,14 +226,14 @@ function RecognitionOrbit({ logos }: { logos: { name: string; src: string }[] })
       {/* Centre — the MLRIT emblem, and the hovered body's name under it */}
       <div className="absolute inset-[33%] rounded-full bg-white border border-border flex flex-col items-center justify-center text-center px-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/vectors/mlrit-logo-colorful.svg" alt="" aria-hidden className="w-[56%] h-auto" />
+        <img src={emblem} alt="" aria-hidden className="w-[56%] h-auto" />
         <span
           aria-live="polite"
           className={`mt-2 font-sans font-semibold text-[0.72rem] sm:text-[0.82rem] lg:text-[0.9rem] leading-tight min-h-[1.2em] transition-colors duration-300 ${
             active ? 'text-primary' : 'text-foreground/60'
           }`}
         >
-          {active ?? 'MLRIT'}
+          {active ?? label}
         </span>
       </div>
 

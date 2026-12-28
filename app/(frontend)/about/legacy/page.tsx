@@ -2,7 +2,7 @@ import PageHeader from '@/components/PageHeader';
 import AboutQuickNav from '@/components/AboutQuickNav';
 import LeadershipCards from '@/components/LeadershipCards';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 import { listFrom, text, asset } from '@/lib/content/lists';
 import { DEFAULT_LEADERS } from '@/lib/content/about-data';
 

@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { createContext, useContext } from 'react';
 
-import { asRepeaterItems, asText } from '@/lib/content/sections';
+import { asRepeaterItems, asText } from '@/lib/content/values';
 
 export type HeaderOverride = {
   eyebrow?: string;

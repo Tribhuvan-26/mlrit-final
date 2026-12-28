@@ -1,20 +1,10 @@
 import Link from 'next/link';
 
-const TABS = [
-  { label: 'Overview',           href: '/research' },
-  { label: 'About R&D Cell',     href: '/research/about-rdc' },
-  { label: 'Research Areas',     href: '/research/areas' },
-  { label: 'Committees',         href: '/research/committees' },
-  { label: 'Sponsored Projects', href: '/research/sponsored-projects' },
-  { label: 'Research Centres',   href: '/research/centers' },
-  { label: 'Facilities',         href: '/research/facilities' },
-  { label: 'Policies',           href: '/research/policies' },
-  { label: 'Publications',       href: '/research/publications' },
-  { label: 'Downloads',          href: '/research/downloads' },
-  { label: 'Contact Us',         href: '/research/support' },
-];
+import { getPageData } from '@/lib/content/page-data';
+import { RESEARCH_TABS } from '@/lib/content/pages/research-data';
 
-export default function ResearchQuickNav({ active }: { active: string }) {
+export default async function ResearchQuickNav({ active }: { active: string }) {
+  const { tabs } = await getPageData('research/quick-nav', RESEARCH_TABS);
   return (
     <nav
       className="relative bg-white border-b border-border sticky top-[var(--subnav-top)] z-30"
@@ -22,9 +12,9 @@ export default function ResearchQuickNav({ active }: { active: string }) {
     >
       {/* Mobile — wrapping pill buttons */}
       <div className="lg:hidden w-full px-4 py-1.5 flex flex-wrap gap-1">
-        {TABS.map((t) => (
+        {tabs.map((t, i) => (
           <Link
-            key={t.href}
+            key={i}
             href={t.href}
             className={`px-2.5 py-1 rounded-full text-[0.7rem] leading-tight font-medium border transition-colors whitespace-nowrap ${
               t.href === active
@@ -42,11 +32,11 @@ export default function ResearchQuickNav({ active }: { active: string }) {
         className="hidden lg:flex items-stretch w-full px-6 md:px-10 lg:px-12 overflow-x-auto"
         style={{ scrollbarWidth: 'none' }}
       >
-        {TABS.map((t) => {
+        {tabs.map((t, i) => {
           const isActive = t.href === active;
           return (
             <Link
-              key={t.href}
+              key={i}
               href={t.href}
               aria-current={isActive ? 'page' : undefined}
               className={`group relative shrink-0 flex items-center px-4 py-0 h-12 font-sans text-[0.875rem] whitespace-nowrap transition-colors duration-200 ${

@@ -1,16 +1,17 @@
 'use client';
 
 import PageHeader from '@/components/PageHeader';
+import type { TRANSPORT } from '@/lib/content/pages/campus-data';
 
-export default function TransportHero() {
+export default function TransportHero({ d }: { d: typeof TRANSPORT }) {
   return (
     <PageHeader
       variant="navy"
       tone="dark"
-      eyebrow="Campus Transport"
-      title="College Bus Routes"
-      italic="27 routes, Hyderabad to Dundigal"
-      dek="Institute-operated bus services connecting Hyderabad, Secunderabad and Sangareddy to the MLRIT campus at Dundigal. Find the bus that passes your area, preview its path on the map and call the route incharge directly."
+      eyebrow={d.eyebrow}
+      title={d.title}
+      italic={d.titleItalic}
+      dek={d.intro}
       crumbs={[
         { label: 'Home', href: '/' },
         { label: 'Campus', href: '/campus' },

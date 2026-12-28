@@ -4,116 +4,23 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion, stagger, useAnimate, useDragControls } from 'framer-motion';
 import { Stagger, StaggerItem } from '@/components/motion/Reveal';
+import type { FACILITIES } from '@/lib/content/pages/student-life-data';
 
 const SPRING = { type: 'spring', damping: 20, mass: 1, stiffness: 140 } as const;
 const MODAL_SPRING = { type: 'spring', damping: 28, mass: 1, stiffness: 220 } as const;
 
-/* ── Data ── */
-interface Facility {
-  title: string;
-  tag: string;
-  desc: string;
-  cover: string;           // single card image
-  images: string[];        // modal gallery (may be same as [cover] for ATM)
-  col: number;
-  row: number;
-}
+type Facility = (typeof FACILITIES)['facilities'][number] & { images: string[] };
 
-const FACILITIES: Facility[] = [
-  {
-    title: 'Green Campus',
-    tag: '31 Acres · Solar Powered',
-    desc: 'A lush 31-acre solar-powered campus in Dundigal — tree-lined pathways, open sports grounds, and natural ventilation across every building. Designed to reduce carbon footprint while giving students a calm, green space to learn and grow.',
-    cover: '/images/campus/entrance.png',
-    images: [
-      '/images/campus/entrance.png',
-      '/images/campus/campus-building-front.png',
-      '/images/campus/campus-aerial.png',
-    ],
-    col: 2, row: 2,
-  },
-  {
-    title: 'Cafeteria',
-    tag: '8 AM – 8 PM · Multi-cuisine',
-    desc: 'A spacious open-air dining hall serving South Indian, North Indian, and continental meals from 8 AM to 8 PM. Outdoor stalls by Nescafé, Frankie, and local vendors keep the campus buzzing all day.',
-    cover: '/images/facilities/campus/cafeteria-round-tables.jpg',
-    images: [
-      '/images/facilities/campus/cafeteria-round-tables.jpg',
-      '/images/facilities/campus/cafeteria-entrance.jpg',
-      '/images/facilities/campus/cafeteria-benches.jpg',
-      '/images/facilities/campus/food-court-outdoor.jpg',
-      '/images/facilities/campus/cafeteria-1.jpg',
-      '/images/facilities/campus/cafeteria-2.jpg',
-      '/images/facilities/campus/cafeteria-3.jpg',
-    ],
-    col: 1, row: 1,
-  },
-  {
-    title: 'STI Hub',
-    tag: 'Innovation · Startups',
-    desc: 'The Student Technology and Innovation Hub is supported by AIM — Atal Innovation Mission. It provides co-working space, prototyping labs, and mentorship to student entrepreneurs and research teams.',
-    cover: '/images/facilities/campus/sti-hub-exterior.jpg',
-    images: [
-      '/images/facilities/campus/sti-hub-exterior.jpg',
-      '/images/facilities/campus/sti-hub-1.jpg',
-      '/images/facilities/lab-wind-tunnel.png',
-      '/images/facilities/campus/sti-hub-2.jpg',
-      '/images/facilities/campus/sti-hub-3.jpg',
-      '/images/facilities/campus/sti-hub-4.jpg',
-    ],
-    col: 1, row: 1,
-  },
-  {
-    title: 'Library',
-    tag: 'Books · Journals · Digital',
-    desc: 'The Marri Balreddy Library spans two floors with over 50,000 volumes, subscriptions to IEEE and Springer journals, a digital kiosk for self-checkout, and quiet reading zones where students can focus without distraction.',
-    cover: '/images/facilities/campus/library-atrium.jpg',
-    images: [
-      '/images/facilities/campus/library-atrium.jpg',
-      '/images/facilities/campus/library-stacks-new.jpg',
-      '/images/facilities/campus/library-reading-new.jpg',
-      '/images/facilities/campus/library-students-1.jpg',
-      '/images/facilities/campus/library-students-2.jpg',
-      '/images/facilities/campus/library-entrance-new.jpg',
-      '/images/facilities/campus/library-kiosk.jpg',
-      '/images/facilities/campus/library-arrivals.jpg',
-      '/images/facilities/campus/library-circulation.jpg',
-      '/images/facilities/campus/library-thesis.jpg',
-    ],
-    col: 2, row: 1,
-  },
-  {
-    title: 'Hospital',
-    tag: 'On-Campus Medical',
-    desc: 'A fully staffed on-campus hospital offering free medical care to all students and hostel residents, 24/7. From first aid to specialist referrals — healthcare is always within walking distance.',
-    cover: '/images/facilities/campus/hospital-beds.png',
-    images: [
-      '/images/facilities/campus/hospital-beds.png',
-    ],
-    col: 1, row: 1,
-  },
-  {
-    title: 'Stationery',
-    tag: 'Campus Store',
-    desc: 'The campus stationery store stocks textbooks, lab supplies, stationery, and electronics accessories — everything you need for coursework, available right on campus at affordable prices.',
-    cover: '/images/facilities/campus/stationery-store-1.jpg',
-    images: [
-      '/images/facilities/campus/stationery-store-1.jpg',
-      '/images/facilities/campus/stationery-store-2.jpg',
-      '/images/facilities/campus/stationery-store-3.jpg',
-    ],
-    col: 1, row: 1,
-  },
-  {
-    title: 'ATM',
-    tag: 'Banking · On-Campus',
-    desc: 'A bank ATM is located on campus for 24/7 cash access. No need to travel off campus — banking essentials are available right where you study.',
-    cover: '/images/facilities/campus/atm-1.jpg',
-    images: [
-      '/images/facilities/campus/atm-1.jpg',
-    ],
-    col: 1, row: 1,
-  },
+/* Bento spans, in card order: Green Campus 2×2, Cafeteria and STI Hub 1×1,
+   Library 2×1, Hospital and Stationery 1×1, ATM 2×1. */
+const CARD_SPANS = [
+  'col-span-2 h-[230px] md:h-auto md:row-span-2 md:min-h-[500px]',
+  'col-span-1 h-[170px] md:h-auto md:min-h-[240px]',
+  'col-span-1 h-[170px] md:h-auto md:min-h-[240px]',
+  'col-span-2 h-[190px] md:h-auto md:min-h-[240px]',
+  'col-span-1 h-[170px] md:h-auto md:min-h-[210px]',
+  'col-span-1 h-[170px] md:h-auto md:min-h-[210px]',
+  'col-span-2 h-[190px] md:h-auto md:min-h-[210px]',
 ];
 
 /* ── Word-by-word animated text ── */
@@ -139,7 +46,7 @@ function AnimatedText({ text, className, style }: { text: string; className?: st
 }
 
 /* ── Modal with auto-rotate + drag ── */
-function FacilityModal({ facility, onClose }: { facility: Facility; onClose: () => void }) {
+function FacilityModal({ facility, hint, onClose }: { facility: Facility; hint: string; onClose: () => void }) {
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
   const dragControls = useDragControls();
@@ -211,8 +118,10 @@ function FacilityModal({ facility, onClose }: { facility: Facility; onClose: () 
                 <motion.div key={active} className="absolute inset-0"
                   initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-                  <Image src={facility.images[active]} alt={facility.title} fill
-                    className="object-cover" quality={92} unoptimized={isLocal(facility.images[active])} />
+                  {facility.images[active] && (
+                    <Image src={facility.images[active]} alt={facility.title} fill
+                      className="object-cover" quality={92} unoptimized={isLocal(facility.images[active])} />
+                  )}
                 </motion.div>
               </AnimatePresence>
             </motion.div>
@@ -306,7 +215,7 @@ function FacilityModal({ facility, onClose }: { facility: Facility; onClose: () 
               transition={{ delay: 0.18, duration: 0.5 }} />
 
             {/* Description */}
-            <AnimatedText text={facility.desc}
+            <AnimatedText text={facility.description}
               className="font-sans leading-relaxed text-white/55"
               style={{ fontSize: 'clamp(0.875rem, 1.15vw, 0.975rem)' }} />
 
@@ -315,7 +224,7 @@ function FacilityModal({ facility, onClose }: { facility: Facility; onClose: () 
               <motion.p className="font-mono text-white/20 mt-auto pt-8"
                 style={{ fontSize: '0.58rem', letterSpacing: '0.14em' }}
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-                {active + 1} / {n} · drag or use ← → keys
+                {active + 1} / {n} · {hint}
               </motion.p>
             )}
           </div>
@@ -326,7 +235,7 @@ function FacilityModal({ facility, onClose }: { facility: Facility; onClose: () 
 }
 
 /* ── Bento card — single cover photo, hover reveals label + "explore" CTA, click opens modal ── */
-function BentoCard({ facility, onOpen }: { facility: Facility; onOpen: () => void }) {
+function BentoCard({ facility, exploreLabel, onOpen }: { facility: Facility; exploreLabel: string; onOpen: () => void }) {
   const isLocal = (s: string) => s.startsWith('/');
 
   return (
@@ -346,9 +255,11 @@ function BentoCard({ facility, onOpen }: { facility: Facility; onOpen: () => voi
       <motion.div className="absolute inset-0 will-change-transform"
         variants={{ rest: { scale: 1 }, hover: { scale: 1.055 } }}
         transition={SPRING}>
-        <Image src={facility.cover} alt={facility.title} fill
-          sizes="(max-width:640px) 100vw,(max-width:1024px) 50vw,33vw"
-          className="object-cover" quality={85} unoptimized={isLocal(facility.cover)} />
+        {facility.cover && (
+          <Image src={facility.cover} alt={facility.title} fill
+            sizes="(max-width:640px) 100vw,(max-width:1024px) 50vw,33vw"
+            className="object-cover" quality={85} unoptimized={isLocal(facility.cover)} />
+        )}
       </motion.div>
 
       {/* Persistent bottom vignette */}
@@ -366,7 +277,7 @@ function BentoCard({ facility, onOpen }: { facility: Facility; onOpen: () => voi
           <path d="M4 1v6M1 4h6" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
         <span className="font-mono font-bold text-white" style={{ fontSize: '0.5rem', letterSpacing: '0.16em' }}>
-          EXPLORE
+          {exploreLabel}
         </span>
       </motion.div>
 
@@ -400,7 +311,11 @@ function BentoCard({ facility, onOpen }: { facility: Facility; onOpen: () => voi
 }
 
 /* ── Grid ── */
-export default function FacilitiesGrid() {
+export default function FacilitiesGrid({ d }: { d: typeof FACILITIES }) {
+  const facilities: Facility[] = d.facilities.map((f) => ({
+    ...f,
+    images: [f.cover, ...d.photos.filter((p) => p.facility === f.title).map((p) => p.image)].filter(Boolean),
+  }));
   const [open, setOpen] = useState<Facility | null>(null);
   const close = useCallback(() => setOpen(null), []);
 
@@ -419,7 +334,7 @@ export default function FacilitiesGrid() {
             <span className="h-px w-10" style={{ background: '#e85d04', opacity: 0.5 }} />
             <span className="font-mono font-bold uppercase text-ink/30"
               style={{ fontSize: '0.6rem', letterSpacing: '0.22em' }}>
-              On-Campus Facilities
+              {d.eyebrow}
             </span>
           </div>
 
@@ -428,47 +343,18 @@ export default function FacilitiesGrid() {
               4-column bento (same spans and min-heights as before). */}
           <Stagger className="grid gap-3 grid-cols-2 md:grid-cols-4" delay={0.06}>
 
-            {/* Green Campus 2×2 */}
-            <StaggerItem className="col-span-2 h-[230px] md:h-auto md:row-span-2 md:min-h-[500px]">
-              <BentoCard facility={FACILITIES[0]} onOpen={() => setOpen(FACILITIES[0])} />
-            </StaggerItem>
-
-            {/* Cafeteria 1×1 */}
-            <StaggerItem className="col-span-1 h-[170px] md:h-auto md:min-h-[240px]">
-              <BentoCard facility={FACILITIES[1]} onOpen={() => setOpen(FACILITIES[1])} />
-            </StaggerItem>
-
-            {/* STI Hub 1×1 */}
-            <StaggerItem className="col-span-1 h-[170px] md:h-auto md:min-h-[240px]">
-              <BentoCard facility={FACILITIES[2]} onOpen={() => setOpen(FACILITIES[2])} />
-            </StaggerItem>
-
-            {/* Library 2×1 */}
-            <StaggerItem className="col-span-2 h-[190px] md:h-auto md:min-h-[240px]">
-              <BentoCard facility={FACILITIES[3]} onOpen={() => setOpen(FACILITIES[3])} />
-            </StaggerItem>
-
-            {/* Hospital 1×1 */}
-            <StaggerItem className="col-span-1 h-[170px] md:h-auto md:min-h-[210px]">
-              <BentoCard facility={FACILITIES[4]} onOpen={() => setOpen(FACILITIES[4])} />
-            </StaggerItem>
-
-            {/* Stationery 1×1 */}
-            <StaggerItem className="col-span-1 h-[170px] md:h-auto md:min-h-[210px]">
-              <BentoCard facility={FACILITIES[5]} onOpen={() => setOpen(FACILITIES[5])} />
-            </StaggerItem>
-
-            {/* ATM 2×1 */}
-            <StaggerItem className="col-span-2 h-[190px] md:h-auto md:min-h-[210px]">
-              <BentoCard facility={FACILITIES[6]} onOpen={() => setOpen(FACILITIES[6])} />
-            </StaggerItem>
+            {facilities.map((facility, i) => (
+              <StaggerItem key={i} className={CARD_SPANS[i % CARD_SPANS.length]}>
+                <BentoCard facility={facility} exploreLabel={d.exploreLabel} onOpen={() => setOpen(facility)} />
+              </StaggerItem>
+            ))}
 
           </Stagger>
         </div>
       </section>
 
       <AnimatePresence>
-        {open && <FacilityModal facility={open} onClose={close} />}
+        {open && <FacilityModal facility={open} hint={d.galleryHint} onClose={close} />}
       </AnimatePresence>
     </>
   );

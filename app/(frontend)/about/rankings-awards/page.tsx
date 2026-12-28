@@ -4,7 +4,10 @@ import AboutQuickNav from '@/components/AboutQuickNav';
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import SideQuickNav from '@/components/SideQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { getPageData } from '@/lib/content/page-data';
+import { RANKINGS_TEXT } from '@/lib/content/pages/about-data';
+import { ABOUT_NAV, jumpLinksFor } from '@/lib/content/pages/about-data-nav';
+import { asText } from '@/lib/content/values';
 import { listFrom, text } from '@/lib/content/lists';
 import { DEFAULT_AWARDS, DEFAULT_RANKING_STATS } from '@/lib/content/about-data';
 
@@ -19,15 +22,12 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-const NAV_ITEMS = [
-  { id: 'stats',  label: 'Accreditations' },
-  { id: 'awards', label: 'Awards'         },
-];
-
 export default async function RankingsAwardsPage() {
   const row = await getSection('about', 'rankings-awards').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('about/rankings-awards', RANKINGS_TEXT);
+  const nav = await getPageData('about/quick-nav', ABOUT_NAV);
   const STATS = listFrom(c.stats, DEFAULT_RANKING_STATS);
   const AWARDS = listFrom(c.awards, DEFAULT_AWARDS);
   return (
@@ -45,7 +45,7 @@ export default async function RankingsAwardsPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={jumpLinksFor(nav, '/about/rankings-awards')} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -78,7 +78,7 @@ export default async function RankingsAwardsPage() {
               <Reveal>
                 <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-primary">{copy('timeline', 'Timeline')}</span>
                 <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2rem,3.6vw,3rem)] leading-[1.04]">
-                  Awards &amp; <span className="font-display italic font-medium" style={gradientText}>{copy('recognitions', 'recognitions.')}</span>
+                  {d.awardsHeading} <span className="font-display italic font-medium" style={gradientText}>{copy('recognitions', 'recognitions.')}</span>
                 </h2>
               </Reveal>
               <div className="mt-8 md:mt-12 relative">

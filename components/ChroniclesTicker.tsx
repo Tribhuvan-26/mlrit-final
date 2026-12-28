@@ -10,7 +10,7 @@ import { useState, type CSSProperties } from 'react';
  * with a real toggle rather than hover-pause alone. `motion-reduce:animate-none`
  * covers users who have already asked the OS for less motion.
  */
-export default function ChroniclesTicker({ items }: { items: string[] }) {
+export default function ChroniclesTicker({ label, items }: { label: string; items: string[] }) {
   const [paused, setPaused] = useState(false);
   if (items.length === 0) return null;
 
@@ -23,7 +23,7 @@ export default function ChroniclesTicker({ items }: { items: string[] }) {
     <div className="border-b border-black/20 bg-black text-white overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-4 flex items-center gap-3">
         <span className="font-mono font-bold uppercase tracking-[0.15em] text-[0.65rem] py-2 pr-3 border-r border-white/30 shrink-0">
-          Latest
+          {label}
         </span>
 
         <div className="overflow-hidden flex-1 py-2">

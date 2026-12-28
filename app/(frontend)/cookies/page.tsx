@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
+import { applyContent } from '@/lib/content/apply';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { SITE_COOKIES } from '@/lib/content/pages/site-data';
+import { asText } from '@/lib/content/values';
 import { listFrom, text } from '@/lib/content/lists';
 import { DEFAULT_COOKIES, DEFAULT_COOKIE_CLOSING, DEFAULT_COOKIE_INTRO } from '@/lib/content/cookies-data';
 
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 export default async function CookiesPage() {
   const row = await getSection('site', 'cookies').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
+  const labels = applyContent(SITE_COOKIES, c);
   const cookies = listFrom(c.cookies, DEFAULT_COOKIES).filter((k) => text(k, 'name'));
   return (
     <>
@@ -33,8 +36,8 @@ export default async function CookiesPage() {
                   <h2 className="font-mono text-[0.95rem] font-bold text-foreground">{text(k, 'name')}</h2>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-foreground/80">{text(k, 'purpose')}</p>
                   <dl className="mt-3 grid gap-1 font-mono text-[0.72rem] tracking-wide text-muted uppercase">
-                    <div><dt className="inline font-bold">Lasts: </dt><dd className="inline">{text(k, 'duration')}</dd></div>
-                    <div><dt className="inline font-bold">Type: </dt><dd className="inline">{text(k, 'kind')}</dd></div>
+                    <div><dt className="inline font-bold">{labels.durationLabel} </dt><dd className="inline">{text(k, 'duration')}</dd></div>
+                    <div><dt className="inline font-bold">{labels.kindLabel} </dt><dd className="inline">{text(k, 'kind')}</dd></div>
                   </dl>
                 </div>
               ))}

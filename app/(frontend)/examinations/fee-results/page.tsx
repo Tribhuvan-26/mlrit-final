@@ -4,35 +4,14 @@ import ExaminationsQuickNav from '@/components/ExaminationsQuickNav';
 import Reveal from '@/components/motion/Reveal';
 import SideQuickNav from '@/components/SideQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
+import { getPageData } from '@/lib/content/page-data';
+import { FEE_RESULTS } from '@/lib/content/pages/examinations-data';
 
 export const metadata: Metadata = {
   title: 'Exam Fee & Results — Examinations — MLRIT',
   description: 'Pay examination fees and access results on the MLRIT Examinations Portal.',
 };
-
-const STEPS = [
-  {
-    step: '01',
-    title: 'Open the Exam Portal',
-    desc: 'Go to exams.mlrinstitutions.ac.in and sign in with your MLRIT student credentials (roll number and date of birth).',
-  },
-  {
-    step: '02',
-    title: 'Navigate to Fee Payment',
-    desc: 'Under the Fee section, select the current semester and choose Regular or Supplementary examination fee as applicable.',
-  },
-  {
-    step: '03',
-    title: 'Pay Online',
-    desc: 'Fee payment is accepted via Net Banking, UPI, Debit / Credit Card through the integrated payment gateway.',
-  },
-  {
-    step: '04',
-    title: 'Download Receipt',
-    desc: 'After payment, download and save the fee receipt. Retain a copy for hall ticket collection and future reference.',
-  },
-];
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -40,14 +19,11 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-const NAV_ITEMS = [
-  { id: 'fee-results', label: 'Fee & Results' },
-];
-
 export default async function FeeResultsPage() {
   const row = await getSection('examinations', 'fee-results').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('examinations/fee-results', FEE_RESULTS);
   return (
     <>
       <ExaminationsHero
@@ -65,7 +41,7 @@ export default async function FeeResultsPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'fee-results', label: d.sideLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -80,7 +56,7 @@ export default async function FeeResultsPage() {
           </div>
           <div className="shrink-0">
             <a
-              href="https://exams.mlrinstitutions.ac.in/"
+              href={d.portalLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 rounded-full bg-primary text-white font-semibold text-[0.93rem] hover:bg-primary/90 transition-colors"
@@ -95,18 +71,18 @@ export default async function FeeResultsPage() {
           <Reveal>
             <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">{copy('howToPay', 'How to Pay')}</span>
             <h2 className="mt-3 font-sans font-black tracking-tighter text-foreground text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.06]">
-              Fee payment in{' '}
+              {d.stepsLead}{' '}
               <span className="font-display italic font-medium" style={gradientText}>{copy('fourSteps', 'four steps.')}</span>
             </h2>
           </Reveal>
 
           <div className="mt-6 md:mt-10 grid md:grid-cols-2 gap-3 md:gap-5">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.step} preset="up" delay={i * 0.07}>
+            {d.steps.map((s, i) => (
+              <Reveal key={i} preset="up" delay={i * 0.07}>
                 <div className="rounded-2xl border border-border bg-white p-4 md:p-7 h-full">
-                  <span className="font-mono font-bold text-primary text-[0.72rem] tracking-[0.2em] uppercase">{s.step}</span>
+                  <span className="font-mono font-bold text-primary text-[0.72rem] tracking-[0.2em] uppercase">{s.number}</span>
                   <h3 className="mt-2 font-sans font-extrabold text-foreground text-[1rem]">{s.title}</h3>
-                  <p className="mt-2 text-muted text-[0.88rem] leading-relaxed">{s.desc}</p>
+                  <p className="mt-2 text-muted text-[0.88rem] leading-relaxed">{s.description}</p>
                 </div>
               </Reveal>
             ))}
@@ -120,7 +96,7 @@ export default async function FeeResultsPage() {
           <Reveal>
             <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">{copy('results2', 'Results')}</span>
             <h2 className="mt-3 font-sans font-black tracking-tighter text-foreground text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.06]">
-              Checking your{' '}
+              {d.resultsLead}{' '}
               <span className="font-display italic font-medium" style={gradientText}>{copy('results', 'results.')}</span>
             </h2>
             <p className="mt-4 text-muted text-[0.93rem] max-w-[600px] leading-relaxed">{copy('semesterResultsArePublished', 'Semester results are published on the MLRIT Exam Portal within the timelines specified in the academic calendar. Log in with your student credentials to view and download your grade sheet.')}</p>
@@ -129,13 +105,13 @@ export default async function FeeResultsPage() {
           <Reveal preset="up" delay={0.1}>
             <div className="mt-5 md:mt-8 flex flex-wrap gap-3">
               <a
-                href="https://exams.mlrinstitutions.ac.in/"
+                href={d.resultsLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-secondary text-white font-semibold text-sm hover:bg-secondary/90 transition-colors"
               >{copy('viewResultsOnPortal', 'View Results on Portal ↗')}</a>
               <a
-                href="/examinations/contact"
+                href={d.contactLink}
                 className="inline-flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-full border border-border text-foreground font-semibold text-sm hover:border-secondary transition-colors"
               >{copy('contactCoeForResult', 'Contact COE for Result Queries →')}</a>
             </div>

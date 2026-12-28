@@ -1,7 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useAnimationControls } from 'framer-motion';
+import { useLeafControls } from '../../useLeafControls';
+import type { SCOPE } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof SCOPE;
 
 const SCOPE_CYAN = '#00C2FF';
 
@@ -15,82 +19,46 @@ interface PageContent {
   bg: string;
 }
 
-const PAGES: PageContent[] = [
-  {
-    type: 'cover',
-    color: SCOPE_CYAN,
-    bg: 'linear-gradient(145deg, #000d14 0%, #001f2e 45%, #000d14 100%)',
-  },
-  {
-    type: 'domain', n: '01',
-    title: 'Technical\nWorkshops',
-    sub: 'Cloud · Web & App Dev',
-    body: 'Hands-on workshops and training on coding, web and app development, cloud computing (including AWS), and other emerging, industry-relevant technologies.',
-    color: '#00C2FF',
-    bg: 'linear-gradient(145deg, #000d14 0%, #001f2e 55%, #000d14 100%)',
-  },
-  {
-    type: 'domain', n: '02',
-    title: 'Coding\nCompetitions',
-    sub: 'Contests · Hackathons',
-    body: 'Coding contests, competitive programming challenges, and hackathons that let members practice problem-solving and apply their technical knowledge under real deadlines.',
-    color: '#3DD9A4',
-    bg: 'linear-gradient(145deg, #001a12 0%, #00302a 55%, #001a12 100%)',
-  },
-  {
-    type: 'domain', n: '03',
-    title: 'Project\nDevelopment',
-    sub: 'Web · App · Game Dev',
-    body: 'Turning ideas into working solutions — web and app development, game development, hackathon builds, and other student-led projects.',
-    color: '#5B9EE8',
-    bg: 'linear-gradient(145deg, #040d18 0%, #0a1a30 55%, #040d18 100%)',
-  },
-  {
-    type: 'domain', n: '04',
-    title: 'SCOPE\nSessions',
-    sub: 'Peer-Led Learning',
-    body: 'Peer-learning sessions where members learn coding concepts, tools, and technologies directly from seniors and fellow students — with room to ask questions and dig in.',
-    color: '#9333EA',
-    bg: 'linear-gradient(145deg, #0d0020 0%, #1a0040 55%, #0d0020 100%)',
-  },
-  {
-    type: 'domain', n: '05',
-    title: 'Career &\nIndustry Exposure',
-    sub: 'Talks · Career Paths',
-    body: 'Career-oriented talks and technical sessions that introduce students to current technologies, industry expectations, and different career paths — often with practicing professionals in the room.',
-    color: '#22D3EE',
-    bg: 'linear-gradient(145deg, #001416 0%, #002830 55%, #001416 100%)',
-  },
-  {
-    type: 'domain', n: '06',
-    title: 'Community\nLearning',
-    sub: 'Team Activities',
-    body: 'Student-led sessions and team-based activities where seniors and peers share what they know and work through problems together, beyond formal workshops.',
-    color: '#6EE7B7',
-    bg: 'linear-gradient(145deg, #001a10 0%, #00301e 55%, #001a10 100%)',
-  },
-  {
-    type: 'blank',
-    color: SCOPE_CYAN,
-    bg: 'linear-gradient(145deg, #000810 0%, #001020 100%)',
-  },
+// One look per domain page, repeated when there are more domains than looks.
+const DOMAIN_STYLES = [
+  { color: SCOPE_CYAN, bg: 'linear-gradient(145deg, #000d14 0%, #001f2e 55%, #000d14 100%)' },
+  { color: '#3DD9A4', bg: 'linear-gradient(145deg, #001a12 0%, #00302a 55%, #001a12 100%)' },
+  { color: '#5B9EE8', bg: 'linear-gradient(145deg, #040d18 0%, #0a1a30 55%, #040d18 100%)' },
+  { color: '#9333EA', bg: 'linear-gradient(145deg, #0d0020 0%, #1a0040 55%, #0d0020 100%)' },
+  { color: '#22D3EE', bg: 'linear-gradient(145deg, #001416 0%, #002830 55%, #001416 100%)' },
+  { color: '#6EE7B7', bg: 'linear-gradient(145deg, #001a10 0%, #00301e 55%, #001a10 100%)' },
+];
+const COVER: PageContent = { type: 'cover', color: SCOPE_CYAN, bg: 'linear-gradient(145deg, #000d14 0%, #001f2e 45%, #000d14 100%)' };
+const BLANKS: PageContent[] = [
+  { type: 'blank', color: SCOPE_CYAN, bg: 'linear-gradient(145deg, #000810 0%, #001020 100%)' },
 ];
 
-const LEAF_PAIRS: [PageContent, PageContent][] = [];
-const padded = PAGES.length % 2 === 0 ? PAGES : [...PAGES, { type: 'blank' as const, color: SCOPE_CYAN, bg: '#000810' }];
-for (let i = 0; i < padded.length; i += 2) {
-  LEAF_PAIRS.push([padded[i], padded[i + 1]]);
+/** Pages in reading order, paired as [front, back] of each physical leaf. */
+function buildLeaves(domains: Content['domains']): [PageContent, PageContent][] {
+  const pages: PageContent[] = [
+    COVER,
+    ...domains.map((domain, i) => ({
+      type: 'domain' as const,
+      n: String(i + 1).padStart(2, '0'),
+      ...domain,
+      ...DOMAIN_STYLES[i % DOMAIN_STYLES.length],
+    })),
+    ...BLANKS,
+  ];
+  if (pages.length % 2) pages.push({ type: 'blank', color: SCOPE_CYAN, bg: '#000810' });
+  const leaves: [PageContent, PageContent][] = [];
+  for (let i = 0; i < pages.length; i += 2) leaves.push([pages[i], pages[i + 1]]);
+  return leaves;
 }
-const TOTAL_LEAVES = LEAF_PAIRS.length;
 
-function PageFace({ page }: { page: PageContent }) {
+function PageFace({ page, copy }: { page: PageContent; copy: Content }) {
   const pad = 'clamp(28px, 4.5vw, 56px)';
 
   if (page.type === 'blank') {
     return (
       <div style={{ position: 'absolute', inset: 0, background: page.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: 'clamp(0.52rem, 0.8vw, 0.65rem)', fontWeight: 900, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.08)', writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
-          SCOPE · MLRIT
+          {copy.bookMark}
         </span>
       </div>
     );
@@ -105,15 +73,15 @@ function PageFace({ page }: { page: PageContent }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 24, height: 2, background: page.color, borderRadius: 999, opacity: 0.7 }} />
           <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: 'clamp(0.52rem, 0.8vw, 0.65rem)', fontWeight: 900, letterSpacing: '0.26em', textTransform: 'uppercase', color: page.color, opacity: 0.8 }}>
-            SCOPE · MLRIT
+            {copy.bookMark}
           </span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <h3 style={{ fontSize: 'clamp(1.6rem, 4vw, 3.6rem)', fontWeight: 900, color: '#fff', letterSpacing: '-0.04em', lineHeight: 0.92, margin: 0 }}>
-            What<br />We Do?
+          <h3 style={{ fontSize: 'clamp(1.6rem, 4vw, 3.6rem)', fontWeight: 900, color: '#fff', letterSpacing: '-0.04em', lineHeight: 0.92, whiteSpace: 'pre-line', margin: 0 }}>
+            {copy.coverTitle}
           </h3>
           <p style={{ fontSize: 'clamp(0.7rem, 0.95vw, 0.82rem)', color: 'rgba(255,255,255,0.38)', lineHeight: 1.65, margin: 0, maxWidth: 380 }}>
-            Six domains of technical learning — from workshops to career exposure.
+            {copy.coverText}
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -145,8 +113,10 @@ function PageFace({ page }: { page: PageContent }) {
 }
 
 export default function ScopeHowItWorks({
+  content,
   sectionRef: externalRef,
 }: {
+  content: Content;
   sectionRef?: React.RefObject<HTMLElement | null>;
 }) {
   const internalRef = useRef<HTMLElement>(null);
@@ -159,11 +129,9 @@ export default function ScopeHowItWorks({
 
   const bookContainerControls = useAnimationControls();
   const tiltControls = useAnimationControls();
-  const lc0 = useAnimationControls();
-  const lc1 = useAnimationControls();
-  const lc2 = useAnimationControls();
-  const lc3 = useAnimationControls();
-  const controlsPool = [lc0, lc1, lc2, lc3];
+  const leafPairs = useMemo(() => buildLeaves(content.domains), [content.domains]);
+  const totalLeaves = leafPairs.length;
+  const controlsPool = useLeafControls(totalLeaves);
 
   useEffect(() => {
     let cancelled = false;
@@ -200,7 +168,7 @@ export default function ScopeHowItWorks({
   const handleNext = async () => {
     const current = flippedRef.current;
     if (current === 0) openBook();
-    if (current < TOTAL_LEAVES) {
+    if (current < totalLeaves) {
       setFlippedCount(current + 1);
       flippedRef.current = current + 1;
       await controlsPool[current].start({
@@ -209,7 +177,7 @@ export default function ScopeHowItWorks({
       });
     } else {
       bookContainerControls.start({ x: 0, transition: { duration: 0.8, ease: 'easeInOut' } });
-      for (let i = TOTAL_LEAVES - 1; i >= 0; i--) {
+      for (let i = totalLeaves - 1; i >= 0; i--) {
         controlsPool[i].start({ rotateY: 0, transition: { duration: 0.5, ease: 'easeInOut' } });
         await new Promise<void>(r => setTimeout(r, 80));
       }
@@ -242,11 +210,11 @@ export default function ScopeHowItWorks({
         <div className="flex items-center gap-3 mb-4">
           <span aria-hidden className="h-px w-6" style={{ backgroundColor: SCOPE_CYAN }} />
           <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase" style={{ color: SCOPE_CYAN }}>
-            How it works
+            {content.howEyebrow}
           </span>
         </div>
         <h2 className="font-sans font-black text-white leading-[1.02]" style={{ fontSize: 'clamp(1.4rem, 2.8vw, 2.4rem)' }}>
-          Six domains. One community.
+          {content.howHeading}
         </h2>
       </div>
 
@@ -283,11 +251,11 @@ export default function ScopeHowItWorks({
           <div onClick={isBookClosed ? handleNext : handlePrev} style={{ position: 'absolute', inset: 0, right: '50%', zIndex: 200, cursor: isBookClosed ? 'pointer' : flippedCount > 0 ? 'w-resize' : 'default' }} aria-label="Previous page" />
           <div onClick={handleNext} style={{ position: 'absolute', inset: 0, left: '50%', zIndex: 200, cursor: 'e-resize' }} aria-label="Next page" />
 
-          {LEAF_PAIRS.map(([frontPage, backPage], index) => {
+          {leafPairs.map(([frontPage, backPage], index) => {
             const isFlipped  = index < flippedCount;
             const isFlipping = index === flippedCount - 1;
-            const zOffset    = isFlipped ? index * 0.4 : (TOTAL_LEAVES - index) * 0.4;
-            const zIndex     = isFlipping ? 100 : isFlipped ? index : TOTAL_LEAVES - index;
+            const zOffset    = isFlipped ? index * 0.4 : (totalLeaves - index) * 0.4;
+            const zIndex     = isFlipping ? 100 : isFlipped ? index : totalLeaves - index;
             const br         = 12;
 
             return (
@@ -314,7 +282,7 @@ export default function ScopeHowItWorks({
                     overflow: 'hidden',
                   }}
                 >
-                  <PageFace page={frontPage} />
+                  <PageFace page={frontPage} copy={content} />
                   <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '12%', background: 'linear-gradient(to right, rgba(0,0,0,0.18), transparent)', pointerEvents: 'none' }} />
                 </div>
 
@@ -328,7 +296,7 @@ export default function ScopeHowItWorks({
                     overflow: 'hidden',
                   }}
                 >
-                  <PageFace page={backPage} />
+                  <PageFace page={backPage} copy={content} />
                   <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '12%', background: 'linear-gradient(to left, rgba(0,0,0,0.18), transparent)', pointerEvents: 'none' }} />
                 </div>
               </motion.div>
@@ -340,10 +308,10 @@ export default function ScopeHowItWorks({
 
       <div className="flex justify-center gap-8">
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)' }}>
-          {isBookClosed ? 'Click to open' : '← prev'}
+          {isBookClosed ? content.openHint : content.prevHint}
         </span>
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)' }}>
-          {isBookClosed ? '' : flippedCount < TOTAL_LEAVES ? 'next →' : 'close →'}
+          {isBookClosed ? '' : flippedCount < totalLeaves ? content.nextHint : content.closeHint}
         </span>
       </div>
 

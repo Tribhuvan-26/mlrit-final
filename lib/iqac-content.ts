@@ -1,13 +1,10 @@
 /**
  * IQAC page copy, from "IQAC Website.pdf" (final text supplied by the IQAC office).
  *
- * Kept in code rather than in CONTENT_SECTIONS on purpose: every CMS section is
- * a Payload global with real database columns, so reshaping the IQAC sections
- * (new fields, a new Distinctiveness page) needs a generated migration. Until
- * that is done, these pages render from this file and ignore any older rows
- * saved from the admin, so the approved text is what visitors see.
+ * The bundled default copy: lib/content/pages/iqac-data.ts shapes it into the
+ * admin forms, and whatever is saved there wins.
  *
- * Inline `**bold**` is supported wherever a string is rendered with renderBold().
+ * Inline `**bold**` is supported wherever a string is rendered with <Bold>.
  */
 
 export const IQAC_OVERVIEW =
@@ -111,13 +108,13 @@ export const IQAC_COMPOSITION: CompositionGroup[] = [
 
 // ── Best practices ──────────────────────────────────────────────────────────
 
-export interface BestPractice {
+export type BestPractice = {
   id: string;
   title: string;
   subtitle?: string;
   /** Paragraphs; each string renders as its own <p>. */
   body: string[];
-}
+};
 
 export const IQAC_BEST_PRACTICES: BestPractice[] = [
   {
@@ -172,7 +169,11 @@ export const IQAC_BEST_PRACTICES: BestPractice[] = [
 
 // ── Distinctiveness ─────────────────────────────────────────────────────────
 
-export const IQAC_DISTINCTIVENESS = {
+export const IQAC_DISTINCTIVENESS: {
+  title: string;
+  intro: string[];
+  groups: { heading: string; paragraph?: string; bullets: string[] }[];
+} = {
   title: 'Service-Driven Learning: Community Engagement through the National Service Scheme',
   intro: [
     "MLR Institute of Technology treats service to society as part of a student's education, not an addition to it. Guided by the Institute's vision of graduates with human values and leadership qualities who serve the nation, the NSS unit takes students beyond the classroom into hospitals, government schools, underserved neighbourhoods and national youth platforms.",
@@ -182,7 +183,6 @@ export const IQAC_DISTINCTIVENESS = {
   groups: [
     {
       heading: 'Health and Life-Saving Service',
-      paragraph: undefined as string | undefined,
       bullets: [
         'A blood donation camp at Arundhati Hospital for children with thalassemia drew 200 volunteers and about 80 donated units. Volunteers also donated blood on separate occasions through the year.',
         'A CPR training programme, held with Arundhati Institute of Medical Sciences, gave volunteers emergency-response skills.',
@@ -195,11 +195,10 @@ export const IQAC_DISTINCTIVENESS = {
       heading: 'Drug-Free Youth Campaign',
       paragraph:
         "In association with the Telangana State Anti-Narcotics Bureau, the unit held an on-campus anti-drug competition with 100 participants. The winners represented the Institute at the state-level observance of the International Day against Drug Abuse and Illicit Trafficking on 26 June 2025. Volunteers also attended the Bureau's awareness campaign at the Integrated Command Control Centre.",
-      bullets: [] as string[],
+      bullets: [],
     },
     {
       heading: 'Environmental Stewardship',
-      paragraph: undefined,
       bullets: [
         'Plantation drives, World Environment Day, and Ek Ped Maa Ke Naam 2.0 with Vanamahotsavam (200 saplings planted) kept environmental work running through the year.',
         'Volunteers distributed eco-friendly rakhis and chemical-free clay Ganesh idols to promote sustainable festivals.',
@@ -208,7 +207,6 @@ export const IQAC_DISTINCTIVENESS = {
     },
     {
       heading: 'Social Welfare and Education Outreach',
-      paragraph: undefined,
       bullets: [
         'About 1,000 pairs of clothes, collected over a four-day campus drive, were distributed in slum areas on Independence Day.',
         'Mattresses were provided to 100 government school hostel students at Dundigal Thanda, with Hyderabad Cyclist Group and Union Bank of India.',
@@ -219,7 +217,6 @@ export const IQAC_DISTINCTIVENESS = {
     },
     {
       heading: 'National Integration and Youth Leadership',
-      paragraph: undefined,
       bullets: [
         'The Institute hosted a seven-day **National Integration Camp** in December 2025, with the NSS Regional Directorate, Hyderabad.',
         'Volunteers represented the Institute at five national-level programmes, in Gujarat, Manali, New Delhi (Viksit Bharat Young Leaders Dialogue), Bihar and Tamil Nadu (Inter-State Youth Exchange), and Nagaland (North East Youth Festival).',
@@ -232,12 +229,11 @@ export const IQAC_DISTINCTIVENESS = {
 
 // ── Reports, feedback, contact ──────────────────────────────────────────────
 
-export interface LinkItem {
+export type LinkItem = {
   label: string;
   /** Empty until the document / form URL is supplied; the UI shows "Coming soon". */
   href: string;
-  tag?: string;
-}
+};
 
 export const IQAC_REPORTS: LinkItem[] = [
   { label: 'Annual Report', href: '' },

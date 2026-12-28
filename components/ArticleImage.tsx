@@ -31,7 +31,7 @@ export default function ArticleImage({
 
   const img = (
     <img
-      src={src}
+      src={src || undefined}
       alt={alt}
       loading="lazy"
       referrerPolicy="no-referrer"

@@ -2,7 +2,7 @@
 // Pages render through the shared block system (see components/InfoPageRenderer)
 // so the Research section matches the editorial design language used across the site.
 
-import type { InfoBlock } from '@/lib/info-pages';
+import type { InfoBlock } from './info-pages';
 
 export const RESEARCH_NAV = [
   { slug: '',                   label: 'Overview' },

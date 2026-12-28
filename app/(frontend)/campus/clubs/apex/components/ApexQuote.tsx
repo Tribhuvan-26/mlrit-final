@@ -2,13 +2,13 @@
 
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import type { APEX } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof APEX;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// The single-line APEX quotation — impactful, one line, bold
-const QUOTE = 'Not here to take part. Here to take over.';
-
-export default function ApexQuote() {
+export default function ApexQuote({ content }: { content: Content }) {
   const ref = useRef<HTMLElement>(null);
   // once:false so re-entering section re-triggers the dropdown
   const inView = useInView(ref, { once: false, margin: '-20% 0px -20% 0px' });
@@ -28,7 +28,7 @@ export default function ApexQuote() {
             transition={{ duration: 0.55, ease: EASE, delay: 0.05 }}
             className="font-mono text-[0.68rem] font-bold tracking-[0.32em] uppercase text-white/35"
           >
-            APEX · MLRIT
+            {content.quoteEyebrow}
           </motion.div>
         </div>
 
@@ -42,7 +42,7 @@ export default function ApexQuote() {
             className="font-sans font-black text-white leading-[1.05] tracking-tighter-2"
             style={{ fontSize: 'clamp(2rem, 5.5vw, 4.5rem)' }}
           >
-            &ldquo;{QUOTE}&rdquo;
+            &ldquo;{content.quote}&rdquo;
           </motion.blockquote>
         </div>
 

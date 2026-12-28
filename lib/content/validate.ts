@@ -1,15 +1,5 @@
-import {
-  asGalleryItems,
-  asRepeaterItems,
-  galleryAccept,
-  getSectionConfig,
-  isMediaColumn,
-  repeaterItemFields,
-  isGalleryField,
-  isListField,
-  isMediaField,
-  isRepeaterField,
-} from './sections';
+import { asGalleryItems, asRepeaterItems } from './values';
+import { galleryAccept, getSectionConfig, isMediaColumn, repeaterItemFields, isGalleryField, isListField, isMediaField, isRepeaterField } from './sections';
 
 export type FieldError = { error: string; field: string };
 

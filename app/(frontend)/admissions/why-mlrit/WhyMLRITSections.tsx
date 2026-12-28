@@ -11,6 +11,9 @@ import {
   useReducedMotion,
   useInView,
 } from 'framer-motion';
+import type { WHY_MLRIT } from '@/lib/content/pages/admissions-data-why';
+
+type Data = typeof WHY_MLRIT;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SP   = { stiffness: 110, damping: 26, mass: 0.7 } as const;
@@ -23,15 +26,21 @@ const ArrowSVG = ({ size = 14 }: { size?: number }) => (
   </svg>
 );
 
+const isExternal = (href: string) => /^https?:/i.test(href);
+
 function ArrowLink({ href, children, dark = false }: {
   href: string; children: React.ReactNode; dark?: boolean;
 }) {
   const cls = dark
     ? 'text-white/90 hover:text-white border-white/30 hover:border-white'
     : 'text-foreground hover:text-primary border-border hover:border-primary';
+  const look = `group inline-flex items-center gap-2 text-[0.85rem] font-bold font-sans tracking-wide border-b pb-0.5 transition-colors duration-200 ${cls}`;
+  if (isExternal(href)) {
+    return <a href={href} target="_blank" rel="noopener noreferrer" className={look}>{children}<ArrowSVG /></a>;
+  }
   return (
     <Link href={href}>
-      <span className={`group inline-flex items-center gap-2 text-[0.85rem] font-bold font-sans tracking-wide border-b pb-0.5 transition-colors duration-200 ${cls}`}>
+      <span className={look}>
         {children}<ArrowSVG />
       </span>
     </Link>
@@ -99,13 +108,14 @@ function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
       if (!start) start = ts;
       const prog  = Math.min((ts - start) / 1400, 1);
       const eased = 1 - Math.pow(1 - prog, 3);
-      setVal(Math.floor(eased * to));
+      setVal(prog < 1 ? Math.floor(eased * to) : to);
       if (prog < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }, [inView, to, reduced]);
 
-  return <span ref={ref}>{val}{suffix}</span>;
+  // Saved text is trimmed, so the space in "58 LPA" is added here.
+  return <span ref={ref}>{val}{/^[a-z]/i.test(suffix) ? ` ${suffix}` : suffix}</span>;
 }
 
 function SectionLabel({ n, label, dark = false }: { n: string; label: string; dark?: boolean }) {
@@ -136,13 +146,13 @@ function ImageReveal({ src, alt, className, delay = 0 }: {
 }
 
 // ── Shared mosaic cell used by Facilities ──────────────────────────────────────
-function MosaicCell({ img, label, sub, delay }: { img: string; label: string; sub: string; delay: number }) {
+function MosaicCell({ image, title, sub, delay }: { image: string; title: string; sub: string; delay: number }) {
   return (
     <div className="relative rounded-2xl overflow-hidden shadow-card-soft" style={{ height: 'clamp(150px, 17vw, 230px)' }}>
-      <ImageReveal src={img} alt={label} delay={delay} className="absolute inset-0 w-full h-full" />
+      {image && <ImageReveal src={image} alt={title} delay={delay} className="absolute inset-0 w-full h-full" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
       <div className="absolute bottom-3 left-3 right-3">
-        <p className="font-sans font-bold text-white text-[0.78rem] leading-tight truncate">{label}</p>
+        <p className="font-sans font-bold text-white text-[0.78rem] leading-tight truncate">{title}</p>
         <p className="font-mono text-[0.58rem] text-white/60 tracking-wide mt-0.5">{sub}</p>
       </div>
     </div>
@@ -151,25 +161,12 @@ function MosaicCell({ img, label, sub, delay }: { img: string; label: string; su
 
 // ─── 1. GREEN CAMPUS ─────────────────────────────────────────────────────────
 
-function GreenCampusStory() {
+function GreenCampusStory({ data }: { data: Data }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y     = useSpring(useTransform(scrollYProgress, [0, 1], ['-7%', '7%']), SP);
   const scale = useSpring(useTransform(scrollYProgress, [0, 0.5, 1], [1.06, 1, 0.97]), SP);
-
-  const IMGS = [
-    '/images/campus/entrance.png',
-    '/images/facilities/campus/campus-7P5A1967.jpg',
-    '/images/facilities/campus/campus-7P5A2397.jpg',
-    '/images/facilities/campus/campus-7P5A1225.jpg',
-  ];
-
-  const STATS = [
-    { val: 31,   suffix: '',   unit: 'Acres', sub: 'Solar-powered campus' },
-    { val: 1200, suffix: '',   unit: 'Seats', sub: 'State-of-the-art auditorium' },
-    { val: 15,   suffix: '+',  unit: '',      sub: 'Sports facilities' },
-  ];
 
   return (
     <section ref={ref} className="relative bg-[#f7f5f0] overflow-hidden" aria-label="Green Campus">
@@ -181,30 +178,29 @@ function GreenCampusStory() {
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start">
 
           <div className="lg:w-[44%] shrink-0">
-            <Reveal><SectionLabel n="01" label="Green Campus" /></Reveal>
+            <Reveal><SectionLabel n="01" label={data.campusLabel} /></Reveal>
             <Reveal delay={0.07}>
               <h2 className="mt-4 font-sans font-black tracking-tighter-2 text-[clamp(2.6rem,5.5vw,4.6rem)] leading-[0.92] text-foreground">
-                31 <span className="font-display italic font-medium text-secondary">acres</span><br />of open sky.
+                {data.campusTitle} <span className="font-display italic font-medium text-secondary">{data.campusTitleItalic}</span><br />{data.campusTitleSecondLine}
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
               <p className="mt-4 md:mt-6 text-muted text-[0.97rem] leading-relaxed max-w-[42ch]">
-                A solar-powered, lush green campus in Dundigal — tree-lined walkways,
-                open sports grounds, and natural ventilation across every building.
+                {data.campusText}
               </p>
             </Reveal>
             <Reveal delay={0.2}>
-              <div className="mt-5 md:mt-8"><ArrowLink href="/student-life/discover-mlr">Explore Life at MLR</ArrowLink></div>
+              <div className="mt-5 md:mt-8"><ArrowLink href={data.campusButtonLink}>{data.campusButton}</ArrowLink></div>
             </Reveal>
             <StaggerGroup className="mt-6 md:mt-10 flex flex-wrap gap-3" delayChildren={0.25} stagger={0.1}>
-              {STATS.map((s) => (
-                <StaggerItem key={s.sub}>
+              {data.campusStats.map((s, i) => (
+                <StaggerItem key={i}>
                   <div className="bg-white border border-border rounded-2xl px-4 py-3 md:px-5 md:py-4 shadow-card-soft">
                     <div className="font-sans font-black tracking-tighter-2 text-[1.5rem] leading-none text-secondary">
-                      <Counter to={s.val} suffix={s.suffix} />
+                      <Counter to={s.number} suffix={s.suffix} />
                       {s.unit && <span className="text-[0.72rem] font-bold ml-1 text-secondary/65">{s.unit}</span>}
                     </div>
-                    <div className="mt-1.5 font-mono text-[0.6rem] tracking-wide text-muted">{s.sub}</div>
+                    <div className="mt-1.5 font-mono text-[0.6rem] tracking-wide text-muted">{s.label}</div>
                   </div>
                 </StaggerItem>
               ))}
@@ -214,12 +210,12 @@ function GreenCampusStory() {
           <div className="flex-1 relative w-full">
             <motion.div className="relative w-full rounded-3xl overflow-hidden shadow-card-strong"
               style={{ height: 'clamp(260px, 52vw, 640px)', y: reduced ? 0 : y, scale: reduced ? 1 : scale }}>
-              <ImageReveal src={IMGS[0]} alt="MLRIT green campus — wide view of tree-lined grounds and buildings"
+              <ImageReveal src={data.campusImage} alt={data.campusImageAlt}
                 className="absolute inset-0 w-full h-full" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6">
                 <span className="font-mono text-[0.62rem] text-white/80 tracking-widest uppercase bg-black/35 px-3 py-1.5 rounded-full backdrop-blur-sm">
-                  MLRIT Campus · Dundigal
+                  {data.campusImageCaption}
                 </span>
               </div>
             </motion.div>
@@ -228,7 +224,7 @@ function GreenCampusStory() {
       </div>
 
       <div className="mt-3 flex gap-1.5 overflow-hidden" style={{ height: 'clamp(100px, 14vw, 170px)' }}>
-        {IMGS.slice(1).map((src, i) => (
+        {data.campusGallery.map((src, i) => (
           <motion.div key={i} className="flex-1 min-w-0 overflow-hidden"
             initial={reduced ? {} : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.08 * i, ease: EASE }}>
@@ -243,39 +239,18 @@ function GreenCampusStory() {
 
 // ─── 2. PLACEMENTS ───────────────────────────────────────────────────────────
 
-const PLACEMENT_ROWS = [
-  { company: 'ServiceNow',  role: 'Software Engineer',    pkg: '₹33 LPA', count: 4  },
-  { company: 'EPAM Systems',role: 'Fullstack Developer',  pkg: '₹8 LPA',  count: 38 },
-  { company: 'TCS',         role: 'Systems Engineer',     pkg: '₹4 LPA',  count: 72 },
-  { company: 'Infosys',     role: 'Systems Engineer',     pkg: '₹4 LPA',  count: 65 },
-  { company: 'Capgemini',   role: 'Assoc. Consultant',    pkg: '₹4.5 LPA',count: 58 },
-];
-
-const LOGO_IMGS = [
-  '/placements/p1.jpg', '/placements/p3.jpg', '/placements/p5.jpg',
-  '/placements/p7.png', '/placements/p8.png', '/placements/p9.png',
-  '/placements/p10.png','/placements/p11.png','/placements/p12.png',
-  '/placements/p13.png','/placements/p14.png','/placements/p15.png',
-];
-
-function PlacementStory() {
+function PlacementStory({ data }: { data: Data }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const textY          = useSpring(useTransform(scrollYProgress, [0, 1], ['5%', '-5%']), SP);
   const overlayOpacity = useSpring(useTransform(scrollYProgress, [0, 0.5, 1], [0.5, 0.35, 0.55]), SP);
 
-  const STATS = [
-    { val: 81,  suffix: '%',   sub: 'Students placed annually' },
-    { val: 58,  suffix: ' LPA',sub: 'Highest package · Microsoft' },
-    { val: 200, suffix: '+',   sub: 'Campus recruiting partners' },
-  ];
-
   return (
     <section ref={ref} className="relative bg-foreground overflow-hidden" aria-label="Placements that secure futures">
       <div className="absolute inset-0 z-0">
         {!reduced && (
-          <LazyVideo src="/videos/placements.mp4" muted loop playsInline
+          <LazyVideo src={data.placementsVideo} muted loop playsInline
             className="w-full h-full object-cover" aria-hidden="true" />
         )}
         <motion.div className="absolute inset-0 bg-foreground"
@@ -291,29 +266,28 @@ function PlacementStory() {
           <div className="flex flex-col lg:flex-row-reverse gap-8 lg:gap-20 items-center">
 
             <div className="lg:w-[50%] shrink-0">
-              <Reveal><SectionLabel n="02" label="Placements" dark /></Reveal>
+              <Reveal><SectionLabel n="02" label={data.placementsLabel} dark /></Reveal>
               <Reveal delay={0.07}>
                 <h2 className="mt-4 font-sans font-black tracking-tighter-2 text-[clamp(2.6rem,5.5vw,4.6rem)] leading-[0.92] text-white">
-                  Futures that <span className="font-display italic font-medium text-primary">begin here.</span>
+                  {data.placementsTitle} <span className="font-display italic font-medium text-primary">{data.placementsTitleItalic}</span>
                 </h2>
               </Reveal>
               <Reveal delay={0.14}>
                 <p className="mt-4 md:mt-6 text-white/60 text-[0.97rem] leading-relaxed max-w-[42ch]">
-                  21 years of consistent placement success. Highest package: ₹58 LPA from Microsoft.
-                  200+ companies visit campus each year.
+                  {data.placementsText}
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
-                <div className="mt-5 md:mt-8"><ArrowLink href="/placements/overview" dark>Discover Placements</ArrowLink></div>
+                <div className="mt-5 md:mt-8"><ArrowLink href={data.placementsButtonLink} dark>{data.placementsButton}</ArrowLink></div>
               </Reveal>
               <StaggerGroup className="mt-6 md:mt-10 grid grid-cols-3 gap-3" delayChildren={0.3} stagger={0.1}>
-                {STATS.map((s) => (
-                  <StaggerItem key={s.sub}>
+                {data.placementsStats.map((s, i) => (
+                  <StaggerItem key={i}>
                     <div className="bg-white/[0.07] border border-white/10 rounded-2xl p-4 text-center">
                       <div className="font-sans font-black tracking-tighter-2 text-[1.35rem] leading-none text-primary">
-                        <Counter to={s.val} suffix={s.suffix} />
+                        <Counter to={s.number} suffix={s.suffix} />
                       </div>
-                      <div className="mt-2 font-mono text-[0.58rem] tracking-wide text-white/40 leading-tight">{s.sub}</div>
+                      <div className="mt-2 font-mono text-[0.58rem] tracking-wide text-white/40 leading-tight">{s.label}</div>
                     </div>
                   </StaggerItem>
                 ))}
@@ -322,10 +296,10 @@ function PlacementStory() {
 
             <Reveal preset="right" delay={0.1} className="flex-1 w-full">
               <div className="rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-sm p-5 md:p-10">
-                <p className="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-white/35 mb-6">2025–26 Batch</p>
+                <p className="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-white/35 mb-6">{data.placementsTableTitle}</p>
                 <div className="space-y-3 md:space-y-5">
-                  {PLACEMENT_ROWS.map((r, i) => (
-                    <motion.div key={r.company}
+                  {data.placementsRows.map((r, i) => (
+                    <motion.div key={i}
                       className="flex items-center justify-between gap-4 py-3 border-b border-white/[0.08] last:border-0"
                       initial={reduced ? {} : { opacity: 0, x: -16 }}
                       whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
@@ -335,8 +309,8 @@ function PlacementStory() {
                         <div className="font-mono text-[0.6rem] text-white/40 tracking-wide mt-0.5">{r.role}</div>
                       </div>
                       <div className="text-right shrink-0">
-                        <div className="font-sans font-black text-primary text-[0.95rem]">{r.pkg}</div>
-                        <div className="font-mono text-[0.58rem] text-white/35">{r.count} offers</div>
+                        <div className="font-sans font-black text-primary text-[0.95rem]">{r.packageAmount}</div>
+                        <div className="font-mono text-[0.58rem] text-white/35">{r.offers}</div>
                       </div>
                     </motion.div>
                   ))}
@@ -348,10 +322,10 @@ function PlacementStory() {
           <Reveal delay={0.15}>
             <div className="mt-8 md:mt-14 pt-6 md:pt-10 border-t border-white/10">
               <p className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-white/25 mb-6 text-center">
-                Companies that hire from MLRIT
+                {data.placementsLogosTitle}
               </p>
               <StaggerGroup className="flex flex-wrap gap-3 justify-center" stagger={0.04} delayChildren={0.05}>
-                {LOGO_IMGS.map((src, i) => (
+                {data.placementsLogos.map((src, i) => (
                   <StaggerItem key={i}>
                     <div className="h-11 w-20 rounded-lg overflow-hidden bg-white/[0.06] border border-white/10 flex items-center justify-center p-2">
                       <img src={src} alt="" aria-hidden="true"
@@ -402,8 +376,8 @@ function PolicyCard({ color, eyebrow, title, icon, body, items, check, footer }:
       <div className="px-5 py-5 md:px-8 md:py-7 flex-1 flex flex-col">
         <p className="text-muted text-[0.93rem] leading-relaxed">{body}</p>
         <StaggerGroup className="mt-5 space-y-3" stagger={0.07} delayChildren={0.1}>
-          {items.map((item) => (
-            <StaggerItem key={item}>
+          {items.map((item, i) => (
+            <StaggerItem key={i}>
               <div className="flex items-start gap-3 text-[0.87rem] text-foreground">{check}{item}</div>
             </StaggerItem>
           ))}
@@ -414,7 +388,20 @@ function PolicyCard({ color, eyebrow, title, icon, body, items, check, footer }:
   );
 }
 
-function StudentSafetyStory() {
+const SAFETY_STYLES = [
+  {
+    color: 'bg-secondary',
+    check: CHECK_GREEN,
+    icon: <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 2L13.5 8H20L14.5 12L16.5 18L11 14.5L5.5 18L7.5 12L2 8H8.5L11 2Z" fill="white"/></svg>,
+  },
+  {
+    color: 'bg-primary',
+    check: CHECK_ORANGE,
+    icon: <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="8" r="4" stroke="white" strokeWidth="1.8"/><path d="M5 19c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="white" strokeWidth="1.8" strokeLinecap="round"/></svg>,
+  },
+];
+
+function StudentSafetyStory({ data }: { data: Data }) {
   return (
     <section className="relative bg-[#f1f8f4] overflow-hidden py-6 md:py-14" aria-label="Student safety and support">
       <div aria-hidden="true"
@@ -422,94 +409,59 @@ function StudentSafetyStory() {
         style={{ fontSize: 'clamp(110px, 26vw, 320px)', lineHeight: 0.82, zIndex: 0 }}>03</div>
 
       <div className="relative z-10 w-full px-4 md:px-10 lg:px-12">
-        <Reveal><SectionLabel n="03" label="Student Safety &amp; Support" /></Reveal>
+        <Reveal><SectionLabel n="03" label={data.safetyLabel} /></Reveal>
         <Reveal delay={0.07}>
           <h2 className="mt-4 font-sans font-black tracking-tighter-2 text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.95] text-foreground max-w-[16ch]">
-            A campus where every student{' '}
-            <span className="font-display italic font-medium text-secondary">belongs safely.</span>
+            {data.safetyTitle}{' '}
+            <span className="font-display italic font-medium text-secondary">{data.safetyTitleItalic}</span>
           </h2>
         </Reveal>
 
         <div className="mt-8 md:mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-8">
-          <Reveal delay={0.1} preset="scale">
-            <PolicyCard
-              color="bg-secondary"
-              eyebrow="Zero Tolerance Policy"
-              title="Anti-Ragging Commitment"
-              icon={<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 2L13.5 8H20L14.5 12L16.5 18L11 14.5L5.5 18L7.5 12L2 8H8.5L11 2Z" fill="white"/></svg>}
-              body="MLRIT enforces a strict zero-tolerance stance against ragging in any form — physical, verbal, psychological, or online. All students sign an anti-ragging undertaking at admission, and a 24×7 helpline operates year-round."
-              items={[
-                'Anti-ragging undertaking mandatory at admission',
-                'Parent and guardian declaration required',
-                '24×7 anti-ragging helpline operational',
-                'Immediate suspension and criminal prosecution for violations',
-                'National helpline: 1800-180-5522',
-              ]}
-              check={CHECK_GREEN}
-              footer={<ArrowLink href="/admissions/policies">Read Our Anti-Ragging Policy</ArrowLink>}
-            />
-          </Reveal>
-
-          <Reveal delay={0.18} preset="scale">
-            <PolicyCard
-              color="bg-primary"
-              eyebrow="Inclusive Campus"
-              title="Women Grievance Cell"
-              icon={<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="8" r="4" stroke="white" strokeWidth="1.8"/><path d="M5 19c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="white" strokeWidth="1.8" strokeLinecap="round"/></svg>}
-              body="The Women Grievance Cell provides a safe, confidential channel for addressing gender-related concerns, supported by the Women Empowerment Cell and an Internal Complaints Committee for POSH-compliant redressal."
-              items={[
-                'Confidential grievance filing available',
-                'Internal Complaints Committee (ICC) constituted',
-                'POSH Act compliant process',
-                'Women Empowerment Cell provides mentoring and support',
-                'Grievance email: grievance@mlrit.ac.in',
-              ]}
-              check={CHECK_ORANGE}
-              footer={
-                <div className="flex flex-wrap gap-6">
-                  <ArrowLink href="/admissions/policies">Visit Grievance Cell</ArrowLink>
-                  <a href="https://mlrit.edugrievance.com/" target="_blank" rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-[0.85rem] font-bold font-sans tracking-wide border-b border-border hover:border-primary text-foreground hover:text-primary pb-0.5 transition-colors duration-200">
-                    Grievance Portal<ArrowSVG />
-                  </a>
-                </div>
-              }
-            />
-          </Reveal>
+          {data.safetyCards.map((card, i) => {
+            const links = card.links.filter((l) => l.link).map((l, j) => <ArrowLink key={j} href={l.link}>{l.label}</ArrowLink>);
+            return (
+              <Reveal key={i} delay={0.1 + i * 0.08} preset="scale">
+                <PolicyCard
+                  {...SAFETY_STYLES[i % SAFETY_STYLES.length]}
+                  eyebrow={card.eyebrow}
+                  title={card.title}
+                  body={card.body}
+                  items={card.points}
+                  footer={links.length > 1 ? <div className="flex flex-wrap gap-6">{links}</div> : links}
+                />
+              </Reveal>
+            );
+          })}
         </div>
 
         <Reveal delay={0.25} preset="up">
           <div className="mt-6 md:mt-10 bg-white rounded-3xl border border-border shadow-card-soft overflow-hidden">
             <div className="flex flex-col lg:flex-row items-stretch">
               <div className="lg:w-[280px] xl:w-[320px] shrink-0 bg-[#1a1a2e] flex items-center justify-center p-6">
-                <img src="/images/anti-ragging-poster.jpg"
-                  alt="MLRIT official Anti-Ragging poster — zero tolerance commitment"
+                <img src={data.posterImage}
+                  alt={data.posterImageAlt}
                   className="w-full rounded-xl shadow-card-strong object-contain"
                   loading="lazy" style={{ maxHeight: '400px' }} />
               </div>
               <div className="flex-1 p-5 md:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
-                  <p className="font-mono text-[0.65rem] tracking-[0.22em] uppercase text-secondary font-bold mb-3">Official Institutional Poster</p>
-                  <h3 className="font-sans font-black tracking-tighter-2 text-[1.5rem] leading-tight text-foreground">Anti-Ragging Act</h3>
+                  <p className="font-mono text-[0.65rem] tracking-[0.22em] uppercase text-secondary font-bold mb-3">{data.posterLabel}</p>
+                  <h3 className="font-sans font-black tracking-tighter-2 text-[1.5rem] leading-tight text-foreground">{data.posterTitle}</h3>
                   <p className="mt-4 text-muted text-[0.93rem] leading-relaxed max-w-[50ch]">
-                    Displayed at all MLRIT campus entry points and notice boards. Ragging in any
-                    form is a criminal offence under UGC Regulations (2009). MLRIT enforces zero tolerance.
+                    {data.posterText}
                   </p>
                   <StaggerGroup className="mt-4 md:mt-6 flex flex-col sm:flex-row gap-4 md:gap-6" stagger={0.08} delayChildren={0.1}>
-                    {[
-                      { label: 'National Helpline', val: '1800-180-5522' },
-                      { label: 'MLRIT Helpline',    val: '+91 40 2398 8101' },
-                      { label: 'Policy Reference',  val: 'UGC 2009' },
-                    ].map((h) => (
-                      <StaggerItem key={h.label}>
+                    {data.posterFacts.map((h, i) => (
+                      <StaggerItem key={i}>
                         <div className="font-mono text-[0.6rem] tracking-widest uppercase text-muted mb-1">{h.label}</div>
-                        <div className="font-sans font-black text-[1rem] tracking-tighter-2 text-foreground">{h.val}</div>
+                        <div className="font-sans font-black text-[1rem] tracking-tighter-2 text-foreground">{h.value}</div>
                       </StaggerItem>
                     ))}
                   </StaggerGroup>
                 </div>
                 <div className="mt-5 md:mt-8 pt-5 md:pt-7 border-t border-border">
-                  <ArrowLink href="/admissions/policies">Read the Full Anti-Ragging Policy</ArrowLink>
+                  <ArrowLink href={data.posterButtonLink}>{data.posterButton}</ArrowLink>
                 </div>
               </div>
             </div>
@@ -522,31 +474,18 @@ function StudentSafetyStory() {
 
 // ─── 4. INNOVATION & RESEARCH ────────────────────────────────────────────────
 
-const STI_IMGS = [
-  '/images/facilities/campus/sti-hub-1.jpg',
-  '/images/facilities/campus/sti-hub-2.jpg',
-  '/images/facilities/campus/sti-hub-3.jpg',
-  '/images/facilities/campus/sti-hub-4.jpg',
-];
-
-function InnovationResearchStory() {
+function InnovationResearchStory({ data }: { data: Data }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const imgY = useSpring(useTransform(scrollYProgress, [0, 1], ['-7%', '7%']), SP);
   const bgY  = useSpring(useTransform(scrollYProgress, [0, 1], ['0%', '-4%']), SP);
 
-  const STATS = [
-    { val: 42, suffix: '+', sub: 'Patents filed' },
-    { val: 3,  suffix: '',  sub: 'JNTUH research centres' },
-    { val: 25, suffix: '+', sub: 'Doctoral faculty' },
-  ];
-
   return (
     <section ref={ref} className="relative bg-[#0c0c0e] overflow-hidden py-6 md:py-14" aria-label="Innovation and research">
       <motion.div className="absolute inset-0 opacity-[0.10]" style={{ y: reduced ? 0 : bgY }} aria-hidden="true">
         <div className="grid grid-cols-4 h-full">
-          {STI_IMGS.map((src, i) => (
+          {[data.innovationImage, ...data.innovationGallery].map((src, i) => (
             <div key={i} className="overflow-hidden">
               <img src={src} alt="" className="w-full h-full object-cover" loading="lazy" />
             </div>
@@ -563,18 +502,18 @@ function InnovationResearchStory() {
           <div className="flex-1">
             <motion.div className="relative rounded-3xl overflow-hidden shadow-card-strong"
               style={{ height: 'clamp(220px, 40vw, 500px)', y: reduced ? 0 : imgY }}>
-              <ImageReveal src={STI_IMGS[0]}
-                alt="Student Technology and Innovation Hub at MLRIT — co-working and prototyping space"
+              <ImageReveal src={data.innovationImage}
+                alt={data.innovationImageAlt}
                 className="absolute inset-0 w-full h-full" delay={0.1} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">
                 <span className="font-mono text-[0.6rem] text-white/80 tracking-widest uppercase bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-sm">
-                  STI Hub — Atal Innovation Mission supported
+                  {data.innovationImageCaption}
                 </span>
               </div>
             </motion.div>
             <StaggerGroup className="mt-3 grid grid-cols-3 gap-3" stagger={0.08} delayChildren={0.15}>
-              {STI_IMGS.slice(1).map((src, i) => (
+              {data.innovationGallery.map((src, i) => (
                 <StaggerItem key={i}>
                   <div className="rounded-2xl overflow-hidden" style={{ height: 'clamp(80px, 9vw, 115px)' }}>
                     <img src={src} alt="" aria-hidden="true"
@@ -586,35 +525,33 @@ function InnovationResearchStory() {
           </div>
 
           <div className="lg:w-[44%] shrink-0">
-            <Reveal><SectionLabel n="04" label="Innovation &amp; Research" dark /></Reveal>
+            <Reveal><SectionLabel n="04" label={data.innovationLabel} dark /></Reveal>
             <Reveal delay={0.07}>
               <h2 className="mt-4 font-sans font-black tracking-tighter-2 text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.93] text-white">
-                Ideas don&apos;t wait.{' '}
-                <span className="font-display italic font-medium text-primary">Neither do we.</span>
+                {data.innovationTitle}{' '}
+                <span className="font-display italic font-medium text-primary">{data.innovationTitleItalic}</span>
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
               <p className="mt-4 md:mt-6 text-white/55 text-[0.97rem] leading-relaxed max-w-[42ch]">
-                The Student Technology and Innovation Hub — supported by AIM (Atal Innovation Mission)
-                — provides co-working space, prototyping labs, and mentorship to turn ideas into products.
+                {data.innovationText}
               </p>
             </Reveal>
             <StaggerGroup className="mt-5 md:mt-8 flex flex-wrap gap-3" delayChildren={0.25} stagger={0.09}>
-              {STATS.map((s) => (
-                <StaggerItem key={s.sub}>
+              {data.innovationStats.map((s, i) => (
+                <StaggerItem key={i}>
                   <div className="bg-white/[0.06] border border-white/10 rounded-2xl px-4 py-3 md:px-5 md:py-4">
                     <div className="font-sans font-black tracking-tighter-2 text-[1.4rem] leading-none text-primary">
-                      <Counter to={s.val} suffix={s.suffix} />
+                      <Counter to={s.number} suffix={s.suffix} />
                     </div>
-                    <div className="mt-1.5 font-mono text-[0.6rem] tracking-wide text-white/70 leading-tight">{s.sub}</div>
+                    <div className="mt-1.5 font-mono text-[0.6rem] tracking-wide text-white/70 leading-tight">{s.label}</div>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerGroup>
             <Reveal delay={0.32}>
               <div className="mt-6 md:mt-10 flex flex-wrap gap-4 md:gap-6">
-                <ArrowLink href="/research/centers" dark>Explore Research &amp; Innovation</ArrowLink>
-                <ArrowLink href="/student-life/facilities" dark>Visit the STI Hub</ArrowLink>
+                {data.innovationLinks.map((l, i) => <ArrowLink key={i} href={l.link} dark>{l.label}</ArrowLink>)}
               </div>
             </Reveal>
           </div>
@@ -626,21 +563,14 @@ function InnovationResearchStory() {
 
 // ─── 5. FACILITIES ───────────────────────────────────────────────────────────
 
-const FACILITY_ITEMS = [
-  { img: '/images/facilities/campus/library-wide-1.jpg',   label: 'Marri Balreddy Library', sub: '50,000+ volumes' },
-  { img: '/images/facilities/campus/cafeteria-2.jpg',      label: 'Campus Cafeteria',        sub: 'Multi-cuisine · 8AM–8PM' },
-  { img: '/images/facilities/campus/hospital-1.jpg',       label: 'On-Campus Hospital',      sub: '24/7 medical care' },
-  { img: '/images/facilities/campus/sti-hub-2.jpg',        label: 'STI Hub',                 sub: 'Innovation & startups' },
-  { img: '/images/facilities/campus/library-stacks-1.jpg', label: 'Reading Stacks',          sub: 'IEEE & Springer access' },
-  { img: '/images/facilities/campus/cafeteria-4.jpg',      label: 'Dining Hall',             sub: 'Open-air seating' },
-];
-
-function FacilitiesStory() {
+function FacilitiesStory({ data }: { data: Data }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const col1Y = useSpring(useTransform(scrollYProgress, [0, 1], ['-6%', '6%']), SP);
   const col2Y = useSpring(useTransform(scrollYProgress, [0, 1], ['6%', '-6%']), SP);
+
+  const half = Math.ceil(data.facilitiesCards.length / 2);
 
   return (
     <section ref={ref} className="relative bg-[#faf7f0] overflow-hidden py-6 md:py-14" aria-label="Facilities and amenities">
@@ -651,25 +581,24 @@ function FacilitiesStory() {
       <div className="relative z-10 w-full px-4 md:px-10 lg:px-12">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-20 items-start">
           <div className="lg:w-[36%] shrink-0 lg:sticky lg:top-32">
-            <Reveal><SectionLabel n="05" label="Facilities &amp; Amenities" /></Reveal>
+            <Reveal><SectionLabel n="05" label={data.facilitiesLabel} /></Reveal>
             <Reveal delay={0.07}>
               <h2 className="mt-4 font-sans font-black tracking-tighter-2 text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.95] text-foreground">
-                Everything you need,{' '}
-                <span className="font-display italic font-medium text-secondary">within walking distance.</span>
+                {data.facilitiesTitle}{' '}
+                <span className="font-display italic font-medium text-secondary">{data.facilitiesTitleItalic}</span>
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
               <p className="mt-4 md:mt-6 text-muted text-[0.97rem] leading-relaxed max-w-[40ch]">
-                Library, cafeteria, on-campus hospital, sports complex, ATM, and stationery store
-                — a solar-powered campus designed so students focus on learning, not logistics.
+                {data.facilitiesText}
               </p>
             </Reveal>
             <Reveal delay={0.2}>
-              <div className="mt-5 md:mt-8"><ArrowLink href="/student-life/facilities">View Facilities &amp; Amenities</ArrowLink></div>
+              <div className="mt-5 md:mt-8"><ArrowLink href={data.facilitiesButtonLink}>{data.facilitiesButton}</ArrowLink></div>
             </Reveal>
             <StaggerGroup className="mt-6 md:mt-10 space-y-2" stagger={0.06} delayChildren={0.25}>
-              {['Library & Digital Resources','Multi-cuisine Cafeteria','24/7 On-campus Hospital','Sports Complex & Courts','Campus ATM & Banking','Stationery & Supply Store'].map((f) => (
-                <StaggerItem key={f}>
+              {data.facilitiesPoints.map((f, i) => (
+                <StaggerItem key={i}>
                   <div className="flex items-center gap-3 text-[0.88rem] text-foreground">
                     <div className="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />{f}
                   </div>
@@ -680,13 +609,13 @@ function FacilitiesStory() {
 
           <div className="flex-1 min-w-0 w-full grid grid-cols-2 gap-3 md:gap-4">
             <motion.div className="flex flex-col gap-3 md:gap-4" style={{ y: reduced ? 0 : col1Y }}>
-              {FACILITY_ITEMS.slice(0, 3).map((item, i) => (
-                <MosaicCell key={item.label} {...item} delay={0.08 * i} />
+              {data.facilitiesCards.slice(0, half).map((item, i) => (
+                <MosaicCell key={i} {...item} delay={0.08 * i} />
               ))}
             </motion.div>
             <motion.div className="flex flex-col gap-3 md:gap-4 mt-10" style={{ y: reduced ? 0 : col2Y }}>
-              {FACILITY_ITEMS.slice(3).map((item, i) => (
-                <MosaicCell key={item.label} {...item} delay={0.12 + 0.08 * i} />
+              {data.facilitiesCards.slice(half).map((item, i) => (
+                <MosaicCell key={i} {...item} delay={0.12 + 0.08 * i} />
               ))}
             </motion.div>
           </div>
@@ -698,24 +627,7 @@ function FacilitiesStory() {
 
 // ─── 6. STUDENT CLUBS ────────────────────────────────────────────────────────
 
-const CLUB_PHOTOS = [
-  { src: '/images/students/classroom-chat.png',  alt: 'Students chatting between classes at MLRIT' },
-  { src: '/images/students/club-event.png',      alt: 'Students at a club event handshake' },
-  { src: '/images/students/campus-steps.png',    alt: 'Students gathered on campus steps' },
-  { src: '/images/students/students-laughing.png', alt: 'Students laughing together in class' },
-  { src: '/images/campus/canteen-friends.png',   alt: 'Friends at the MLRIT canteen' },
-  { src: '/images/students/campus-group.png',    alt: 'Group of MLRIT students on campus' },
-];
-
-const CLUBS = [
-  'SCOPE','APEX Club','CIE','EWB-IUCEE-IEEE','AWS Student Builder Group',
-  'Robotics Club','CSE–DS Society','AIM — Aspiring Intellectual Minds','CODE Club',
-  'Mechanical Engineering Society','EEE Department Society','ECE Department Society',
-  'Aeronautical Engineering Society','CAME Club','Club Literati','NSS Unit',
-  'CSI Student Chapter',
-];
-
-function StudentCommunitiesStory() {
+function StudentCommunitiesStory({ data }: { data: Data }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
@@ -723,10 +635,10 @@ function StudentCommunitiesStory() {
   const col2Y = useSpring(useTransform(scrollYProgress, [0, 1], ['5%', '-5%']), SP);
   const col3Y = useSpring(useTransform(scrollYProgress, [0, 1], ['-3%', '3%']), SP);
 
-  const colDefs: { indices: [number, number]; y: typeof col1Y; mt: string; heights: [string, string] }[] = [
-    { indices: [0, 3], y: col1Y, mt: '',    heights: ['clamp(160px,18vw,240px)', 'clamp(110px,12vw,160px)'] },
-    { indices: [1, 4], y: col2Y, mt: 'mt-8',heights: ['clamp(110px,12vw,160px)', 'clamp(160px,18vw,240px)'] },
-    { indices: [2, 5], y: col3Y, mt: 'mt-4',heights: ['clamp(130px,15vw,200px)', 'clamp(130px,15vw,200px)'] },
+  const columns = [
+    { y: col1Y, mt: '',     heights: ['clamp(160px,18vw,240px)', 'clamp(110px,12vw,160px)'] },
+    { y: col2Y, mt: 'mt-8', heights: ['clamp(110px,12vw,160px)', 'clamp(160px,18vw,240px)'] },
+    { y: col3Y, mt: 'mt-4', heights: ['clamp(130px,15vw,200px)', 'clamp(130px,15vw,200px)'] },
   ];
 
   return (
@@ -739,51 +651,50 @@ function StudentCommunitiesStory() {
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-20 items-start">
 
           <div className="lg:w-[40%] shrink-0 lg:sticky lg:top-32">
-            <Reveal><SectionLabel n="06" label="Clubs &amp; Communities" dark /></Reveal>
+            <Reveal><SectionLabel n="06" label={data.clubsLabel} dark /></Reveal>
             <Reveal delay={0.07}>
               <h2 className="mt-4 font-sans font-black tracking-tighter-2 text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.93] text-white">
-                17 clubs. <span className="font-display italic font-medium text-primary">One community.</span>
+                {data.clubsTitle} <span className="font-display italic font-medium text-primary">{data.clubsTitleItalic}</span>
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
               <p className="mt-4 md:mt-6 text-white/55 text-[0.97rem] leading-relaxed max-w-[40ch]">
-                Technical clubs, cultural societies, NSS, NCC, and inter-collegiate competitions —
-                every student finds their people here.
+                {data.clubsText}
               </p>
             </Reveal>
             <StaggerGroup className="mt-5 md:mt-8 flex gap-4" stagger={0.1} delayChildren={0.2}>
-              {[{ val: 17, suffix: '', sub: 'Student clubs' }, { val: 5000, suffix: '+', sub: 'Members' }].map((s) => (
-                <StaggerItem key={s.sub}>
+              {data.clubsStats.map((s, i) => (
+                <StaggerItem key={i}>
                   <div className="bg-white/[0.07] border border-white/10 rounded-2xl px-4 py-3 md:px-5 md:py-4">
                     <div className="font-sans font-black tracking-tighter-2 text-[1.8rem] leading-none text-primary">
-                      <Counter to={s.val} suffix={s.suffix} />
+                      <Counter to={s.number} suffix={s.suffix} />
                     </div>
-                    <div className="mt-1.5 font-mono text-[0.6rem] tracking-wide text-white/40">{s.sub}</div>
+                    <div className="mt-1.5 font-mono text-[0.6rem] tracking-wide text-white/40">{s.label}</div>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerGroup>
             <Reveal delay={0.25}>
               <div className="mt-5 md:mt-8">
-                <p className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-white/30 mb-4">Active clubs &amp; societies</p>
+                <p className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-white/30 mb-4">{data.clubsListTitle}</p>
                 <div className="flex flex-wrap gap-2">
-                  {CLUBS.map((c) => (
-                    <span key={c} className="px-3 py-1.5 rounded-full bg-white/[0.07] border border-white/10 text-white/65 font-mono text-[0.65rem] tracking-wide">{c}</span>
+                  {data.clubsList.map((c, i) => (
+                    <span key={i} className="px-3 py-1.5 rounded-full bg-white/[0.07] border border-white/10 text-white/65 font-mono text-[0.65rem] tracking-wide">{c}</span>
                   ))}
                 </div>
               </div>
             </Reveal>
             <Reveal delay={0.32}>
-              <div className="mt-6 md:mt-10"><ArrowLink href="/campus/clubs" dark>Explore Clubs &amp; Societies</ArrowLink></div>
+              <div className="mt-6 md:mt-10"><ArrowLink href={data.clubsButtonLink} dark>{data.clubsButton}</ArrowLink></div>
             </Reveal>
           </div>
 
           <div className="flex-1 min-w-0 grid grid-cols-3 gap-2.5">
-            {colDefs.map(({ indices, y, mt, heights }) => (
-              <motion.div key={indices[0]} className={`flex flex-col gap-2.5 ${mt}`} style={{ y: reduced ? 0 : y }}>
-                {indices.map((pi, hi) => (
-                  <div key={pi} className="relative rounded-2xl overflow-hidden" style={{ height: heights[hi] }}>
-                    <img src={CLUB_PHOTOS[pi].src} alt={CLUB_PHOTOS[pi].alt}
+            {columns.map(({ y, mt, heights }, col) => (
+              <motion.div key={col} className={`flex flex-col gap-2.5 ${mt}`} style={{ y: reduced ? 0 : y }}>
+                {data.clubsPhotos.filter((p, i) => p.image && i % columns.length === col).map((p, i) => (
+                  <div key={i} className="relative rounded-2xl overflow-hidden" style={{ height: heights[i % heights.length] }}>
+                    <img src={p.image} alt={p.description}
                       className="w-full h-full object-cover" loading="lazy" />
                   </div>
                 ))}
@@ -798,36 +709,29 @@ function StudentCommunitiesStory() {
 
 // ─── 7. CLOSING ──────────────────────────────────────────────────────────────
 
-const CTA_LINKS = [
-  { href: 'https://qr-mlr.vercel.app', label: 'Apply Now',          external: true,  primary: true  },
-  { href: '/admissions',               label: 'Admissions Overview', external: false, primary: false },
-  { href: '/departments/ug',           label: 'Explore Programmes',  external: false, primary: false },
-];
-
-function WhyMLRITClosing() {
+function WhyMLRITClosing({ data }: { data: Data }) {
   return (
     <section className="relative bg-green-hero py-14 md:py-32 overflow-hidden" aria-label="Admissions invitation">
       <div className="relative z-10 max-w-[800px] mx-auto px-4 md:px-12 text-center">
         <Reveal>
           <p className="font-mono text-[0.68rem] tracking-[0.22em] uppercase text-white/50 font-bold mb-6">
-            Admissions Open
+            {data.closingLabel}
           </p>
           <p className="font-sans font-black tracking-tighter-2 text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.05] text-white max-w-[18ch] mx-auto">
-            Your four years start{' '}
-            <span className="font-display italic font-medium" style={{ color: '#f5c842' }}>here.</span>
+            {data.closingTitle}{' '}
+            <span className="font-display italic font-medium" style={{ color: '#f5c842' }}>{data.closingTitleItalic}</span>
           </p>
           <p className="mt-6 text-white/60 text-[1rem] max-w-[46ch] mx-auto leading-relaxed">
-            A campus that places 81% of its graduates, keeps them safe, and gives them
-            space to grow — in every direction.
+            {data.closingText}
           </p>
           <StaggerGroup className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8" stagger={0.1} delayChildren={0.15}>
-            {CTA_LINKS.map(({ href, label, external, primary }, i) => (
-              <StaggerItem key={href}>
+            {data.closingLinks.map(({ link: href, label }, i) => (
+              <StaggerItem key={i}>
                 {i > 0 && <span className="text-white/25 hidden sm:block" aria-hidden="true">·</span>}
-                {external ? (
+                {isExternal(href) ? (
                   <a href={href} target="_blank" rel="noopener noreferrer"
                     className="group inline-flex items-center gap-2.5 text-[1rem] font-black font-sans text-white tracking-wide">
-                    <span className={`border-b-2 pb-0.5 transition-colors ${primary ? 'border-white/45 group-hover:border-white' : 'border-white/20 group-hover:border-white/55'}`}>{label}</span>
+                    <span className={`border-b-2 pb-0.5 transition-colors ${i === 0 ? 'border-white/45 group-hover:border-white' : 'border-white/20 group-hover:border-white/55'}`}>{label}</span>
                     <ArrowSVG size={18} />
                   </a>
                 ) : (
@@ -848,16 +752,16 @@ function WhyMLRITClosing() {
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
 
-export default function WhyMLRITSections() {
+export default function WhyMLRITSections({ data }: { data: Data }) {
   return (
     <main id="why-mlrit-content">
-      <GreenCampusStory />
-      <PlacementStory />
-      <StudentSafetyStory />
-      <InnovationResearchStory />
-      <FacilitiesStory />
-      <StudentCommunitiesStory />
-      <WhyMLRITClosing />
+      <GreenCampusStory data={data} />
+      <PlacementStory data={data} />
+      <StudentSafetyStory data={data} />
+      <InnovationResearchStory data={data} />
+      <FacilitiesStory data={data} />
+      <StudentCommunitiesStory data={data} />
+      <WhyMLRITClosing data={data} />
     </main>
   );
 }

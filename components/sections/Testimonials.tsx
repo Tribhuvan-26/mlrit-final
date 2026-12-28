@@ -1,9 +1,11 @@
 'use client';
 
 import { resolveAssetUrl } from '@/lib/cdn/url';
-import { asGalleryItems, asText } from '@/lib/content/sections';
+import { asGalleryItems, asText } from '@/lib/content/values';
+import type { HOME_TESTIMONIALS } from '@/lib/content/pages/site-data-home';
 import { sectionDomId, useMergedSection } from '@/lib/preview/context';
 import {
+  DEFAULT_TESTIMONIALS,
   TestimonialCarousel,
   type Testimonial,
 } from '@/components/ui/profile-card-testimonial-carousel';
@@ -13,6 +15,7 @@ const DEFAULT_HEADING_LEAD = 'What Our';
 const DEFAULT_HEADING_ACCENT = 'Graduates Say.';
 
 type TestimonialsProps = {
+  text: typeof HOME_TESTIMONIALS;
   eyebrow?: string;
   headingLead?: string;
   headingAccent?: string;
@@ -26,7 +29,7 @@ type TestimonialsProps = {
  * key is the clip itself, so `accept: 'video'` on the field.
  *
  * Returns undefined — not an empty array — when nothing is saved, so the
- * carousel keeps its own DEFAULT_TESTIMONIALS rather than rendering an empty
+ * section falls back to DEFAULT_TESTIMONIALS rather than rendering an empty
  * track. That is the same fallback contract every other section uses.
  */
 function peopleFrom(value: unknown): Testimonial[] | undefined {
@@ -45,7 +48,7 @@ function peopleFrom(value: unknown): Testimonial[] | undefined {
   return mapped.length > 0 ? mapped : undefined;
 }
 
-export default function Testimonials(props: TestimonialsProps) {
+export default function Testimonials({ text, ...props }: TestimonialsProps) {
   // Live-preview draft wins over the saved props; fallbacks below are unchanged.
   const { eyebrow, headingLead, headingAccent, people } = useMergedSection(
     'home/testimonials',
@@ -55,7 +58,16 @@ export default function Testimonials(props: TestimonialsProps) {
   const eyebrowText = eyebrow?.trim() || DEFAULT_EYEBROW;
   const headingLeadText = headingLead?.trim() || DEFAULT_HEADING_LEAD;
   const headingAccentText = headingAccent?.trim() || DEFAULT_HEADING_ACCENT;
-  const testimonials = peopleFrom(people);
+  const testimonials = (peopleFrom(people) ?? DEFAULT_TESTIMONIALS).map((person) => {
+    const links = text.socialLinks.find((l) => l.name === person.name);
+    return {
+      ...person,
+      linkedinUrl: links?.linkedin,
+      twitterUrl: links?.twitter,
+      youtubeUrl: links?.youtube,
+      githubUrl: links?.github,
+    };
+  });
 
   return (
     <div id={sectionDomId('home/testimonials')}>
@@ -75,7 +87,6 @@ export default function Testimonials(props: TestimonialsProps) {
           </h2>
         </div>
 
-        {/* Undefined leaves the carousel on its own bundled alumni. */}
         <TestimonialCarousel testimonials={testimonials} />
       </div>
     </section>

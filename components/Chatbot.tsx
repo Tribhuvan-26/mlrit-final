@@ -9,7 +9,11 @@ import {
   Maximize2, Minimize2, Navigation2, RefreshCw,
   WifiOff, ChevronDown
 } from 'lucide-react';
+import { isLink } from '@/lib/content/menu';
+import type { SITE_CHATBOT } from '@/lib/content/pages/site-data';
 import { cn } from '@/lib/utils';
+
+export type ChatbotText = typeof SITE_CHATBOT;
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -37,20 +41,6 @@ type ConnectionStatus = 'idle' | 'connecting' | 'online' | 'offline';
 const CHATBOT_URL =
   process.env.NEXT_PUBLIC_CHATBOT_URL ??
   (process.env.NODE_ENV === 'production' ? '/chatbot-api' : 'http://127.0.0.1:8001');
-
-const WELCOME_MESSAGE: Message = {
-  role: 'assistant',
-  content: "I'm **MLRIT Assistant**. How can I help you?",
-  timestamp: new Date(),
-};
-
-const FAQ_TOPICS = [
-  { label: 'How do I apply for admission?', query: 'How do I apply for admission?' },
-  { label: 'What are the eligibility criteria for admission?', query: 'What are the eligibility criteria for admission?' },
-  { label: 'Tell me about placements.', query: 'Tell me about placements.' },
-  { label: 'Tell me about academics.', query: 'Tell me about academics.' },
-  { label: 'What departments are available?', query: 'What departments are available?' },
-];
 
 // Department slugs that have a real /departments/[slug] page (matches WEBSITE_ROUTES in chatbot/config.py)
 const DEPARTMENT_SLUGS = [
@@ -92,21 +82,6 @@ function SmartLink({
   );
 }
 
-// Descriptive primary-button labels per canonical navigation target — keeps the
-// primary CTA text aligned with what the user actually asked for instead of a
-// generic "Go to <target>".
-const PRIMARY_ACTION_LABELS: Record<string, string> = {
-  admissions: 'Open Admissions',
-  placements: 'View Placements',
-  academics: 'View Academics',
-  examinations: 'View Examinations',
-  contact: 'Contact MLRIT',
-  research: 'View Research',
-  chronicles: 'View Chronicles',
-  faculty: 'View Faculty Profile',
-  departments: 'View Departments',
-};
-
 const TITLE_CASE_ACRONYMS = new Set(['naac', 'nirf', 'iqac', 'nba', 'mlrit', 'ug', 'pg']);
 
 function toTitleCase(target: string): string {
@@ -119,19 +94,19 @@ function toTitleCase(target: string): string {
 // Derives the primary CTA label from the response's navigation target/url —
 // a faculty-anchored department link ("#all-faculty") always reads as "View
 // Faculty Profile" even though its navigation_target is the department slug.
-function getPrimaryLabel(msg: Message): string {
+function getPrimaryLabel(msg: Message, text: ChatbotText): string {
   const target = msg.navigation_target?.toLowerCase();
   const url = msg.navigation_url ?? '';
-  if (url.includes('#all-faculty')) return 'View Faculty Profile';
-  if (target && DEPARTMENT_SLUGS.includes(target)) return 'View Department';
-  if (!target) return 'View Page';
-  if (PRIMARY_ACTION_LABELS[target]) return PRIMARY_ACTION_LABELS[target];
-  return `View ${toTitleCase(target)}`;
+  if (url.includes('#all-faculty')) return text.viewFaculty;
+  if (target && DEPARTMENT_SLUGS.includes(target)) return text.viewDepartment;
+  if (!target) return text.viewPage;
+  const button = text.pageButtons.find((b) => b.topic.toLowerCase() === target)?.label;
+  if (button) return button;
+  return `${text.viewPrefix} ${toTitleCase(target)}`;
 }
 
-// Derives contextual quick-action links from an assistant reply, using only real,
-// existing site routes. Returns [] when nothing relevant applies.
-function getSmartActions(msg: Message, brochureUrl: string = DEFAULT_BROCHURE): SmartAction[] {
+// Derives contextual quick-action links from an assistant reply. Returns [] when nothing relevant applies.
+function getSmartActions(msg: Message, labels: ChatbotText, brochureUrl: string = DEFAULT_BROCHURE): SmartAction[] {
   if (msg.role !== 'assistant' || msg.isError) return [];
 
   // Multi-entity responses (faculty lists, HOD lists, etc.) make each entity
@@ -141,6 +116,10 @@ function getSmartActions(msg: Message, brochureUrl: string = DEFAULT_BROCHURE): 
   const target = msg.navigation_target?.toLowerCase();
   const text = msg.content.toLowerCase();
   let actions: SmartAction[] = [];
+  const linksFor = (topic: string): SmartAction[] =>
+    labels.quickLinks
+      .filter((l) => l.topic.toLowerCase() === topic && l.label && (!l.href || isLink(l.href)))
+      .map((l) => ({ label: l.label, href: l.href || brochureUrl }));
 
   if (target && DEPARTMENT_SLUGS.includes(target) && msg.navigation_url) {
     // Strip any anchor so both branches build clean hrefs off the bare department page.
@@ -148,44 +127,25 @@ function getSmartActions(msg: Message, brochureUrl: string = DEFAULT_BROCHURE): 
     const isFacultyPrimary = msg.navigation_url.includes('#all-faculty');
     actions = isFacultyPrimary
       ? [
-          { label: 'View Department', href: baseUrl },
-          { label: 'Laboratories', href: `${baseUrl}#labs` },
+          { label: labels.viewDepartment, href: baseUrl },
+          { label: labels.labsLabel, href: `${baseUrl}#labs` },
         ]
       : [
-          { label: 'Faculty', href: `${baseUrl}#all-faculty` },
-          { label: 'Laboratories', href: `${baseUrl}#labs` },
+          { label: labels.facultyLabel, href: `${baseUrl}#all-faculty` },
+          { label: labels.labsLabel, href: `${baseUrl}#labs` },
         ];
   } else if (target === 'departments') {
-    actions = [
-      { label: 'Undergraduate Departments', href: '/departments/ug' },
-      { label: 'Postgraduate Departments', href: '/departments/pg' },
-    ];
+    actions = linksFor('departments');
   } else if (target === 'location') {
-    actions = [
-      {
-        label: '🗺️ View on Google Maps',
-        href: 'https://maps.app.goo.gl/UJSbCCDzhnMJ82Vd8',
-      },
-      { label: 'Contact MLRIT', href: '/contact' },
-    ];
+    actions = linksFor('location');
   } else if (target === 'admissions' || /\badmissions?\b/.test(text)) {
-    actions = [
-      { label: 'Open Admissions', href: '/admissions' },
-      { label: 'Download Brochure', href: brochureUrl },
-      { label: 'Contact Admissions', href: '/admissions/support' },
-    ];
+    actions = linksFor('admissions');
   } else if (/\bacademics?\b|curriculum|regulations?/.test(text)) {
-    actions = [
-      { label: 'Academic Calendar', href: '/examinations#calendars' },
-      { label: 'Regulations', href: '/examinations/regulations' },
-    ];
+    actions = linksFor('academics');
   } else if (target === 'placements' || /\bplacements?\b/.test(text)) {
-    actions = [
-      { label: 'Placement Cell', href: '/placements/overview' },
-      { label: 'Placement Statistics', href: '/placements/statistics' },
-    ];
+    actions = linksFor('placements');
   } else if (target === 'chronicles' || /\bchronicles?\b/.test(text)) {
-    actions = [{ label: 'View Chronicles', href: '/chronicles' }];
+    actions = linksFor('chronicles');
   }
 
   // Never duplicate the primary navigation CTA already shown for this message.
@@ -427,7 +387,7 @@ function formatContent(content: string, entities?: EntityLink[]) {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUrl?: string }) {
+export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE, text }: { brochureUrl?: string; text: ChatbotText }) {
   // Plain in-memory state — the chatbot is mounted once in the root layout, so
   // ordinary client-side navigation (Smart Actions, entity links, any internal
   // <Link>) never unmounts it and the conversation naturally survives. A full
@@ -437,7 +397,9 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<Message[]>([WELCOME_MESSAGE]);
+  const [messages, setMessages] = useState<Message[]>(() => [
+    { role: 'assistant', content: text.greeting, timestamp: new Date() },
+  ]);
   const [isLoading, setIsLoading] = useState(false);
   const [status, setStatus] = useState<ConnectionStatus>('idle');
   const [unreadCount, setUnreadCount] = useState(0);
@@ -510,12 +472,12 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
 
   // ─── Send message ──────────────────────────────────────────────────────────
 
-  const sendMessage = async (text: string) => {
-    if (!text.trim() || isLoading) return;
+  const sendMessage = async (question: string) => {
+    if (!question.trim() || isLoading) return;
 
     const userMsg: Message = {
       role: 'user',
-      content: text,
+      content: question,
       timestamp: new Date(),
     };
 
@@ -528,7 +490,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
       const res = await fetch(`${CHATBOT_URL}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, session_id: sessionId }),
+        body: JSON.stringify({ message: question, session_id: sessionId }),
         signal: AbortSignal.timeout(60000),
       });
 
@@ -555,8 +517,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
         ...prev,
         {
           role: 'assistant',
-          content:
-            'MLRIT Assistant is currently unavailable. Please try again shortly.',
+          content: text.unavailable,
           timestamp: new Date(),
           isError: true,
         },
@@ -612,11 +573,11 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
             <div className="bg-green-700 px-4 py-3 flex items-center justify-between text-white flex-shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full bg-white border border-[#E5E7EB] flex items-center justify-center ring-2 ring-white/20 overflow-hidden p-1">
-                  <img src="/assets/mlrit-emblem.png" alt="MLRIT" className="w-full h-full object-contain" />
+                  <img src={text.emblem} alt="MLRIT" className="w-full h-full object-contain" />
                 </div>
                 <div>
-                  <div className="font-semibold text-sm leading-tight">MLRIT Assistant</div>
-                  <div className="text-[11px] text-white/75 leading-tight">Your Digital Campus Assistant</div>
+                  <div className="font-semibold text-sm leading-tight">{text.name}</div>
+                  <div className="text-[11px] text-white/75 leading-tight">{text.tagline}</div>
                 </div>
               </div>
               <div className="flex items-center gap-0.5">
@@ -643,7 +604,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
               className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-white relative scroll-smooth"
             >
               {messages.map((msg, idx) => {
-                const smartActions = idx === 0 ? [] : getSmartActions(msg, brochureUrl);
+                const smartActions = idx === 0 ? [] : getSmartActions(msg, text, brochureUrl);
                 return (
                 <div
                   key={idx}
@@ -672,13 +633,13 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
                     {/* Welcome FAQ topics */}
                     {idx === 0 && messages.length <= 1 && (
                       <div className="flex flex-wrap gap-2 mt-3">
-                        {FAQ_TOPICS.map((topic) => (
+                        {text.questions.map((question, i) => (
                           <button
-                            key={topic.label}
-                            onClick={() => handleSuggest(topic.query)}
+                            key={i}
+                            onClick={() => handleSuggest(question)}
                             className="text-[11.5px] leading-none bg-green-50 hover:bg-green-100 active:bg-green-200 active:scale-[0.97] border border-green-200 text-green-800 font-medium rounded-full px-3 py-1.5 transition-all duration-150"
                           >
-                            {topic.label}
+                            {question}
                           </button>
                         ))}
                       </div>
@@ -691,7 +652,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
                         href={msg.navigation_url}
                         className="mt-2.5 flex items-center justify-between gap-2 px-3 py-2 bg-green-50 rounded-xl text-green-800 font-semibold text-[11px] hover:bg-green-100 transition-colors border border-green-200"
                       >
-                        <span>→ {getPrimaryLabel(msg)}</span>
+                        <span>→ {getPrimaryLabel(msg, text)}</span>
                         <Navigation2 className="w-3 h-3 rotate-45" />
                       </SmartLink>
                     )}
@@ -699,9 +660,9 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
                     {/* Smart contextual actions */}
                     {smartActions.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2.5">
-                        {smartActions.map((action) => (
+                        {smartActions.map((action, i) => (
                           <SmartLink
-                            key={action.label}
+                            key={i}
                             href={action.href}
                             className="text-[11px] font-medium bg-white hover:bg-green-50 active:scale-[0.97] border border-green-200 text-green-800 rounded-full px-3 py-1.5 transition-all duration-150"
                           >
@@ -717,7 +678,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
                         onClick={handleRetry}
                         className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-red-600 hover:text-red-800 transition-colors"
                       >
-                        <RefreshCw className="w-3 h-3" /> Retry
+                        <RefreshCw className="w-3 h-3" /> {text.retryLabel}
                       </button>
                     )}
 
@@ -764,7 +725,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
                     onClick={() => scrollToBottom()}
                     className="sticky bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-green-700 text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-lg hover:bg-green-800 transition-colors"
                   >
-                    <ChevronDown className="w-3 h-3" /> New message
+                    <ChevronDown className="w-3 h-3" /> {text.newMessageLabel}
                   </motion.button>
                 )}
               </AnimatePresence>
@@ -779,7 +740,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
-                  placeholder="Ask about MLRIT…"
+                  placeholder={text.placeholder}
                   className="flex-1 bg-transparent border-none outline-none text-[0.86rem] text-foreground placeholder:text-muted/60"
                   disabled={isLoading}
                 />
@@ -801,7 +762,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
                 </button>
               </div>
               <p className="text-[9px] text-center mt-2 text-muted/50">
-                MLRIT Assistant may occasionally make mistakes · Press <kbd className="font-mono bg-border/60 rounded px-1">Ctrl+/</kbd> to toggle
+                {text.disclaimer} · {text.shortcutLead} <kbd className="font-mono bg-border/60 rounded px-1">Ctrl+/</kbd> {text.shortcutTail}
               </p>
             </div>
           </motion.div>
@@ -820,7 +781,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
             className="flex items-center gap-2 bg-green-700 text-white px-4 py-2.5 rounded-full shadow-lg hover:bg-green-800 transition-colors font-semibold text-[0.8rem]"
           >
             <Maximize2 className="w-3.5 h-3.5" />
-            MLRIT Assistant
+            {text.name}
             {unreadCount > 0 && (
               <span className="w-5 h-5 rounded-full bg-orange-500 text-white font-bold text-[9px] flex items-center justify-center">
                 {unreadCount}
@@ -842,7 +803,7 @@ export default function Chatbot({ brochureUrl = DEFAULT_BROCHURE }: { brochureUr
             : 'bg-green-700 text-white ring-green-600/30 hover:bg-green-800'
         )}
         aria-label="Toggle MLRIT chatbot (Ctrl+/)"
-        title="MLRIT Assistant (Ctrl+/)"
+        title={`${text.name} (Ctrl+/)`}
       >
         <AnimatePresence mode="wait">
           {isOpen ? (

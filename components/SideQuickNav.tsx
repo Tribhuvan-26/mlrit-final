@@ -1,10 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 
 export type NavItem = { id: string; label: string };
 
+/** Its title, set once by SiteChrome: about thirty pages render this nav. */
+export const QuickNavTitle = createContext('Quick Nav');
+
 export default function SideQuickNav({ items }: { items: NavItem[] }) {
+  const title = useContext(QuickNavTitle);
   const [active, setActive] = useState(items[0]?.id ?? '');
   const clicking = useRef(false);
 
@@ -43,7 +47,7 @@ export default function SideQuickNav({ items }: { items: NavItem[] }) {
   return (
     <div className="hidden lg:block sticky top-28 w-52 shrink-0 self-start">
       <p className="font-mono text-[0.62rem] font-bold tracking-[0.22em] uppercase text-primary mb-3">
-        Quick Nav
+        {title}
       </p>
       <nav className="flex flex-col">
         {items.map(({ id, label }) => {

@@ -1,4 +1,6 @@
 import { getSection } from '@/lib/content/client';
+import { getPageData } from '@/lib/content/page-data';
+import { SUPPORT } from '@/lib/content/pages/admissions-data-guides';
 
 import SupportPageView from './SupportPageView';
 
@@ -8,5 +10,6 @@ import SupportPageView from './SupportPageView';
  */
 export default async function SupportPage() {
   const row = await getSection('admissions', 'support').catch(() => null);
-  return <SupportPageView content={(row?.content ?? {}) as Record<string, unknown>} />;
+  const data = await getPageData('admissions/support', SUPPORT);
+  return <SupportPageView content={(row?.content ?? {}) as Record<string, unknown>} data={data} />;
 }

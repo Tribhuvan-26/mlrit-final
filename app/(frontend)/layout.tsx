@@ -5,6 +5,10 @@ import SiteChrome from '@/components/SiteChrome';
 import type { FooterContent } from '@/components/Footer';
 import { headerMapFrom, type HeaderOverride } from '@/lib/content/page-headers';
 import { getBrochureUrl } from '@/lib/content/documents';
+import type { AutoData } from '@/lib/content/auto';
+import { menuFrom } from '@/lib/content/menu';
+import type { SectionKey } from '@/lib/content/sections';
+import { SITE_CHATBOT, SITE_FOOTER, SITE_MENU, SITE_SEARCH, SITE_SIDE_BUTTONS } from '@/lib/content/pages/site-data';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -61,6 +65,16 @@ async function getFooterContent(): Promise<FooterContent> {
   }
 }
 
+/** Copy of the rest of the chrome. Same silent-failure rule as above. */
+async function getText<T extends AutoData>(key: SectionKey, data: T): Promise<T> {
+  try {
+    const { getPageData } = await import('@/lib/content/page-data');
+    return await getPageData(key, data);
+  } catch {
+    return data;
+  }
+}
+
 // Matches the homepage window, so an edited footer goes live on the same
 // cadence as edited section copy rather than waiting for a redeploy.
 /** Page-header overrides, keyed by route. Same silent-failure rule as above. */
@@ -77,16 +91,32 @@ async function getPageHeaders(): Promise<Record<string, HeaderOverride>> {
 export const revalidate = 60;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [footer, pageHeaders, brochureUrl] = await Promise.all([
+  const [footer, pageHeaders, brochureUrl, footerText, header, searchText, sideButtonsText, chatbotText] = await Promise.all([
     getFooterContent(),
     getPageHeaders(),
     getBrochureUrl(),
+    getText('site/footer', SITE_FOOTER),
+    getText('site/menu', SITE_MENU),
+    getText('site/search', SITE_SEARCH),
+    getText('site/side-buttons', SITE_SIDE_BUTTONS),
+    getText('site/chatbot', SITE_CHATBOT),
   ]);
+  const { menus, links, ...headerText } = header;
 
   return (
     <html lang="en" className={`${manrope.variable} ${playfair.variable} ${jetbrains.variable}`}>
       <body className="bg-paper text-foreground font-sans antialiased" suppressHydrationWarning>
-        <SiteChrome footer={footer} pageHeaders={pageHeaders} brochureUrl={brochureUrl}>
+        <SiteChrome
+          footer={footer}
+          footerText={footerText}
+          menu={menuFrom(menus, links)}
+          headerText={headerText}
+          searchText={searchText}
+          sideButtonsText={sideButtonsText}
+          chatbotText={chatbotText}
+          pageHeaders={pageHeaders}
+          brochureUrl={brochureUrl}
+        >
           {children}
         </SiteChrome>
       </body>

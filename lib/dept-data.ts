@@ -43,7 +43,7 @@ export type DeptData = {
   internNote?: string;
   mous?: MouEntry[];
   mouNote?: string;
-  committees?: { name: string; members?: string[] }[];
+  committees?: { tag?: string; name: string; members?: string[] }[];
   /** Optional subject-wise filter for the Faculty Profiles tab, keyed by faculty slug. */
   facultySubjects?: Record<string, string>;
 };
@@ -934,7 +934,11 @@ export const DEPT_DATA: Record<string, DeptData> = {
       'We build the common foundation every engineering branch stands on — strong fundamentals in mathematics, sciences and communication, delivered through active learning, micro-projects and community-oriented engineering practice. Our goal is to make every first-year student an expert professional in the making.',
     teachingMethodology:
       'Key differentiators of the department\'s innovative practices include Micro Projects in the first-year to help students understand concepts deeply, COTS (Concept Oriented Tutorials) to build students\' strategic knowledge, EPICS (Engineering Projects in Community Service) encouraging engineering for community improvement, SPEED (Student Platform for Engineering Education Development) empowering students to drive change in engineering education, active learning methodologies that promote critical thinking, and Seminar Hours with COSHISS (Consortium of Students Helping Improve Speaking Skills) to teach the art of communication.',
-    peos: [],
+    peos: [
+      { id: 'PEO1', text: 'Build the common conceptual base in mathematics, sciences and communication for every engineering branch.' },
+      { id: 'PEO2', text: 'Develop critical thinking, practical application skills and effective communication across disciplines.' },
+      { id: 'PEO3', text: 'Prepare students to transition confidently into their chosen engineering specialisation.' },
+    ],
     labs: [
       { name: 'Advanced Engineering Physics Lab', desc: 'Physics experiments and instrumentation for first-year engineering foundations' },
       { name: 'Computer Aided Engineering Drawing Lab', desc: 'CAD fundamentals and engineering graphics' },

@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { getPageData } from '@/lib/content/page-data';
+import { B_CATEGORY } from '@/lib/content/pages/admissions-data';
+import { asText } from '@/lib/content/values';
 
 export const metadata: Metadata = {
   title: 'B-Category Admissions — MLRIT',
@@ -13,6 +15,7 @@ export default async function BCategoryPage() {
   const row = await getSection('admissions', 'b-category').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('admissions/b-category', B_CATEGORY);
   return (
     <>
       {/* ── HERO ── */}
@@ -44,19 +47,19 @@ export default async function BCategoryPage() {
           </h1>
 
           <p className="mt-6 text-white/75 text-[1.06rem] leading-relaxed max-w-[520px]">
-            Direct admissions under Management Quota (B-Category) for B.Tech programmes at MLRIT. Seats are limited — secure yours early.
+            {d.heroText}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="/admissions/support"
+              href={d.contactAdmissionsLink}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-foreground font-bold text-sm hover:bg-warm-light transition-all hover:scale-105"
             >{copy('contactAdmissions', 'Contact Admissions')}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </Link>
             <Link
-              href="/admissions/fees"
+              href={d.viewFeeStructureLink}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition-all"
             >{copy('viewFeeStructure', 'View Fee Structure')}</Link>
           </div>
@@ -78,8 +81,8 @@ export default async function BCategoryPage() {
           <div className="rounded-3xl overflow-hidden shadow-card-strong mb-8 md:mb-16"
             style={{ maxHeight: 600, position: 'relative' }}>
             <Image
-              src="/admissions/b-category.jpeg"
-              alt="B-Category Admissions — MLRIT"
+              src={d.image}
+              alt={d.imageAlt}
               width={1280}
               height={600}
               className="w-full object-cover"
@@ -90,25 +93,8 @@ export default async function BCategoryPage() {
 
           {/* Info grid */}
           <div className="grid md:grid-cols-2 gap-5 md:gap-8 mb-8 md:mb-16">
-            {[
-              {
-                title: 'What is B-Category?',
-                body: 'B-Category seats are Management Quota seats filled directly by the institution outside the state counselling process. They are available across all B.Tech programmes offered at MLRIT.',
-              },
-              {
-                title: 'Eligibility',
-                body: 'Candidates must have passed 10+2 (or equivalent) with Physics, Chemistry and Mathematics, securing a minimum of 45% aggregate marks (40% for reserved categories).',
-              },
-              {
-                title: 'How to Apply',
-                body: 'Contact the MLRIT Admissions Office directly or visit the campus. Walk-in admissions are welcome. Seats are allotted on a first-come, first-served basis subject to eligibility.',
-              },
-              {
-                title: 'Documents Required',
-                body: '10th & 12th mark sheets, Transfer Certificate, Migration Certificate, Caste Certificate (if applicable), Aadhaar card, and 6 passport-size photographs.',
-              },
-            ].map(({ title, body }) => (
-              <div key={title}
+            {d.infoCards.map(({ title, body }, i) => (
+              <div key={i}
                 className="bg-white rounded-2xl p-5 md:p-8"
                 style={{ border: '1.5px solid #e4e0d7' }}>
                 <h3 className="font-sans font-black text-[1rem] md:text-[1.15rem] mb-3" style={{ color: '#0f0f0f' }}>{title}</h3>
@@ -126,7 +112,7 @@ export default async function BCategoryPage() {
             </div>
             <div className="flex flex-wrap gap-4 shrink-0">
               <Link
-                href="/admissions/support"
+                href={d.getInTouchLink}
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-foreground font-bold text-sm hover:bg-warm-light transition-all"
               >{copy('getInTouch', 'Get in Touch')}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>

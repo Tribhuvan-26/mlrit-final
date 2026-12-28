@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import type { SCOPE } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof SCOPE;
 
 const VANTA    = '#07090b';
 const FROST    = '#f2f5f7';
@@ -8,56 +11,6 @@ const PARALLAX = 9;
 const FADE_START = 0.65;
 const SCOPE_CYAN = '#00C2FF';
 
-interface CollectionItem {
-  id:      string;
-  number:  string;
-  label:   string;
-  count:   string;
-  quote:   string;
-  src:     string;
-  link?:   string;
-}
-
-const ITEMS: CollectionItem[] = [
-  {
-    id:      'zenith-25',
-    number:  '01',
-    label:   'ZENITH\'25',
-    count:   'Annual Fest · 2-Day Hackathon',
-    quote:   "Flagship annual fest —\n₹75,000 prize pool across\nAgri-Tech, Med-Tech, Ed-Tech.",
-    src:     '/images/clubs/events/zenith-25.png',
-    link:    'https://www.instagram.com/p/DRKVKCGiFVK/?igsh=YmVjdjlnb3Nib2J3',
-  },
-  {
-    id:      'init-saga',
-    number:  '02',
-    label:   'INIT SAGA',
-    count:   'Flagship Hackathon',
-    quote:   "2-day hackathon tackling\nreal-world problems —\n₹20,000 prize pool.",
-    src:     '/images/clubs/events/init-saga.jpg',
-    link:    'https://www.instagram.com/p/DH5V3ARIPXY/?igsh=MWR6eWRzZHd6a2MxeQ==',
-  },
-  {
-    id:      'aws-cloud-trek',
-    number:  '03',
-    label:   'AWS Cloud Trek',
-    count:   'Workshop · 2 Days',
-    quote:   "Hands-on cloud workshop:\nAWS S3, EC2, and\ncustom-domain deployment.",
-    src:     '/images/clubs/events/aws-cloud-trek.jpg',
-    link:    'https://www.instagram.com/p/DPghWlAD-CH/?igsh=MTBmYnFmdXc3bXQ4aw==',
-  },
-  {
-    id:      'aws-community-day',
-    number:  '04',
-    label:   'Community Day',
-    count:   'Community · AWS',
-    quote:   "AI, ML, data engineering\nand cloud speaker sessions\nplus AWS swag.",
-    src:     '/images/clubs/events/aws-community-day.jpg',
-    link:    'https://www.instagram.com/p/DRUttHHD8wu/?igsh=ZXd1N3Y0Z2ZrdXRw',
-  },
-];
-
-const TOTAL = ITEMS.length;
 
 type LenisScrollArg = { scroll: number };
 type LenisInstance  = {
@@ -65,7 +18,9 @@ type LenisInstance  = {
   off: (event: string, cb: (s: LenisScrollArg) => void) => void;
 };
 
-export default function ScopeCollectionGallery() {
+export default function ScopeCollectionGallery({ content }: { content: Content }) {
+  const items = content.collection;
+  const total = items.length;
   const containerRef  = useRef<HTMLDivElement>(null);
   const imgRefs       = useRef<(HTMLImageElement | null)[]>([]);
   const barRefs       = useRef<(HTMLDivElement | null)[]>([]);
@@ -82,13 +37,13 @@ export default function ScopeCollectionGallery() {
       const rawProg  = (scroll - top) / height;
       const progress = Math.max(0, Math.min(1, rawProg));
 
-      for (let i = 0; i < TOTAL; i++) {
+      for (let i = 0; i < total; i++) {
         const bar   = barRefs.current[i];
         const label = labelRefs.current[i];
         const img   = imgRefs.current[i];
         if (!bar || !label || !img) continue;
 
-        const sp = Math.max(0, Math.min(1, progress * TOTAL - i));
+        const sp = Math.max(0, Math.min(1, progress * total - i));
 
         const yPct = -(sp * PARALLAX);
         img.style.transform = `translate3d(0px,${yPct.toFixed(3)}%,0px)`;
@@ -120,7 +75,7 @@ export default function ScopeCollectionGallery() {
       if (lenis?.off) lenis.off('scroll', onScroll);
       window.removeEventListener('scroll', handleNative);
     };
-  }, []);
+  }, [total]);
 
   return (
     <>
@@ -128,13 +83,13 @@ export default function ScopeCollectionGallery() {
       <div className="relative z-10 border-t border-white/10">
         <div className="px-6 pb-16 pt-24 sm:px-10 sm:pt-32">
           <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/30">
-            02
+            {content.collectionNumber}
           </span>
           <h2
             className="mt-2 font-semibold leading-none tracking-[-0.035em] text-white"
             style={{ fontSize: 'clamp(2rem,5vw,3.75rem)' }}
           >
-            Collection
+            {content.collectionHeading}
           </h2>
         </div>
       </div>
@@ -143,11 +98,11 @@ export default function ScopeCollectionGallery() {
       <div
         ref={containerRef}
         className="relative z-10"
-        style={{ height: `${TOTAL * 100}svh` }}
+        style={{ height: `${total * 100}svh` }}
       >
-        {ITEMS.map((item, i) => (
+        {items.map((item, i) => (
           <section
-            key={item.id}
+            key={i}
             className="sticky top-0 h-svh overflow-hidden"
             style={{ backgroundColor: VANTA }}
             aria-label={item.label}
@@ -156,7 +111,7 @@ export default function ScopeCollectionGallery() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               ref={el => { imgRefs.current[i] = el; }}
-              src={item.src}
+              src={item.image || undefined}
               alt={item.label}
               className="absolute inset-0 size-full object-cover object-center"
               style={{
@@ -192,7 +147,7 @@ export default function ScopeCollectionGallery() {
                 {/* Static left: number + quote */}
                 <div ref={el => { leftColRefs.current[i] = el; }} className="shrink-0 pl-6 sm:pl-10">
                   <p className="font-mono text-xs tabular-nums" style={{ color: `${VANTA}72` }}>
-                    {item.number}
+                    {String(i + 1).padStart(2, '0')}
                   </p>
                   <p className="mt-5 whitespace-pre-line font-mono text-[0.7rem] uppercase leading-[1.7] tracking-[0.06em]">
                     {item.quote}
@@ -205,7 +160,7 @@ export default function ScopeCollectionGallery() {
                       className="mt-4 inline-flex items-center gap-1 font-mono text-[0.58rem] font-bold tracking-[0.18em] uppercase transition-colors"
                       style={{ color: SCOPE_CYAN }}
                     >
-                      View recap ↗
+                      {content.recapLabel}
                     </a>
                   )}
                 </div>
@@ -237,7 +192,7 @@ export default function ScopeCollectionGallery() {
               className="absolute bottom-8 right-6 sm:right-10 font-mono text-[0.66rem] uppercase tracking-[0.2em]"
               style={{ color: `${FROST}99` }}
             >
-              {item.number} / {String(TOTAL).padStart(2, '0')}
+              {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </p>
           </section>
         ))}

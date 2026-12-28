@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import ScrollStack, { ScrollStackItem } from '@/components/ScrollStack';
-import { asRepeaterItems, asText } from '@/lib/content/sections';
+import { asRepeaterItems, asText } from '@/lib/content/values';
+import type { HOME_PROGRAMS } from '@/lib/content/pages/site-data-home';
 import { sectionDomId, useMergedSection } from '@/lib/preview/context';
 
 type Card = {
@@ -80,6 +81,7 @@ const DEFAULT_BODY =
   'Scroll through every UG and PG programme — each card stacks into view, revealing the next.';
 
 type ProgramsProps = {
+  text: typeof HOME_PROGRAMS;
   headlineLead?: string;
   headlineAccent?: string;
   body?: string;
@@ -113,7 +115,7 @@ function cardsFrom(value: unknown, fallback: Card[]): Card[] {
   });
 }
 
-export default function Programs(props: ProgramsProps) {
+export default function Programs({ text, ...props }: ProgramsProps) {
   // Live-preview draft wins over the saved props; fallbacks below are unchanged.
   const { headlineLead, headlineAccent, body, ug, pg } = useMergedSection('home/programs', props);
   const ugCards = cardsFrom(ug, UG);
@@ -134,7 +136,7 @@ export default function Programs(props: ProgramsProps) {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div className="max-w-[680px]">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-border text-secondary font-sans font-extrabold text-[0.66rem] tracking-[0.22em] uppercase shadow-sm">
-              Programmes
+              {text.badge}
             </span>
             <h2 className="mt-5 font-sans font-black tracking-tighter-2 leading-[1.02] text-foreground text-[clamp(2.4rem,4.4vw,3.8rem)]">
               {lead}{' '}
@@ -154,8 +156,8 @@ export default function Programs(props: ProgramsProps) {
             </p>
           </div>
           <div className="inline-flex gap-2 self-start md:self-end">
-            <Tab active={tab === 'ug'} onClick={() => setTab('ug')}>Undergraduate</Tab>
-            <Tab active={tab === 'pg'} onClick={() => setTab('pg')}>Postgraduate</Tab>
+            <Tab active={tab === 'ug'} onClick={() => setTab('ug')}>{text.ugTab}</Tab>
+            <Tab active={tab === 'pg'} onClick={() => setTab('pg')}>{text.pgTab}</Tab>
           </div>
         </div>
       </div>
@@ -163,8 +165,8 @@ export default function Programs(props: ProgramsProps) {
       {/* Mobile / tablet — simple bento grid, no pinned scroll-stack effect */}
       <div className="lg:hidden max-w-[1600px] mx-auto pl-6 pr-11 md:pl-12 md:pr-11">
         <div className="grid grid-cols-2 gap-3">
-          {(tab === 'ug' ? ugCards : pgCards).map((card) => (
-            <BentoCard key={card.slug} card={card} />
+          {(tab === 'ug' ? ugCards : pgCards).map((card, i) => (
+            <BentoCard key={`${card.slug}-${i}`} card={card} explore={text.exploreLabel} />
           ))}
         </div>
       </div>
@@ -192,8 +194,8 @@ export default function Programs(props: ProgramsProps) {
               itemClassName="!h-auto !p-0 !my-0 !rounded-[32px] bg-transparent"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-                {a && <ProgramCard card={a} />}
-                {b ? <ProgramCard card={b} /> : <div className="hidden md:block" />}
+                {a && <ProgramCard card={a} explore={text.exploreLabel} />}
+                {b ? <ProgramCard card={b} explore={text.exploreLabel} /> : <div className="hidden md:block" />}
               </div>
             </ScrollStackItem>
           ))}
@@ -204,7 +206,7 @@ export default function Programs(props: ProgramsProps) {
   );
 }
 
-function BentoCard({ card }: { card: Card }) {
+function BentoCard({ card, explore }: { card: Card; explore: string }) {
   return (
     <Link
       href={linkFor(card.slug)}
@@ -220,13 +222,13 @@ function BentoCard({ card }: { card: Card }) {
         </h3>
       </div>
       <span className={`inline-flex items-center gap-1.5 font-sans font-bold text-[0.78rem] mt-3 ${accentText(card.accent)}`}>
-        Explore <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+        {explore} <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
       </span>
     </Link>
   );
 }
 
-function ProgramCard({ card }: { card: Card }) {
+function ProgramCard({ card, explore }: { card: Card; explore: string }) {
   return (
     <Link
       href={linkFor(card.slug)}
@@ -264,7 +266,7 @@ function ProgramCard({ card }: { card: Card }) {
           </span>
           <span className={`inline-flex items-center gap-2 font-sans font-bold text-[0.92rem] text-foreground group-hover:${accentText(card.accent).replace('text-', 'text-')} transition-colors`}>
             <span className={`relative ${accentText(card.accent)}`}>
-              Explore <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+              {explore} <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
             </span>
           </span>
         </div>

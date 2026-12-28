@@ -1,3 +1,4 @@
+import { asGalleryItems, asNumber, asRepeaterItems, asText, type GalleryItem, type RepeaterItem } from './values';
 import { fieldsFrom, type AutoData, type Extra } from './auto';
 import { CIRCULAR_CATEGORIES, DEFAULT_CIRCULARS } from './circulars-data';
 import { DEFAULT_COOKIES, DEFAULT_COOKIE_CLOSING, DEFAULT_COOKIE_INTRO } from './cookies-data';
@@ -14,6 +15,8 @@ import { DEPARTMENTS_EXTRA, DEPARTMENTS_SECTIONS } from './pages/departments';
 import { ABOUT_EXTRA, ABOUT_SECTIONS } from './pages/about';
 import { SITE_EXTRA, SITE_SECTIONS } from './pages/site';
 import { INFO_EXTRA, INFO_SECTIONS } from './pages/info';
+
+export { asGalleryItems, asNumber, asRepeaterItems, asText, type GalleryItem, type RepeaterItem };
 
 /**
  * Every CMS-editable section, keyed by `${page}/${section}` — the same pair
@@ -841,23 +844,7 @@ const BASE_SECTIONS = {
   'iqac/best-practices': {
     label: 'IQAC — Best practices',
     previewPath: '/iqac/best-practices',
-    fields: [
-      {
-        name: 'practices',
-        label: 'Practices',
-        type: 'repeater',
-        itemFields: [
-          { name: 'n', label: 'Number label' },
-          { name: 't', label: 'Title' },
-          { name: 'd', label: 'Description' },
-        ],
-        defaultItems: [
-          { id: "best-practice-1", n: "Best Practice 1", t: "Mentoring & Student Support System", d: "Every student is assigned a faculty mentor who tracks academic progress, attendance, personal development and career readiness throughout the programme." },
-          { id: "best-practice-2", n: "Best Practice 2", t: "Industry-Integrated Curriculum", d: "Curriculum designed in consultation with industry experts; includes live projects, internship components and elective tracks aligned to current technology domains." },
-          { id: "best-practice-3", n: "Best Practice 3", t: "Green Campus Initiatives", d: "Sustained efforts towards solar energy, tree plantation drives, water conservation and paperless administration to build an eco-sensitive campus." },
-        ],
-      },
-    ],
+    fields: [],
   },
 
   'iqac/functions': {
@@ -977,61 +964,13 @@ const BASE_SECTIONS = {
     label: 'IQAC — Overview',
     previewPath: '/iqac',
     fields: [
-      { name: 'theInternalQualityAssurance', label: "The Internal Quality Assurance Cell (IQAC) ser…", multiline: true, defaultValue: "The Internal Quality Assurance Cell (IQAC) serves as the quality sustenance and enhancement mechanism of the institution. Established in accordance with the guidelines of the National Assessment and Accreditation Council (NAAC), IQAC promotes a culture of quality through systematic planning, monitoring, documentation, and continuous improvement of academic and administrative processes." },
-      { name: 'theIqacActsAs', label: "The IQAC acts as a catalyst for institutional …", multiline: true, defaultValue: "The IQAC acts as a catalyst for institutional excellence by encouraging innovation, outcome-based education, digital transformation, stakeholder participation, and evidence-based decision making. It coordinates quality initiatives aligned with NAAC, NBA, NIRF, AISHE, UGC, AICTE, and other regulatory frameworks to ensure holistic institutional development." },
-      { name: 'throughContinuousMonitoringAnd', label: "Through continuous monitoring and periodic rev…", multiline: true, defaultValue: "Through continuous monitoring and periodic reviews, IQAC strengthens teaching-learning processes, research, extension activities, governance, infrastructure, and student support systems, thereby contributing to the realization of the institution's vision and mission." },
       { name: 'toNurtureACulture', label: "To nurture a culture of continuous quality enh…", multiline: true, defaultValue: "To nurture a culture of continuous quality enhancement and innovation that transforms MLR Institute of Technology into a globally recognized institution of academic excellence, research, innovation, and societal impact." },
       { name: 'qualityIsNotAn', label: "“Quality is not an event; it is a continuous j…", defaultValue: "“Quality is not an event; it is a continuous journey towards excellence.”" },
-      { name: 'iqacAlignsInstitutionalActivities', label: "IQAC aligns institutional activities with the …", defaultValue: "IQAC aligns institutional activities with the following quality frameworks:" },
-      { name: 'institutionalQualityFramework', label: "Institutional Quality Framework", defaultValue: "Institutional Quality Framework" },
-      { name: 'ourCommitmentToQuality', label: "Our Commitment to Quality", defaultValue: "Our Commitment to Quality" },
-      { name: 'iqacIsCommittedTo', label: "IQAC is committed to:", defaultValue: "IQAC is committed to:" },
       { name: 'visionMission', label: "Vision & Mission", defaultValue: "Vision & Mission" },
       { name: 'aboutIqac', label: "About IQAC", defaultValue: "About IQAC" },
       { name: 'iqacMotto', label: "IQAC Motto", defaultValue: "IQAC Motto" },
-      { name: 'framework', label: "Framework", defaultValue: "Framework" },
-      { name: 'fullName', label: "Full Name", defaultValue: "Full Name" },
       { name: 'missionHeading', label: "Mission heading", defaultValue: "Mission" },
       { name: 'vision', label: "Vision", defaultValue: "Vision" },
-      { name: 'mission', label: 'Mission points', type: 'repeater',
-        itemFields: [{ name: 'text', label: 'Point' }],
-        defaultItems: [
-          { id: "mission-1", text: "To institutionalize quality assurance practices across academic and administrative domains." },
-          { id: "mission-2", text: "To promote excellence in teaching, learning, research, innovation, and extension activities." },
-          { id: "mission-3", text: "To facilitate outcome-based education and continuous curriculum improvement." },
-          { id: "mission-4", text: "To encourage stakeholder participation for institutional development." },
-          { id: "mission-5", text: "To strengthen governance through transparency, accountability, and evidence-based decision making." },
-          { id: "mission-6", text: "To achieve excellence in accreditation, ranking, and national quality frameworks." },
-        ] },
-      { name: 'commitments', label: 'Commitment items', type: 'repeater',
-        itemFields: [{ name: 'text', label: 'Item' }],
-        defaultItems: [
-          { id: "commitment-1", text: "Academic Excellence" },
-          { id: "commitment-2", text: "Continuous Quality Improvement" },
-          { id: "commitment-3", text: "Student-Centric Learning" },
-          { id: "commitment-4", text: "Research and Innovation" },
-          { id: "commitment-5", text: "Industry Collaboration" },
-          { id: "commitment-6", text: "Digital Transformation" },
-          { id: "commitment-7", text: "Sustainable Development" },
-          { id: "commitment-8", text: "Ethical Governance" },
-          { id: "commitment-9", text: "Institutional Transparency" },
-          { id: "commitment-10", text: "Inclusive Growth" },
-        ] },
-      { name: 'frameworks', label: 'Quality frameworks', type: 'repeater',
-        itemFields: [
-          { name: 'code', label: 'Code' },
-          { name: 'label', label: 'Full name' },
-        ],
-        defaultItems: [
-          { id: "naac", code: "NAAC", label: "National Assessment and Accreditation Council" },
-          { id: "nba", code: "NBA", label: "National Board of Accreditation" },
-          { id: "nirf", code: "NIRF", label: "National Institutional Ranking Framework" },
-          { id: "aishe", code: "AISHE", label: "All India Survey on Higher Education" },
-          { id: "aicte", code: "AICTE", label: "All India Council for Technical Education" },
-          { id: "ugc", code: "UGC", label: "University Grants Commission" },
-          { id: "jntuh", code: "JNTUH", label: "Jawaharlal Nehru Technological University Hyderabad" },
-          { id: "obe", code: "OBE", label: "Outcome-Based Education" },
-        ] },
     ],
   },
 
@@ -1112,107 +1051,19 @@ const BASE_SECTIONS = {
     label: "IQAC — Reports & documents",
     liveDraft: true,
     previewPath: '/iqac/reports',
-    fields: [
-      { name: 'contentToBeUpdated', label: "Content to be updated.", defaultValue: "Content to be updated." },
-      { name: 'policyDocuments', label: "Policy Documents", defaultValue: "Policy Documents" },
-      { name: 'auditReports', label: "Audit Reports", defaultValue: "Audit Reports" },
-      { name: 'aqarReports', label: "AQAR Reports", defaultValue: "AQAR Reports" },
-      { name: 'minutesHeading', label: "Minutes heading", defaultValue: "Minutes" },
-      { name: 'open', label: "Open →", defaultValue: "Open →" },
-      {
-        name: "aqar",
-        label: "AQAR reports",
-        type: 'repeater',
-        itemFields: [
-          { name: "label", label: "Label" },
-          { name: "href", label: "Link" },
-          { name: "tag", label: "Tag" },
-        ],
-        defaultItems: [
-          { id: "aqar-reports", label: "AQAR Reports", href: "/iqac/aqar", tag: "Annual Report" },
-        ],
-      },
-      {
-        name: "minutes",
-        label: "Minutes",
-        type: 'repeater',
-        itemFields: [
-          { name: "label", label: "Label" },
-          { name: "href", label: "Link" },
-          { name: "tag", label: "Tag" },
-        ],
-        defaultItems: [
-          { id: "iqac-minutes-of-meeting", label: "IQAC Minutes of Meeting", href: "/iqac/minutes", tag: "Governance" },
-        ],
-      },
-      {
-        name: "other",
-        label: "Other reports",
-        type: 'repeater',
-        itemFields: [
-          { name: "label", label: "Label" },
-          { name: "href", label: "Link" },
-          { name: "tag", label: "Tag" },
-        ],
-        defaultItems: [
-          { id: "strategic-perspective-plan", label: "Strategic Perspective Plan", href: "/iqac", tag: "Planning" },
-          { id: "policies", label: "Policies", href: "/iqac/policies", tag: "Policy" },
-          { id: "newsletters", label: "Newsletters", href: "/iqac", tag: "Publications" },
-          { id: "nba-programme-accreditation", label: "NBA — Programme Accreditation", href: "/iqac/nba", tag: "Accreditation" },
-        ],
-      },
-    ],
+    fields: [],
   },
 
   'iqac/feedback': {
     label: "IQAC — Feedback types",
     previewPath: '/iqac/feedback',
-    fields: [
-      {
-        name: "types",
-        label: "Feedback types",
-        type: 'repeater',
-        itemFields: [
-          { name: "tag", label: "Tag" },
-          { name: "title", label: "Title" },
-          { name: "desc", label: "Description" },
-        ],
-        defaultItems: [
-          { id: "student-feedback", tag: "Students", title: "Student Feedback", desc: "Semester-wise feedback on teaching quality, course delivery, infrastructure and overall campus experience collected from all enrolled students." },
-          { id: "faculty-feedback", tag: "Faculty", title: "Faculty Feedback", desc: "Feedback from faculty on curriculum relevance, administrative support, professional development opportunities and institutional processes." },
-          { id: "alumni-feedback", tag: "Alumni", title: "Alumni Feedback", desc: "Inputs from alumni on the long-term impact of their MLRIT education on career growth and professional development." },
-          { id: "employer-feedback", tag: "Employers", title: "Employer Feedback", desc: "Annual feedback from recruiting organisations on graduate competency, workplace readiness and industry-alignment of MLRIT programmes." },
-        ],
-      },
-    ],
+    fields: [],
   },
 
   'iqac/contact': {
     label: "IQAC — Contact details",
     previewPath: '/iqac/contact',
-    fields: [
-      { name: 'forQuestionsRelatedTo', label: "For questions related to accreditation, qualit…", multiline: true, defaultValue: "For questions related to accreditation, quality assurance reports, feedback forms or IQAC activities, write to us directly or visit the IQAC office during working hours." },
-      { name: 'emailIqac', label: "Email IQAC →", defaultValue: "Email IQAC →" },
-      { name: 'contactDetails', label: "Contact Details", defaultValue: "Contact Details" },
-      { name: 'sendAQuery', label: "Send a Query", defaultValue: "Send a Query" },
-      { name: 'sendQuery', label: "Send Query", defaultValue: "Send Query" },
-      {
-        name: "details",
-        label: "Contact details",
-        type: 'repeater',
-        itemFields: [
-          { name: "label", label: "Label" },
-          { name: "value", label: "Value" },
-        ],
-        defaultItems: [
-          { id: "head-iqac", label: "Head IQAC", value: "Dr. Radhika Devi V — Director & Dean H&S" },
-          { id: "phone", label: "Phone", value: "+91-40-2304 4444" },
-          { id: "email", label: "Email", value: "iqac@mlrit.ac.in" },
-          { id: "address", label: "Address", value: "IQAC Office, MLRIT, Dundigal, Hyderabad – 500 043, Telangana, India" },
-          { id: "office-hours", label: "Office Hours", value: "Monday – Saturday, 9:00 AM – 5:00 PM" },
-        ],
-      },
-    ],
+    fields: [],
   },
 
   // NBA accreditation table — the cycle and status move every few years.
@@ -1222,7 +1073,6 @@ const BASE_SECTIONS = {
     previewPath: '/iqac/nba',
     fields: [
       { name: 'theFollowingBTech', label: "The following B.Tech programmes at MLRIT are c…", multiline: true, defaultValue: "The following B.Tech programmes at MLRIT are currently accredited by the National Board of Accreditation under the Tier-1 framework." },
-      { name: 'download', label: "Download", defaultValue: "Download" },
       { name: 'downloadPdf', label: "Download PDF", defaultValue: "Download PDF" },
       { name: 'accreditationCycle', label: "Accreditation Cycle", defaultValue: "Accreditation Cycle" },
       { name: 'accredited', label: "Accredited", defaultValue: "Accredited" },
@@ -2271,25 +2121,7 @@ const BASE_SECTIONS = {
   'iqac/composition': {
     label: "IQAC — Composition",
     previewPath: '/iqac/composition',
-    fields: [
-      { name: 'anAcclaimedAcademicianAnd', label: "An acclaimed academician and administrator in …", multiline: true, defaultValue: "An acclaimed academician and administrator in the field of technical education with more than 21 years of academic experience. Former Head of the Science and Humanities Department at MLR Institute of Technology." },
-      { name: 'sheHasOrganisedAnd', label: "She has organised and attended several Nationa…", multiline: true, defaultValue: "She has organised and attended several National and International Conferences, Seminars and Workshops, and has published nearly 20 research papers in Journals of National and International Repute." },
-      { name: 'theIqacFunctionsAs', label: "The IQAC functions as the nodal agency for qua…", multiline: true, defaultValue: "The IQAC functions as the nodal agency for quality assurance and enhancement, ensuring that the institution continuously improves its academic and administrative performance." },
-      { name: 'theIqacFunctionsAs2', label: "The IQAC functions as the nodal agency for qua…", multiline: true, defaultValue: "The IQAC functions as the nodal agency for quality assurance and enhancement, bringing together institutional leadership, faculty, and external experts." },
-      { name: 'tcosSmartMaterialsHigher', label: "TCOs · Smart Materials · Higher Education · IC…", defaultValue: "TCOs · Smart Materials · Higher Education · ICT in Education" },
-      { name: 'densityFunctionalTheoryTransparent', label: "Density Functional Theory · Transparent Conduc…", defaultValue: "Density Functional Theory · Transparent Conducting Oxides" },
-      { name: 'hyderabadCentralUniversity', label: "Hyderabad Central University", defaultValue: "Hyderabad Central University" },
-      { name: 'iqacMemberComposition', label: "IQAC Member Composition", defaultValue: "IQAC Member Composition" },
-      { name: 'mScPhD', label: "M.Sc., Ph.D — Physics", defaultValue: "M.Sc., Ph.D — Physics" },
-      { name: 'drRadhikaDeviV', label: "Dr. Radhika Devi V", defaultValue: "Dr. Radhika Devi V" },
-      { name: 'specialisation', label: "Specialisation", defaultValue: "Specialisation" },
-      { name: 'researchFocus', label: "Research Focus", defaultValue: "Research Focus" },
-      { name: 'qualification', label: "Qualification", defaultValue: "Qualification" },
-      { name: 'iqacMembers', label: "IQAC Members", defaultValue: "IQAC Members" },
-      { name: 'headIqac', label: "Head IQAC", defaultValue: "Head IQAC" },
-      { name: 'category', label: "Category", defaultValue: "Category" },
-      { name: 'position', label: "Position", defaultValue: "Position" },
-    ],
+    fields: [],
   },
   'iqac/naac': {
     label: "IQAC — NAAC",
@@ -2771,36 +2603,7 @@ export type FieldConfig = {
   readonly defaultValue?: string;
 };
 
-/**
- * One gallery entry. `id` is minted client-side on add and never changes, so it
- * survives reordering and is safe as a React key; `key` is the storage key (or,
- * briefly, a local object URL while the upload is in flight).
- */
-export type GalleryItem = {
-  id: string;
-  key: string;
-  name?: string;
-  title?: string;
-  linkUrl?: string;
-  active?: boolean;
-  startDate?: string;
-  endDate?: string;
-  /** Extra columns declared by the field's itemFields, text or media keys. */
-  [column: string]: string | number | boolean | undefined;
-};
 
-/**
- * One repeater row. `id` is minted client-side on add and never changes, so it
- * survives reordering and is safe as a React key; every other key is a column
- * declared by the field's itemFields.
- *
- * Number columns are stored as numbers, but a row that has been through a
- * text input can hold the string form — consumers coerce rather than trust.
- */
-export type RepeaterItem = {
-  id: string;
-  [column: string]: string | number | undefined;
-};
 
 /** Resolved field type — `type` wins, then the `multiline` shorthand, then text. */
 export const fieldType = (field: FieldConfig): FieldType =>
@@ -2847,55 +2650,9 @@ export const repeaterItemFields = (field: FieldConfig): readonly RepeaterItemFie
     (item): item is RepeaterItemField => typeof item === 'object' && item !== null
   );
 
-/** Narrows an unknown stored value to repeater rows, discarding malformed ones. */
-export const asRepeaterItems = (value: unknown): RepeaterItem[] => {
-  if (!Array.isArray(value)) return [];
-  return value.filter(
-    (item): item is RepeaterItem =>
-      typeof item === 'object' &&
-      item !== null &&
-      !Array.isArray(item) &&
-      typeof (item as RepeaterItem).id === 'string'
-  );
-};
 
-/**
- * A repeater column read as a number, for the counter targets.
- *
- * Accepts the number itself and the string an <input type="number"> produces;
- * anything unusable yields the fallback so a half-typed row renders the
- * component's own value rather than NaN.
- *
- * Blank is checked before parsing, and that is the whole point: Number('') is
- * 0, and 0 is finite, so an absent or empty value used to sail through as a
- * legitimate zero and the fallback never ran. That is how a headline figure
- * with nothing saved rendered as "0 LPA".
- */
-export const asNumber = (value: unknown, fallback: number): number => {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : fallback;
 
-  const text = String(value ?? '').trim();
-  if (text === '') return fallback;
 
-  const parsed = Number(text);
-  return Number.isFinite(parsed) ? parsed : fallback;
-};
-
-/** A repeater column read as a trimmed string. */
-export const asText = (value: unknown, fallback = ''): string =>
-  typeof value === 'string' && value.trim().length > 0 ? value.trim() : fallback;
-
-/** Narrows an unknown stored value to gallery items, discarding malformed ones. */
-export const asGalleryItems = (value: unknown): GalleryItem[] => {
-  if (!Array.isArray(value)) return [];
-  return value.filter(
-    (item): item is GalleryItem =>
-      typeof item === 'object' &&
-      item !== null &&
-      typeof (item as GalleryItem).id === 'string' &&
-      typeof (item as GalleryItem).key === 'string'
-  );
-};
 
 /** Field config for a page/section pair, or null when it is not editable. */
 export type SectionConfig = {

@@ -3,10 +3,13 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import type { EWB } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof EWB;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export default function EwbHero() {
+export default function EwbHero({ content }: { content: Content }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -34,7 +37,7 @@ export default function EwbHero() {
         className="absolute inset-0 z-[1]"
       >
         <video
-          src="/videos/ewb-hero.mp4"
+          src={content.heroVideo}
           autoPlay
           muted
           loop
@@ -64,7 +67,7 @@ export default function EwbHero() {
             href="/campus/clubs"
             className="inline-flex items-center gap-2 font-mono text-[0.7rem] font-bold tracking-[0.24em] uppercase text-white/50 hover:text-white transition-colors"
           >
-            ← Clubs &amp; Societies
+            {content.backLabel}
           </Link>
         </motion.div>
         <motion.span
@@ -73,7 +76,7 @@ export default function EwbHero() {
           transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
           className="font-mono text-[0.68rem] font-bold tracking-[0.24em] uppercase text-white/35 hidden md:inline"
         >
-          MLRIT · EWB-IUCEE-IEEE · Student Chapter
+          {content.heroTag}
         </motion.span>
       </div>
 
@@ -86,7 +89,7 @@ export default function EwbHero() {
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 pointer-events-none"
         aria-hidden="true"
       >
-        <span className="font-mono text-[0.58rem] tracking-[0.28em] uppercase text-white/35">Scroll</span>
+        <span className="font-mono text-[0.58rem] tracking-[0.28em] uppercase text-white/35">{content.scrollLabel}</span>
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}

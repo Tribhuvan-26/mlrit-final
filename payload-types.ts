@@ -168,6 +168,88 @@ export interface Config {
     'site-syllabus-regulation': SiteSyllabusRegulation;
     'site-syllabus-semester': SiteSyllabusSemester;
     'admissions-policies': AdmissionsPolicy;
+    'iqac-nav': IqacNav;
+    'iqac-distinctiveness': IqacDistinctiveness;
+    'iqac-minutes': IqacMinute;
+    'iqac-policies': IqacPolicy;
+    'about-financials': AboutFinancial;
+    'about-disclosures': AboutDisclosure;
+    'student-life-nss-reports': StudentLifeNssReport;
+    'admissions-quick-nav': AdmissionsQuickNav;
+    'academics-quick-nav': AcademicsQuickNav;
+    'placements-shared': PlacementsShared;
+    'placements-overview-hero': PlacementsOverviewHero;
+    'research-quick-nav': ResearchQuickNav;
+    'research-overview': ResearchOverview;
+    'research-about-rdc': ResearchAboutRdc;
+    'research-areas': ResearchArea;
+    'research-committees': ResearchCommittee;
+    'research-facilities': ResearchFacility;
+    'research-centers': ResearchCenter;
+    'research-sponsored-projects': ResearchSponsoredProject;
+    'research-scholars': ResearchScholar;
+    'research-doctoral-faculty': ResearchDoctoralFaculty;
+    'research-ipfc': ResearchIpfc;
+    'research-publications': ResearchPublication;
+    'research-patents': ResearchPatent;
+    'research-consultancy': ResearchConsultancy;
+    'research-entrepreneurship': ResearchEntrepreneurship;
+    'research-policies': ResearchPolicy;
+    'examinations-menu': ExaminationsMenu;
+    'campus-transport': CampusTransport;
+    'clubs-index': ClubsIndex;
+    'clubs-list': ClubsList;
+    'clubs-activities': ClubsActivity;
+    'clubs-events': ClubsEvent;
+    'clubs-memories': ClubsMemory;
+    'clubs-detail': ClubsDetail;
+    'clubs-apex': ClubsApex;
+    'clubs-came': ClubsCame;
+    'clubs-code': ClubsCode;
+    'clubs-ewb': ClubsEwb;
+    'clubs-scope': ClubsScope;
+    'clubs-cie': ClubsCie;
+    'clubs-robotics': ClubsRobotic;
+    'student-life-sports': StudentLifeSport;
+    'student-life-facilities': StudentLifeFacility;
+    'student-life-discover-mlr': StudentLifeDiscoverMlr;
+    'departments-profile': DepartmentsProfile;
+    'departments-reels': DepartmentsReel;
+    'departments-objectives': DepartmentsObjective;
+    'departments-labs': DepartmentsLab;
+    'departments-intake': DepartmentsIntake;
+    'departments-achievements': DepartmentsAchievement;
+    'departments-publications': DepartmentsPublication;
+    'departments-placements': DepartmentsPlacement;
+    'departments-mous': DepartmentsMous;
+    'departments-committees': DepartmentsCommittee;
+    'departments-subjects': DepartmentsSubject;
+    'departments-labels': DepartmentsLabel;
+    'departments-curriculum': DepartmentsCurriculum;
+    'syllabus-documents': SyllabusDocument;
+    'syllabus-cse': SyllabusCse;
+    'syllabus-cse-ds': SyllabusCseD;
+    'syllabus-aiml': SyllabusAiml;
+    'syllabus-ece': SyllabusEce;
+    'syllabus-eee': SyllabusEee;
+    'syllabus-mechanical': SyllabusMechanical;
+    'syllabus-aeronautical': SyllabusAeronautical;
+    'about-composition': AboutComposition;
+    'about-quick-nav': AboutQuickNav;
+    'admissions-mlrit-story': AdmissionsMlritStory;
+    'site-menu': SiteMenu;
+    'site-side-buttons': SiteSideButton;
+    'site-chatbot': SiteChatbot;
+    'site-search': SiteSearch;
+    'site-not-found': SiteNotFound;
+    'about-messages-principal': AboutMessagesPrincipal;
+    'about-messages-dean': AboutMessagesDean;
+    'admissions-how-to-apply': AdmissionsHowToApply;
+    'admissions-eligibility': AdmissionsEligibility;
+    'admissions-fee-structure': AdmissionsFeeStructure;
+    'campus-hostels': CampusHostel;
+    'campus-sports': CampusSport;
+    'campus-cafeteria': CampusCafeteria;
   };
   globalsSelect: {
     'home-hero': HomeHeroSelect<false> | HomeHeroSelect<true>;
@@ -248,6 +330,88 @@ export interface Config {
     'site-syllabus-regulation': SiteSyllabusRegulationSelect<false> | SiteSyllabusRegulationSelect<true>;
     'site-syllabus-semester': SiteSyllabusSemesterSelect<false> | SiteSyllabusSemesterSelect<true>;
     'admissions-policies': AdmissionsPoliciesSelect<false> | AdmissionsPoliciesSelect<true>;
+    'iqac-nav': IqacNavSelect<false> | IqacNavSelect<true>;
+    'iqac-distinctiveness': IqacDistinctivenessSelect<false> | IqacDistinctivenessSelect<true>;
+    'iqac-minutes': IqacMinutesSelect<false> | IqacMinutesSelect<true>;
+    'iqac-policies': IqacPoliciesSelect<false> | IqacPoliciesSelect<true>;
+    'about-financials': AboutFinancialsSelect<false> | AboutFinancialsSelect<true>;
+    'about-disclosures': AboutDisclosuresSelect<false> | AboutDisclosuresSelect<true>;
+    'student-life-nss-reports': StudentLifeNssReportsSelect<false> | StudentLifeNssReportsSelect<true>;
+    'admissions-quick-nav': AdmissionsQuickNavSelect<false> | AdmissionsQuickNavSelect<true>;
+    'academics-quick-nav': AcademicsQuickNavSelect<false> | AcademicsQuickNavSelect<true>;
+    'placements-shared': PlacementsSharedSelect<false> | PlacementsSharedSelect<true>;
+    'placements-overview-hero': PlacementsOverviewHeroSelect<false> | PlacementsOverviewHeroSelect<true>;
+    'research-quick-nav': ResearchQuickNavSelect<false> | ResearchQuickNavSelect<true>;
+    'research-overview': ResearchOverviewSelect<false> | ResearchOverviewSelect<true>;
+    'research-about-rdc': ResearchAboutRdcSelect<false> | ResearchAboutRdcSelect<true>;
+    'research-areas': ResearchAreasSelect<false> | ResearchAreasSelect<true>;
+    'research-committees': ResearchCommitteesSelect<false> | ResearchCommitteesSelect<true>;
+    'research-facilities': ResearchFacilitiesSelect<false> | ResearchFacilitiesSelect<true>;
+    'research-centers': ResearchCentersSelect<false> | ResearchCentersSelect<true>;
+    'research-sponsored-projects': ResearchSponsoredProjectsSelect<false> | ResearchSponsoredProjectsSelect<true>;
+    'research-scholars': ResearchScholarsSelect<false> | ResearchScholarsSelect<true>;
+    'research-doctoral-faculty': ResearchDoctoralFacultySelect<false> | ResearchDoctoralFacultySelect<true>;
+    'research-ipfc': ResearchIpfcSelect<false> | ResearchIpfcSelect<true>;
+    'research-publications': ResearchPublicationsSelect<false> | ResearchPublicationsSelect<true>;
+    'research-patents': ResearchPatentsSelect<false> | ResearchPatentsSelect<true>;
+    'research-consultancy': ResearchConsultancySelect<false> | ResearchConsultancySelect<true>;
+    'research-entrepreneurship': ResearchEntrepreneurshipSelect<false> | ResearchEntrepreneurshipSelect<true>;
+    'research-policies': ResearchPoliciesSelect<false> | ResearchPoliciesSelect<true>;
+    'examinations-menu': ExaminationsMenuSelect<false> | ExaminationsMenuSelect<true>;
+    'campus-transport': CampusTransportSelect<false> | CampusTransportSelect<true>;
+    'clubs-index': ClubsIndexSelect<false> | ClubsIndexSelect<true>;
+    'clubs-list': ClubsListSelect<false> | ClubsListSelect<true>;
+    'clubs-activities': ClubsActivitiesSelect<false> | ClubsActivitiesSelect<true>;
+    'clubs-events': ClubsEventsSelect<false> | ClubsEventsSelect<true>;
+    'clubs-memories': ClubsMemoriesSelect<false> | ClubsMemoriesSelect<true>;
+    'clubs-detail': ClubsDetailSelect<false> | ClubsDetailSelect<true>;
+    'clubs-apex': ClubsApexSelect<false> | ClubsApexSelect<true>;
+    'clubs-came': ClubsCameSelect<false> | ClubsCameSelect<true>;
+    'clubs-code': ClubsCodeSelect<false> | ClubsCodeSelect<true>;
+    'clubs-ewb': ClubsEwbSelect<false> | ClubsEwbSelect<true>;
+    'clubs-scope': ClubsScopeSelect<false> | ClubsScopeSelect<true>;
+    'clubs-cie': ClubsCieSelect<false> | ClubsCieSelect<true>;
+    'clubs-robotics': ClubsRoboticsSelect<false> | ClubsRoboticsSelect<true>;
+    'student-life-sports': StudentLifeSportsSelect<false> | StudentLifeSportsSelect<true>;
+    'student-life-facilities': StudentLifeFacilitiesSelect<false> | StudentLifeFacilitiesSelect<true>;
+    'student-life-discover-mlr': StudentLifeDiscoverMlrSelect<false> | StudentLifeDiscoverMlrSelect<true>;
+    'departments-profile': DepartmentsProfileSelect<false> | DepartmentsProfileSelect<true>;
+    'departments-reels': DepartmentsReelsSelect<false> | DepartmentsReelsSelect<true>;
+    'departments-objectives': DepartmentsObjectivesSelect<false> | DepartmentsObjectivesSelect<true>;
+    'departments-labs': DepartmentsLabsSelect<false> | DepartmentsLabsSelect<true>;
+    'departments-intake': DepartmentsIntakeSelect<false> | DepartmentsIntakeSelect<true>;
+    'departments-achievements': DepartmentsAchievementsSelect<false> | DepartmentsAchievementsSelect<true>;
+    'departments-publications': DepartmentsPublicationsSelect<false> | DepartmentsPublicationsSelect<true>;
+    'departments-placements': DepartmentsPlacementsSelect<false> | DepartmentsPlacementsSelect<true>;
+    'departments-mous': DepartmentsMousSelect<false> | DepartmentsMousSelect<true>;
+    'departments-committees': DepartmentsCommitteesSelect<false> | DepartmentsCommitteesSelect<true>;
+    'departments-subjects': DepartmentsSubjectsSelect<false> | DepartmentsSubjectsSelect<true>;
+    'departments-labels': DepartmentsLabelsSelect<false> | DepartmentsLabelsSelect<true>;
+    'departments-curriculum': DepartmentsCurriculumSelect<false> | DepartmentsCurriculumSelect<true>;
+    'syllabus-documents': SyllabusDocumentsSelect<false> | SyllabusDocumentsSelect<true>;
+    'syllabus-cse': SyllabusCseSelect<false> | SyllabusCseSelect<true>;
+    'syllabus-cse-ds': SyllabusCseDsSelect<false> | SyllabusCseDsSelect<true>;
+    'syllabus-aiml': SyllabusAimlSelect<false> | SyllabusAimlSelect<true>;
+    'syllabus-ece': SyllabusEceSelect<false> | SyllabusEceSelect<true>;
+    'syllabus-eee': SyllabusEeeSelect<false> | SyllabusEeeSelect<true>;
+    'syllabus-mechanical': SyllabusMechanicalSelect<false> | SyllabusMechanicalSelect<true>;
+    'syllabus-aeronautical': SyllabusAeronauticalSelect<false> | SyllabusAeronauticalSelect<true>;
+    'about-composition': AboutCompositionSelect<false> | AboutCompositionSelect<true>;
+    'about-quick-nav': AboutQuickNavSelect<false> | AboutQuickNavSelect<true>;
+    'admissions-mlrit-story': AdmissionsMlritStorySelect<false> | AdmissionsMlritStorySelect<true>;
+    'site-menu': SiteMenuSelect<false> | SiteMenuSelect<true>;
+    'site-side-buttons': SiteSideButtonsSelect<false> | SiteSideButtonsSelect<true>;
+    'site-chatbot': SiteChatbotSelect<false> | SiteChatbotSelect<true>;
+    'site-search': SiteSearchSelect<false> | SiteSearchSelect<true>;
+    'site-not-found': SiteNotFoundSelect<false> | SiteNotFoundSelect<true>;
+    'about-messages-principal': AboutMessagesPrincipalSelect<false> | AboutMessagesPrincipalSelect<true>;
+    'about-messages-dean': AboutMessagesDeanSelect<false> | AboutMessagesDeanSelect<true>;
+    'admissions-how-to-apply': AdmissionsHowToApplySelect<false> | AdmissionsHowToApplySelect<true>;
+    'admissions-eligibility': AdmissionsEligibilitySelect<false> | AdmissionsEligibilitySelect<true>;
+    'admissions-fee-structure': AdmissionsFeeStructureSelect<false> | AdmissionsFeeStructureSelect<true>;
+    'campus-hostels': CampusHostelsSelect<false> | CampusHostelsSelect<true>;
+    'campus-sports': CampusSportsSelect<false> | CampusSportsSelect<true>;
+    'campus-cafeteria': CampusCafeteriaSelect<false> | CampusCafeteriaSelect<true>;
   };
   locale: null;
   widgets: {
@@ -368,6 +532,88 @@ export interface User {
         | 'site/syllabus-regulation'
         | 'site/syllabus-semester'
         | 'admissions/policies'
+        | 'iqac/nav'
+        | 'iqac/distinctiveness'
+        | 'iqac/minutes'
+        | 'iqac/policies'
+        | 'about/financials'
+        | 'about/disclosures'
+        | 'student-life/nss-reports'
+        | 'admissions/quick-nav'
+        | 'academics/quick-nav'
+        | 'placements/shared'
+        | 'placements/overview-hero'
+        | 'research/quick-nav'
+        | 'research/overview'
+        | 'research/about-rdc'
+        | 'research/areas'
+        | 'research/committees'
+        | 'research/facilities'
+        | 'research/centers'
+        | 'research/sponsored-projects'
+        | 'research/scholars'
+        | 'research/doctoral-faculty'
+        | 'research/ipfc'
+        | 'research/publications'
+        | 'research/patents'
+        | 'research/consultancy'
+        | 'research/entrepreneurship'
+        | 'research/policies'
+        | 'examinations/menu'
+        | 'campus/transport'
+        | 'clubs/index'
+        | 'clubs/list'
+        | 'clubs/activities'
+        | 'clubs/events'
+        | 'clubs/memories'
+        | 'clubs/detail'
+        | 'clubs/apex'
+        | 'clubs/came'
+        | 'clubs/code'
+        | 'clubs/ewb'
+        | 'clubs/scope'
+        | 'clubs/cie'
+        | 'clubs/robotics'
+        | 'student-life/sports'
+        | 'student-life/facilities'
+        | 'student-life/discover-mlr'
+        | 'departments/profile'
+        | 'departments/reels'
+        | 'departments/objectives'
+        | 'departments/labs'
+        | 'departments/intake'
+        | 'departments/achievements'
+        | 'departments/publications'
+        | 'departments/placements'
+        | 'departments/mous'
+        | 'departments/committees'
+        | 'departments/subjects'
+        | 'departments/labels'
+        | 'departments/curriculum'
+        | 'syllabus/documents'
+        | 'syllabus/cse'
+        | 'syllabus/cse-ds'
+        | 'syllabus/aiml'
+        | 'syllabus/ece'
+        | 'syllabus/eee'
+        | 'syllabus/mechanical'
+        | 'syllabus/aeronautical'
+        | 'about/composition'
+        | 'about/quick-nav'
+        | 'admissions/mlrit-story'
+        | 'site/menu'
+        | 'site/side-buttons'
+        | 'site/chatbot'
+        | 'site/search'
+        | 'site/not-found'
+        | 'about/messages-principal'
+        | 'about/messages-dean'
+        | 'admissions/how-to-apply'
+        | 'admissions/eligibility'
+        | 'admissions/fee-structure'
+        | 'campus/hostels'
+        | 'campus/sports'
+        | 'campus/cafeteria'
       )[]
     | null;
   /**
@@ -401,6 +647,8 @@ export interface User {
 export interface Media {
   id: number;
   alt?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -625,6 +873,8 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -773,6 +1023,10 @@ export interface HomeHero {
    * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
    */
   poster?: string | null;
+  primaryLabel?: string | null;
+  primaryHref?: string | null;
+  secondaryLabel?: string | null;
+  secondaryHref?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -797,6 +1051,7 @@ export interface HomeStat {
         id?: string | null;
       }[]
     | null;
+  ghostNumber?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -837,6 +1092,12 @@ export interface HomeAchievement {
         id?: string | null;
       }[]
     | null;
+  badge?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  emblem?: string | null;
+  emblemLabel?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -880,6 +1141,10 @@ export interface HomeProgram {
         id?: string | null;
       }[]
     | null;
+  badge?: string | null;
+  ugTab?: string | null;
+  pgTab?: string | null;
+  exploreLabel?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -899,6 +1164,17 @@ export interface HomeWhyMlrit {
    * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
    */
   video?: string | null;
+  eyebrow?: string | null;
+  buttonLabel?: string | null;
+  buttonHref?: string | null;
+  phoneNote?: string | null;
+  phoneNoteMobile?: string | null;
+  phone?: string | null;
+  phoneHref?: string | null;
+  cardEyebrow?: string | null;
+  cardTitle?: string | null;
+  cardText?: string | null;
+  cardCaption?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -971,6 +1247,20 @@ export interface HomeTestimonial {
         id?: string | null;
       }[]
     | null;
+  socialLinks?:
+    | {
+        name?: string | null;
+        linkedin?: string | null;
+        twitter?: string | null;
+        youtube?: string | null;
+        github?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1008,6 +1298,8 @@ export interface HomeEvent {
         id?: string | null;
       }[]
     | null;
+  signature?: string | null;
+  nextButton?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1032,6 +1324,26 @@ export interface HomePlacement {
         id?: string | null;
       }[]
     | null;
+  eyebrow?: string | null;
+  headingLead?: string | null;
+  headingAccent?: string | null;
+  featuredTag?: string | null;
+  featuredTitle?: string | null;
+  featuredCompany?: string | null;
+  featuredNote?: string | null;
+  featuredPoints?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  buttonLabel?: string | null;
+  buttonHref?: string | null;
+  partnersTitle?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1119,6 +1431,21 @@ export interface PlacementsStatistic {
         id?: string | null;
       }[]
     | null;
+  seasonsEyebrow?: string | null;
+  seasonsHeading?: string | null;
+  seasonsHeadingItalic?: string | null;
+  seasonsIntro?: string | null;
+  yearColumn?: string | null;
+  offersColumn?: string | null;
+  companiesColumn?: string | null;
+  highestColumn?: string | null;
+  companyColumn?: string | null;
+  roleColumn?: string | null;
+  packageColumn?: string | null;
+  selectedColumn?: string | null;
+  provisionalBadge?: string | null;
+  topBadge?: string | null;
+  inProgressText?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1152,6 +1479,8 @@ export interface PlacementsMous {
         id?: string | null;
       }[]
     | null;
+  sideNavLabel?: string | null;
+  packagePrefix?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1184,6 +1513,9 @@ export interface PlacementsSupport {
         id?: string | null;
       }[]
     | null;
+  sideNavLabel?: string | null;
+  emailButtonLink?: string | null;
+  callButtonLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1208,6 +1540,25 @@ export interface PlacementsRecruiter {
         id?: string | null;
       }[]
     | null;
+  eyebrow?: string | null;
+  heading?: string | null;
+  headingItalic?: string | null;
+  intro?: string | null;
+  names?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  mouEyebrow?: string | null;
+  mouHeading?: string | null;
+  mouHeadingItalic?: string | null;
+  mouIntro?: string | null;
+  mouPackagePrefix?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1251,6 +1602,10 @@ export interface IqacAqar {
         id?: string | null;
       }[]
     | null;
+  cardLabel?: string | null;
+  helpText?: string | null;
+  helpCallText?: string | null;
+  helpPhone?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1261,11 +1616,13 @@ export interface IqacAqar {
  */
 export interface IqacBestPractice {
   id: number;
-  practices?:
+  heading?: string | null;
+  numberLabel?: string | null;
+  practiceCards?:
     | {
-        n?: string | null;
-        t?: string | null;
-        d?: string | null;
+        title?: string | null;
+        subtitle?: string | null;
+        body?: string | null;
         /**
          * Stable identifier. Generated on save; do not edit.
          */
@@ -1310,6 +1667,8 @@ export interface IqacFunction {
         id?: string | null;
       }[]
     | null;
+  methodologyName?: string | null;
+  navProcessFlow?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1348,6 +1707,8 @@ export interface IqacObjective {
         id?: string | null;
       }[]
     | null;
+  policyBody?: string | null;
+  navGoals?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1358,23 +1719,16 @@ export interface IqacObjective {
  */
 export interface IqacOverview {
   id: number;
-  theInternalQualityAssurance?: string | null;
-  theIqacActsAs?: string | null;
-  throughContinuousMonitoringAnd?: string | null;
   toNurtureACulture?: string | null;
   qualityIsNotAn?: string | null;
-  iqacAlignsInstitutionalActivities?: string | null;
-  institutionalQualityFramework?: string | null;
-  ourCommitmentToQuality?: string | null;
-  iqacIsCommittedTo?: string | null;
   visionMission?: string | null;
   aboutIqac?: string | null;
   iqacMotto?: string | null;
-  framework?: string | null;
-  fullName?: string | null;
   missionHeading?: string | null;
   vision?: string | null;
-  mission?:
+  overviewHeading?: string | null;
+  overviewBody?: string | null;
+  missionPoints?:
     | {
         text?: string | null;
         /**
@@ -1384,20 +1738,12 @@ export interface IqacOverview {
         id?: string | null;
       }[]
     | null;
-  commitments?:
+  qualityPolicyHeading?: string | null;
+  qualityPolicyBody?: string | null;
+  functionsHeading?: string | null;
+  functions?:
     | {
         text?: string | null;
-        /**
-         * Stable identifier. Generated on save; do not edit.
-         */
-        itemId?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  frameworks?:
-    | {
-        code?: string | null;
-        label?: string | null;
         /**
          * Stable identifier. Generated on save; do not edit.
          */
@@ -1439,6 +1785,7 @@ export interface IqacInitiative {
         id?: string | null;
       }[]
     | null;
+  navInitiatives?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1471,6 +1818,8 @@ export interface IqacSupport {
         id?: string | null;
       }[]
     | null;
+  tollFreeNote?: string | null;
+  officeEmail?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1481,17 +1830,11 @@ export interface IqacSupport {
  */
 export interface IqacReport {
   id: number;
-  contentToBeUpdated?: string | null;
-  policyDocuments?: string | null;
-  auditReports?: string | null;
-  aqarReports?: string | null;
-  minutesHeading?: string | null;
-  open?: string | null;
-  aqar?:
+  heading?: string | null;
+  links?:
     | {
         label?: string | null;
         href?: string | null;
-        tag?: string | null;
         /**
          * Stable identifier. Generated on save; do not edit.
          */
@@ -1499,30 +1842,7 @@ export interface IqacReport {
         id?: string | null;
       }[]
     | null;
-  minutes?:
-    | {
-        label?: string | null;
-        href?: string | null;
-        tag?: string | null;
-        /**
-         * Stable identifier. Generated on save; do not edit.
-         */
-        itemId?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  other?:
-    | {
-        label?: string | null;
-        href?: string | null;
-        tag?: string | null;
-        /**
-         * Stable identifier. Generated on save; do not edit.
-         */
-        itemId?: string | null;
-        id?: string | null;
-      }[]
-    | null;
+  comingSoon?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1533,11 +1853,11 @@ export interface IqacReport {
  */
 export interface IqacFeedback {
   id: number;
-  types?:
+  heading?: string | null;
+  links?:
     | {
-        tag?: string | null;
-        title?: string | null;
-        desc?: string | null;
+        label?: string | null;
+        href?: string | null;
         /**
          * Stable identifier. Generated on save; do not edit.
          */
@@ -1545,6 +1865,7 @@ export interface IqacFeedback {
         id?: string | null;
       }[]
     | null;
+  comingSoon?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1555,22 +1876,13 @@ export interface IqacFeedback {
  */
 export interface IqacContact {
   id: number;
-  forQuestionsRelatedTo?: string | null;
-  emailIqac?: string | null;
-  contactDetails?: string | null;
-  sendAQuery?: string | null;
-  sendQuery?: string | null;
-  details?:
-    | {
-        label?: string | null;
-        value?: string | null;
-        /**
-         * Stable identifier. Generated on save; do not edit.
-         */
-        itemId?: string | null;
-        id?: string | null;
-      }[]
-    | null;
+  heading?: string | null;
+  personName?: string | null;
+  designation?: string | null;
+  phoneLabel?: string | null;
+  phone?: string | null;
+  emailLabel?: string | null;
+  email?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1582,7 +1894,6 @@ export interface IqacContact {
 export interface IqacNba {
   id: number;
   theFollowingBTech?: string | null;
-  download?: string | null;
   downloadPdf?: string | null;
   accreditationCycle?: string | null;
   accredited?: string | null;
@@ -1603,6 +1914,25 @@ export interface IqacNba {
         id?: string | null;
       }[]
     | null;
+  aboutAccent?: string | null;
+  aboutBody1?: string | null;
+  aboutBody2?: string | null;
+  facts?:
+    | {
+        val?: string | null;
+        sub?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  programmesAccent?: string | null;
+  dcpHeading?: string | null;
+  dcpAccent?: string | null;
+  dcpLede?: string | null;
+  dcpCycleLabel?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1681,6 +2011,30 @@ export interface ExaminationsAnnualReport {
   contactUs?: string | null;
   examinationReports?: string | null;
   reports?: string | null;
+  sideLabel?: string | null;
+  headingLead?: string | null;
+  reportList?:
+    | {
+        year?: string | null;
+        title?: string | null;
+        description?: string | null;
+        link?: string | null;
+        isExternal?: string | null;
+        isLatest?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  requestLabel?: string | null;
+  requestExternal?: string | null;
+  noteIntro?: string | null;
+  emailLink?: string | null;
+  noteMiddle?: string | null;
+  contactLink?: string | null;
+  noteEnd?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1699,6 +2053,28 @@ export interface ExaminationsCertificate {
   availableDocuments?: string | null;
   applicationForm?: string | null;
   startHere?: string | null;
+  sideLabel?: string | null;
+  headingLead?: string | null;
+  introText?: string | null;
+  /**
+   * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  formPdf?: string | null;
+  contactLink?: string | null;
+  certificateList?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        timeline?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  noteIntro?: string | null;
+  emailLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1732,6 +2108,13 @@ export interface ExaminationsCircular {
   contactUs?: string | null;
   recent?: string | null;
   circulars?: string | null;
+  sideLabel?: string | null;
+  countUnit?: string | null;
+  noteIntro?: string | null;
+  noteMiddle?: string | null;
+  noteEnd?: string | null;
+  emailLink?: string | null;
+  contactLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1751,6 +2134,28 @@ export interface ExaminationsCitizenCharter {
   serviceStandards?: string | null;
   serviceTimelines?: string | null;
   expectFromUs?: string | null;
+  sideLabel?: string | null;
+  headingLead?: string | null;
+  /**
+   * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  charterPdf?: string | null;
+  serviceList?:
+    | {
+        service?: string | null;
+        description?: string | null;
+        timeline?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  escalateIntro?: string | null;
+  emailLink?: string | null;
+  escalateOutro?: string | null;
+  contactLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1772,6 +2177,51 @@ export interface ExaminationsCoe {
   milestones?: string | null;
   functions?: string | null;
   timeline?: string | null;
+  sideLabel?: string | null;
+  frameworkLead?: string | null;
+  introText?: string | null;
+  facts?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  functionsLead?: string | null;
+  functionLabel?: string | null;
+  functionList?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  milestonesLead?: string | null;
+  milestoneList?:
+    | {
+        year?: string | null;
+        event?: string | null;
+        note?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  profilePdf?: string | null;
+  contactLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1789,6 +2239,25 @@ export interface ExaminationsContact {
   mlrInstituteOfTechnology?: string | null;
   coeOfficeAdministrativeBlock?: string | null;
   officeLocation?: string | null;
+  sideLabel?: string | null;
+  contacts?:
+    | {
+        role?: string | null;
+        name?: string | null;
+        purpose?: string | null;
+        phone?: string | null;
+        email?: string | null;
+        isTollFree?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  tollFreeNote?: string | null;
+  emailLink?: string | null;
+  portalLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1841,6 +2310,23 @@ export interface SiteFooter {
         id?: string | null;
       }[]
     | null;
+  usefulTitle?: string | null;
+  usefulLinks?:
+    | {
+        group?: string | null;
+        label?: string | null;
+        href?: string | null;
+        external?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  backToTop?: string | null;
+  cookiesLabel?: string | null;
+  cookiesHref?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1866,6 +2352,36 @@ export interface AboutOverview {
   whatDefinesUs?: string | null;
   ourStory?: string | null;
   mlrit?: string | null;
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  foundedLead?: string | null;
+  foundedMiddle?: string | null;
+  growthLead?: string | null;
+  growthMiddle?: string | null;
+  alumniLead?: string | null;
+  legacyLink?: string | null;
+  timelineLink?: string | null;
+  pillarsHeading?: string | null;
+  pillars?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1905,6 +2421,7 @@ export interface AboutRankingsAward {
         id?: string | null;
       }[]
     | null;
+  awardsHeading?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1933,6 +2450,8 @@ export interface SiteCooky {
       }[]
     | null;
   closing?: string | null;
+  durationLabel?: string | null;
+  kindLabel?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1959,6 +2478,10 @@ export interface AboutTimeline {
         id?: string | null;
       }[]
     | null;
+  eyebrow?: string | null;
+  titleLead?: string | null;
+  titleAccent?: string | null;
+  scrollHint?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2005,6 +2528,26 @@ export interface AboutVisionMission {
   coreValues?: string | null;
   mission?: string | null;
   vision?: string | null;
+  missionPoints?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  valueNames?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2023,6 +2566,31 @@ export interface AcademicsOverview {
   explore?: string | null;
   thread?: string | null;
   open?: string | null;
+  frameworkCards?:
+    | {
+        tag?: string | null;
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  programmeCards?:
+    | {
+        tag?: string | null;
+        title?: string | null;
+        body?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2044,6 +2612,26 @@ export interface AdmissionsBCategory {
   admissions2?: string | null;
   bCategory2?: string | null;
   home?: string | null;
+  heroText?: string | null;
+  contactAdmissionsLink?: string | null;
+  viewFeeStructureLink?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  image?: string | null;
+  imageAlt?: string | null;
+  infoCards?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  getInTouchLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2065,6 +2653,54 @@ export interface AdmissionsFee {
   feeRevisionNote?: string | null;
   tuitionYear?: string | null;
   programme?: string | null;
+  feeCards?:
+    | {
+        degree?: string | null;
+        title?: string | null;
+        via?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  feeRows?:
+    | {
+        degree?: string | null;
+        programme?: string | null;
+        tuition?: string | null;
+        total?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  otherFees?:
+    | {
+        label?: string | null;
+        amount?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  howToApplyLink?: string | null;
+  paymentModes?:
+    | {
+        mode?: string | null;
+        detail?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2079,6 +2715,270 @@ export interface AdmissionsWhyMlrit {
   everyLetterOfMlrit?: string | null;
   scrollToExplore?: string | null;
   youCanFeel?: string | null;
+  introTitleSecondLine?: string | null;
+  introText?: string | null;
+  campusLabel?: string | null;
+  campusTitle?: string | null;
+  campusTitleItalic?: string | null;
+  campusTitleSecondLine?: string | null;
+  campusText?: string | null;
+  campusButton?: string | null;
+  campusButtonLink?: string | null;
+  campusStats?:
+    | {
+        number?: number | null;
+        suffix?: string | null;
+        unit?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  campusImage?: string | null;
+  campusImageAlt?: string | null;
+  campusImageCaption?: string | null;
+  campusGallery?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  placementsLabel?: string | null;
+  /**
+   * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  placementsVideo?: string | null;
+  placementsTitle?: string | null;
+  placementsTitleItalic?: string | null;
+  placementsText?: string | null;
+  placementsButton?: string | null;
+  placementsButtonLink?: string | null;
+  placementsStats?:
+    | {
+        number?: number | null;
+        suffix?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  placementsTableTitle?: string | null;
+  placementsRows?:
+    | {
+        company?: string | null;
+        role?: string | null;
+        packageAmount?: string | null;
+        offers?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  placementsLogosTitle?: string | null;
+  placementsLogos?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  safetyLabel?: string | null;
+  safetyTitle?: string | null;
+  safetyTitleItalic?: string | null;
+  safetyCards?:
+    | {
+        eyebrow?: string | null;
+        title?: string | null;
+        body?: string | null;
+        points?: string | null;
+        links?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  posterImage?: string | null;
+  posterImageAlt?: string | null;
+  posterLabel?: string | null;
+  posterTitle?: string | null;
+  posterText?: string | null;
+  posterFacts?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  posterButton?: string | null;
+  posterButtonLink?: string | null;
+  innovationLabel?: string | null;
+  innovationTitle?: string | null;
+  innovationTitleItalic?: string | null;
+  innovationText?: string | null;
+  innovationStats?:
+    | {
+        number?: number | null;
+        suffix?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  innovationImage?: string | null;
+  innovationImageAlt?: string | null;
+  innovationImageCaption?: string | null;
+  innovationGallery?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  innovationLinks?:
+    | {
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  facilitiesLabel?: string | null;
+  facilitiesTitle?: string | null;
+  facilitiesTitleItalic?: string | null;
+  facilitiesText?: string | null;
+  facilitiesButton?: string | null;
+  facilitiesButtonLink?: string | null;
+  facilitiesPoints?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  facilitiesCards?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        title?: string | null;
+        sub?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  clubsLabel?: string | null;
+  clubsTitle?: string | null;
+  clubsTitleItalic?: string | null;
+  clubsText?: string | null;
+  clubsStats?:
+    | {
+        number?: number | null;
+        suffix?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  clubsListTitle?: string | null;
+  clubsList?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  clubsButton?: string | null;
+  clubsButtonLink?: string | null;
+  clubsPhotos?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  closingLabel?: string | null;
+  closingTitle?: string | null;
+  closingTitleItalic?: string | null;
+  closingText?: string | null;
+  closingLinks?:
+    | {
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2102,6 +3002,157 @@ export interface ChroniclesOverview {
   volVNo23?: string | null;
   springEdition?: string | null;
   mostRead?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  logo?: string | null;
+  tickerLabel?: string | null;
+  menu?:
+    | {
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  leadSection?: string | null;
+  leadTitle?: string | null;
+  leadSummary?: string | null;
+  leadByline?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  leadImage?: string | null;
+  leadLink?: string | null;
+  leadBody?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  briefItems?:
+    | {
+        date?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  liveStatus?: string | null;
+  liveEmptyStatus?: string | null;
+  liveEmptyText?: string | null;
+  mostReadStories?:
+    | {
+        section?: string | null;
+        title?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  recentHeading?: string | null;
+  recentStories?:
+    | {
+        section?: string | null;
+        title?: string | null;
+        meta?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        img?: string | null;
+        href?: string | null;
+        dek?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  issueHeading?: string | null;
+  issueStories?:
+    | {
+        section?: string | null;
+        title?: string | null;
+        meta?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        img?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  photoHeading?: string | null;
+  photoEssay?:
+    | {
+        tag?: string | null;
+        title?: string | null;
+        href?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        img?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  archiveHeading?: string | null;
+  archiveStories?:
+    | {
+        section?: string | null;
+        title?: string | null;
+        meta?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        img?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  newslettersHeading?: string | null;
+  newslettersNote?: string | null;
+  newsletterKicker?: string | null;
+  newsletterButton?: string | null;
+  newsletters?:
+    | {
+        label?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2115,6 +3166,22 @@ export interface DepartmentsPg {
   fourResearchLedM?: string | null;
   exploreMbaProgramme?: string | null;
   mTech?: string | null;
+  mTechItalic?: string | null;
+  specialisations?:
+    | {
+        code?: string | null;
+        name?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  mbaHeading?: string | null;
+  mbaItalic?: string | null;
+  mbaButtonLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2128,6 +3195,7 @@ export interface DepartmentsUg {
   everyBTechBranch?: string | null;
   engineering?: string | null;
   open?: string | null;
+  engineeringItalic?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2147,6 +3215,60 @@ export interface ExaminationsDownload {
   documents?: string | null;
   calendars?: string | null;
   forms?: string | null;
+  sideLabel?: string | null;
+  formsLead?: string | null;
+  formList?:
+    | {
+        badge?: string | null;
+        label?: string | null;
+        description?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  policyEyebrow?: string | null;
+  policyLead?: string | null;
+  policyList?:
+    | {
+        badge?: string | null;
+        label?: string | null;
+        description?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  calendarsLead?: string | null;
+  calendarList?:
+    | {
+        year?: string | null;
+        label?: string | null;
+        description?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        isCurrent?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2169,6 +3291,24 @@ export interface ExaminationsFeeResult {
   howToPay?: string | null;
   results?: string | null;
   results2?: string | null;
+  sideLabel?: string | null;
+  portalLink?: string | null;
+  stepsLead?: string | null;
+  steps?:
+    | {
+        number?: string | null;
+        title?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  resultsLead?: string | null;
+  resultsLink?: string | null;
+  contactLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2185,6 +3325,31 @@ export interface ExaminationsNotification {
   coeMlrinstitutionsAcIn?: string | null;
   new?: string | null;
   notifications?: string | null;
+  sideLabel?: string | null;
+  countUnit?: string | null;
+  headingLead?: string | null;
+  notificationList?:
+    | {
+        title?: string | null;
+        category?: string | null;
+        date?: string | null;
+        isNew?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  noteIntro?: string | null;
+  emailLink?: string | null;
+  noteMiddle?: string | null;
+  phone?: string | null;
+  phoneLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2207,6 +3372,43 @@ export interface ExaminationsPyq {
   undergraduate?: string | null;
   text7Zip?: string | null;
   postgraduate?: string | null;
+  sideLabel?: string | null;
+  btechHeading?: string | null;
+  btechPapers?:
+    | {
+        year?: string | null;
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pgHeading?: string | null;
+  pgPapers?:
+    | {
+        year?: string | null;
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  setSingular?: string | null;
+  setPlural?: string | null;
+  fileNote?: string | null;
+  noteIntro?: string | null;
+  portalLink?: string | null;
+  noteExtractor?: string | null;
+  winrarLink?: string | null;
+  noteOr?: string | null;
+  sevenZipLink?: string | null;
+  noteEnd?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2223,6 +3425,47 @@ export interface ExaminationsRegulation {
   allRegulations?: string | null;
   programme?: string | null;
   regulations?: string | null;
+  sideLabel?: string | null;
+  regulationList?:
+    | {
+        code?: string | null;
+        title?: string | null;
+        years?: string | null;
+        status?: string | null;
+        summary?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  documentList?:
+    | {
+        regulation?: string | null;
+        badge?: string | null;
+        label?: string | null;
+        description?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  viewLabel?: string | null;
+  downloadLabel?: string | null;
+  noteIntro?: string | null;
+  /**
+   * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  policyPdf?: string | null;
+  noteMiddle?: string | null;
+  supportLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2247,6 +3490,26 @@ export interface ExaminationsStudentVerification {
   contactUs?: string | null;
   step1?: string | null;
   step2?: string | null;
+  sideLabel?: string | null;
+  /**
+   * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  formPdf?: string | null;
+  submitText?: string | null;
+  emailLink?: string | null;
+  useCases?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  wesNote?: string | null;
+  officeLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2264,6 +3527,36 @@ export interface ExaminationsTimetableExternal {
   coeOffice?: string | null;
   circulars?: string | null;
   schedules?: string | null;
+  sideLabel?: string | null;
+  tabInternal?: string | null;
+  internalLink?: string | null;
+  tabExternal?: string | null;
+  externalLink?: string | null;
+  countLead?: string | null;
+  countUnit?: string | null;
+  headingLead?: string | null;
+  timetables?:
+    | {
+        title?: string | null;
+        programme?: string | null;
+        regulation?: string | null;
+        period?: string | null;
+        isCurrent?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  noteIntro?: string | null;
+  circularsLink?: string | null;
+  noteMiddle?: string | null;
+  coeLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2280,6 +3573,34 @@ export interface ExaminationsTimetableInternal {
   current?: string | null;
   coeOffice?: string | null;
   schedules?: string | null;
+  sideLabel?: string | null;
+  tabInternal?: string | null;
+  internalLink?: string | null;
+  tabExternal?: string | null;
+  externalLink?: string | null;
+  countLead?: string | null;
+  countUnit?: string | null;
+  headingLead?: string | null;
+  timetables?:
+    | {
+        title?: string | null;
+        programme?: string | null;
+        regulation?: string | null;
+        period?: string | null;
+        isCurrent?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  noteIntro?: string | null;
+  coeLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2290,23 +3611,25 @@ export interface ExaminationsTimetableInternal {
  */
 export interface IqacComposition {
   id: number;
-  anAcclaimedAcademicianAnd?: string | null;
-  sheHasOrganisedAnd?: string | null;
-  theIqacFunctionsAs?: string | null;
-  theIqacFunctionsAs2?: string | null;
-  tcosSmartMaterialsHigher?: string | null;
-  densityFunctionalTheoryTransparent?: string | null;
-  hyderabadCentralUniversity?: string | null;
-  iqacMemberComposition?: string | null;
-  mScPhD?: string | null;
-  drRadhikaDeviV?: string | null;
-  specialisation?: string | null;
-  researchFocus?: string | null;
-  qualification?: string | null;
-  iqacMembers?: string | null;
-  headIqac?: string | null;
-  category?: string | null;
-  position?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  serialColumn?: string | null;
+  nameColumn?: string | null;
+  designationColumn?: string | null;
+  roleColumn?: string | null;
+  members?:
+    | {
+        group?: string | null;
+        name?: string | null;
+        designation?: string | null;
+        role?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2323,6 +3646,18 @@ export interface IqacNaac {
   iqacMlrinstitutionsAcIn?: string | null;
   accreditation?: string | null;
   document?: string | null;
+  headingAccent?: string | null;
+  navDocuments?: string | null;
+  documents?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2339,6 +3674,21 @@ export interface PlacementsDrive {
   placement?: string | null;
   onCampus?: string | null;
   drives?: string | null;
+  photos?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        src?: string | null;
+        alt?: string | null;
+        caption?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2359,6 +3709,36 @@ export interface PlacementsGlobalCertification {
   programmes?: string | null;
   partner?: string | null;
   degree?: string | null;
+  sideNavLabel?: string | null;
+  certCards?:
+    | {
+        name?: string | null;
+        issuer?: string | null;
+        description?: string | null;
+        skills?: string | null;
+        studentsCount?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        logoSrc?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  whyCards?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2374,6 +3754,30 @@ export interface PlacementsIndustryReadiness {
   curriculum?: string | null;
   training?: string | null;
   areas?: string | null;
+  sideNavLabel?: string | null;
+  modules?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        items?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  branches?:
+    | {
+        branch?: string | null;
+        curriculum?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2392,6 +3796,39 @@ export interface PlacementsOverview {
   begin?: string | null;
   whyMlrit?: string | null;
   overview?: string | null;
+  sideNavLabel?: string | null;
+  headingLead?: string | null;
+  dropCap?: string | null;
+  introText?: string | null;
+  metricWord?: string | null;
+  reasonsHeading?: string | null;
+  reasonsIntro?: string | null;
+  reasonWord?: string | null;
+  reasons?:
+    | {
+        heading?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  exploreHeading?: string | null;
+  exploreWord?: string | null;
+  exploreCards?:
+    | {
+        label?: string | null;
+        desc?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2422,6 +3859,8 @@ export interface ResearchDownload {
         id?: string | null;
       }[]
     | null;
+  downloadLabel?: string | null;
+  requestLabel?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2439,6 +3878,22 @@ export interface ResearchSupport {
   rDCellResearch?: string | null;
   phoneToBeUpdated?: string | null;
   officeLocation?: string | null;
+  contacts?:
+    | {
+        name?: string | null;
+        role?: string | null;
+        phone?: string | null;
+        email?: string | null;
+        purpose?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  officeEmail?: string | null;
+  navLabel?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2458,6 +3913,47 @@ export interface StudentLifeOverview {
   engagements?: string | null;
   welcomeToStudentLife?: string | null;
   mlrInstituteOfTechnology?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroImage?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  personImage?: string | null;
+  personAlt?: string | null;
+  heroQuote?: string | null;
+  memoryPhotos?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        alt?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  welcomeJoiner?: string | null;
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  engagementsImage?: string | null;
+  engagementsAlt?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2490,6 +3986,99 @@ export interface AdmissionsOverview {
   yourSeat?: string | null;
   types?: string | null;
   home?: string | null;
+  heroBackgroundWord?: string | null;
+  heroTitle?: string | null;
+  heroTitleItalic?: string | null;
+  whyMlritLink?: string | null;
+  bCategoryLink?: string | null;
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        sub?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  stepsImage?: string | null;
+  stepsImageAlt?: string | null;
+  stepWord?: string | null;
+  stepOfWord?: string | null;
+  steps?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  checkDetailsLink?: string | null;
+  bCatDetailsLink?: string | null;
+  scholarshipCards?:
+    | {
+        title?: string | null;
+        sub?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  valuesEyebrow?: string | null;
+  valuesTitle?: string | null;
+  valuesTitleItalic?: string | null;
+  valuesText?: string | null;
+  valuesPhotoAlt?: string | null;
+  valuesFirstRow?:
+    | {
+        word?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        photo?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  valuesSecondRow?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        photo?: string | null;
+        word?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  viewFeeStructureLink?: string | null;
+  exploreScholarshipsLink?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  feesImage?: string | null;
+  feesImageAlt?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2519,6 +4108,94 @@ export interface AdmissionsCounselling {
   admissionsMlrinstitutionsAcIn?: string | null;
   needHelpWithAdmissions?: string | null;
   admissionsHelpdesk?: string | null;
+  steps?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  schedules?:
+    | {
+        title?: string | null;
+        rounds?: string | null;
+        note?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  documents?:
+    | {
+        title?: string | null;
+        items?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  cutoffText?: string | null;
+  cutoffCardTitle?: string | null;
+  cutoffCardText?: string | null;
+  cutoffButton?: string | null;
+  /**
+   * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  cutoffPdf?: string | null;
+  cutoffDownloadName?: string | null;
+  instructions?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  bCategoryTitle?: string | null;
+  bCategoryEligibility?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  bCategorySteps?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  bCategoryForm?: string | null;
+  phoneNumbers?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2546,6 +4223,64 @@ export interface AdmissionsSupport {
   contact?: string | null;
   email?: string | null;
   name?: string | null;
+  resultWord?: string | null;
+  resultsWord?: string | null;
+  noResultsText?: string | null;
+  noResultsHint?: string | null;
+  faqs?:
+    | {
+        question?: string | null;
+        answer?: string | null;
+        searchWords?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  serialNumberHeading?: string | null;
+  noEmailText?: string | null;
+  noEmailTextMobile?: string | null;
+  contacts?:
+    | {
+        name?: string | null;
+        designation?: string | null;
+        phone?: string | null;
+        email?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  reachUsText?: string | null;
+  enquiryPhones?:
+    | {
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  eapcetCodeValue?: string | null;
+  helpCards?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        sub?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2561,6 +4296,26 @@ export interface AdmissionsScholarship {
   telanganaEpassPortal?: string | null;
   applicationsAreProcessedAt?: string | null;
   governmentExternalSchemes?: string | null;
+  sideMenuLabel?: string | null;
+  eligibilityHeading?: string | null;
+  benefitHeading?: string | null;
+  howToApplyHeading?: string | null;
+  scholarships?:
+    | {
+        badge?: string | null;
+        title?: string | null;
+        amount?: string | null;
+        eligibility?: string | null;
+        benefit?: string | null;
+        howToApply?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  epassPortalLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2572,6 +4327,36 @@ export interface AdmissionsScholarship {
 export interface AdmissionsByDegree {
   id: number;
   admissionCriteria?: string | null;
+  programmes?:
+    | {
+        degree?: string | null;
+        abbreviation?: string | null;
+        name?: string | null;
+        seats?: number | null;
+        duration?: string | null;
+        description?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  seatsWord?: string | null;
+  exploreButton?: string | null;
+  criteria?:
+    | {
+        degree?: string | null;
+        exam?: string | null;
+        qualification?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2590,6 +4375,64 @@ export interface ExaminationsSyllabus {
   step2Regulation?: string | null;
   step3Semester?: string | null;
   noSemestersAvailableFor?: string | null;
+  sideLabel?: string | null;
+  departments?:
+    | {
+        code?: string | null;
+        shortName?: string | null;
+        name?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  soonLabel?: string | null;
+  regulations?:
+    | {
+        code?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  semesters?:
+    | {
+        number?: number | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  fullSyllabusText?: string | null;
+  fullSyllabuses?:
+    | {
+        department?: string | null;
+        heading?: string | null;
+        title?: string | null;
+        details?: string | null;
+        file?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  downloadLabel?: string | null;
+  subjectSingular?: string | null;
+  subjectPlural?: string | null;
+  subjectsHint?: string | null;
+  theoryLabel?: string | null;
+  labLabel?: string | null;
+  portalLink?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2605,6 +4448,66 @@ export interface PlacementsAlumnus {
   contactTPCell?: string | null;
   alumniNetwork?: string | null;
   member?: string | null;
+  sideNavLabel?: string | null;
+  headingLead?: string | null;
+  intro?: string | null;
+  introSecond?: string | null;
+  cards?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  portalTooltip?: string | null;
+  contactButtonLink?: string | null;
+  globeEyebrow?: string | null;
+  globeHeading?: string | null;
+  globeHeadingItalic?: string | null;
+  globeIntro?: string | null;
+  globeHintHighlight?: string | null;
+  globeHint?: string | null;
+  globeWatermark?: string | null;
+  mobileHint?: string | null;
+  placementWord?: string | null;
+  placementsWord?: string | null;
+  companyWord?: string | null;
+  companiesWord?: string | null;
+  countries?:
+    | {
+        name?: string | null;
+        flag?: string | null;
+        lat?: number | null;
+        lon?: number | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  companies?:
+    | {
+        country?: string | null;
+        company?: string | null;
+        location?: string | null;
+        role?: string | null;
+        package?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        logo?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2618,6 +4521,27 @@ export interface AboutInternalGovernance {
   thePeopleWhoLead?: string | null;
   principal?: string | null;
   leadership?: string | null;
+  headingLead?: string | null;
+  leaders?:
+    | {
+        tag?: string | null;
+        name?: string | null;
+        role?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        message?: string | null;
+        accent?: string | null;
+        video?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  playLabel?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2644,6 +4568,21 @@ export interface SiteFacultyProfile {
   publications?: string | null;
   profile?: string | null;
   patents?: string | null;
+  heroEyebrow?: string | null;
+  experienceYears?: string | null;
+  orcid?: string | null;
+  backLink?: string | null;
+  departmentNames?:
+    | {
+        dept?: string | null;
+        name?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2655,6 +4594,18 @@ export interface SiteFacultyProfile {
 export interface SiteResearchProfile {
   id: number;
   researchAreas?: string | null;
+  browseLead?: string | null;
+  browseLinks?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2670,6 +4621,14 @@ export interface SiteSyllabusRegulation {
   syllabus?: string | null;
   subject?: string | null;
   code?: string | null;
+  heroEyebrow?: string | null;
+  heroTitle?: string | null;
+  heroItalic?: string | null;
+  heroText?: string | null;
+  notPublished?: string | null;
+  backLink?: string | null;
+  yearSemester?: string | null;
+  semesterTitle?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2686,6 +4645,18 @@ export interface SiteSyllabusSemester {
   courses?: string | null;
   subject?: string | null;
   code?: string | null;
+  heroEyebrow?: string | null;
+  heroTitle?: string | null;
+  heroItalic?: string | null;
+  heroText?: string | null;
+  coursesItalic?: string | null;
+  notPublished?: string | null;
+  backLink?: string | null;
+  subjectCount?: string | null;
+  otherSemestersItalic?: string | null;
+  otherSemestersText?: string | null;
+  semesterButton?: string | null;
+  regulationButton?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2709,6 +4680,4347 @@ export interface AdmissionsPolicy {
   convenerQuota?: string | null;
   ugcHelpline?: string | null;
   category?: string | null;
+  criteriaTitle?: string | null;
+  criteriaText?: string | null;
+  criteriaPoints?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  reservationTitle?: string | null;
+  reservationText?: string | null;
+  reservationRows?:
+    | {
+        category?: string | null;
+        convener?: string | null;
+        management?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  conductTitle?: string | null;
+  conductPoints?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  raggingTitle?: string | null;
+  raggingText?: string | null;
+  raggingPoints?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  ugcHelplineNumber?: string | null;
+  mlritHelplineNumber?: string | null;
+  grievanceTitle?: string | null;
+  grievanceLevels?:
+    | {
+        title?: string | null;
+        detail?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "iqac-nav".
+ */
+export interface IqacNav {
+  id: number;
+  tabs?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "iqac-distinctiveness".
+ */
+export interface IqacDistinctiveness {
+  id: number;
+  headerEyebrow?: string | null;
+  headerTitle?: string | null;
+  headerItalic?: string | null;
+  headerDek?: string | null;
+  heading?: string | null;
+  intro?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  groups?:
+    | {
+        heading?: string | null;
+        bullets?: string | null;
+        paragraph?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "iqac-minutes".
+ */
+export interface IqacMinute {
+  id: number;
+  headerEyebrow?: string | null;
+  headerTitle?: string | null;
+  headerItalic?: string | null;
+  headerDek?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  documents?:
+    | {
+        tag?: string | null;
+        label?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openLabel?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "iqac-policies".
+ */
+export interface IqacPolicy {
+  id: number;
+  headerEyebrow?: string | null;
+  headerTitle?: string | null;
+  headerItalic?: string | null;
+  headerDek?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  documents?:
+    | {
+        tag?: string | null;
+        label?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openLabel?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-financials".
+ */
+export interface AboutFinancial {
+  id: number;
+  headerEyebrow?: string | null;
+  headerTitle?: string | null;
+  headerItalic?: string | null;
+  headerDek?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  documents?:
+    | {
+        tag?: string | null;
+        label?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openLabel?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-disclosures".
+ */
+export interface AboutDisclosure {
+  id: number;
+  headerEyebrow?: string | null;
+  headerTitle?: string | null;
+  headerItalic?: string | null;
+  headerDek?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  documents?:
+    | {
+        tag?: string | null;
+        label?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openLabel?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-life-nss-reports".
+ */
+export interface StudentLifeNssReport {
+  id: number;
+  headerEyebrow?: string | null;
+  headerTitle?: string | null;
+  headerItalic?: string | null;
+  headerDek?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  documents?:
+    | {
+        tag?: string | null;
+        label?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openLabel?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-quick-nav".
+ */
+export interface AdmissionsQuickNav {
+  id: number;
+  links?:
+    | {
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  sectionLinks?:
+    | {
+        page?: string | null;
+        anchor?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "academics-quick-nav".
+ */
+export interface AcademicsQuickNav {
+  id: number;
+  links?:
+    | {
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  sectionLinks?:
+    | {
+        page?: string | null;
+        anchor?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placements-shared".
+ */
+export interface PlacementsShared {
+  id: number;
+  contactName?: string | null;
+  contactDesignation?: string | null;
+  mobileLabel?: string | null;
+  mobile?: string | null;
+  dialNumber?: string | null;
+  emailLabel?: string | null;
+  email?: string | null;
+  menu?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placements-overview-hero".
+ */
+export interface PlacementsOverviewHero {
+  id: number;
+  eyebrow?: string | null;
+  headingLead?: string | null;
+  headingItalic?: string | null;
+  headingEnd?: string | null;
+  introLead?: string | null;
+  introBold?: string | null;
+  introTail?: string | null;
+  statWord?: string | null;
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        sub?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  recruitersHeading?: string | null;
+  recruiters?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  primaryButton?: string | null;
+  primaryButtonLink?: string | null;
+  secondaryButton?: string | null;
+  secondaryButtonLink?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-quick-nav".
+ */
+export interface ResearchQuickNav {
+  id: number;
+  tabs?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-overview".
+ */
+export interface ResearchOverview {
+  id: number;
+  projectsEyebrow?: string | null;
+  projectsTitle?: string | null;
+  projectsAccent?: string | null;
+  projectsIntro?: string | null;
+  projectsStats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  partnersHeading?: string | null;
+  partners?:
+    | {
+        name?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  projectsButton?: string | null;
+  projectsLink?: string | null;
+  centresEyebrow?: string | null;
+  centresTitle?: string | null;
+  centresAccent?: string | null;
+  centresIntro?: string | null;
+  centres?:
+    | {
+        code?: string | null;
+        name?: string | null;
+        description?: string | null;
+        areas?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  centresButton?: string | null;
+  centresLink?: string | null;
+  policiesEyebrow?: string | null;
+  policiesTitle?: string | null;
+  policiesAccent?: string | null;
+  policiesIntro?: string | null;
+  policies?:
+    | {
+        name?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  policiesButton?: string | null;
+  policiesLink?: string | null;
+  publicationsEyebrow?: string | null;
+  publicationsTitle?: string | null;
+  publicationsAccent?: string | null;
+  publicationsIntro?: string | null;
+  publicationYears?:
+    | {
+        year?: string | null;
+        count?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  publicationsButton?: string | null;
+  publicationsLink?: string | null;
+  patentsButton?: string | null;
+  patentsLink?: string | null;
+  contactEyebrow?: string | null;
+  contactTitle?: string | null;
+  contactAccent?: string | null;
+  contactIntro?: string | null;
+  contactRole?: string | null;
+  contactName?: string | null;
+  contactInstitute?: string | null;
+  phoneLabel?: string | null;
+  phone?: string | null;
+  emailLabel?: string | null;
+  email?: string | null;
+  officeLabel?: string | null;
+  officeAddress?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  contactButton?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-about-rdc".
+ */
+export interface ResearchAboutRdc {
+  id: number;
+  eyebrow?: string | null;
+  titleLead?: string | null;
+  titleAccent?: string | null;
+  paragraphs?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  quote?: string | null;
+  quoteBy?: string | null;
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-areas".
+ */
+export interface ResearchArea {
+  id: number;
+  eyebrow?: string | null;
+  titleLead?: string | null;
+  titleAccent?: string | null;
+  intro?: string | null;
+  departments?:
+    | {
+        name?: string | null;
+        areas?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-committees".
+ */
+export interface ResearchCommittee {
+  id: number;
+  eyebrow?: string | null;
+  titleLead?: string | null;
+  titleAccent?: string | null;
+  intro?: string | null;
+  committees?:
+    | {
+        code?: string | null;
+        name?: string | null;
+        description?: string | null;
+        duties?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-facilities".
+ */
+export interface ResearchFacility {
+  id: number;
+  eyebrow?: string | null;
+  titleLead?: string | null;
+  titleAccent?: string | null;
+  intro?: string | null;
+  labs?:
+    | {
+        name?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-centers".
+ */
+export interface ResearchCenter {
+  id: number;
+  b1Eyebrow?: string | null;
+  b1Title?: string | null;
+  b1Italic?: string | null;
+  b2Text?: string | null;
+  b3Items?:
+    | {
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Eyebrow?: string | null;
+  b4Title?: string | null;
+  b4Italic?: string | null;
+  b5Text?: string | null;
+  b6Items?:
+    | {
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b7Eyebrow?: string | null;
+  b7Title?: string | null;
+  b7Italic?: string | null;
+  b8Text?: string | null;
+  b9Items?:
+    | {
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-sponsored-projects".
+ */
+export interface ResearchSponsoredProject {
+  id: number;
+  b1Items?:
+    | {
+        num?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b2Eyebrow?: string | null;
+  b2Title?: string | null;
+  b2Italic?: string | null;
+  b3Text?: string | null;
+  b4Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        c3?: string | null;
+        c4?: string | null;
+        c5?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Eyebrow?: string | null;
+  b5Title?: string | null;
+  b5Italic?: string | null;
+  b6Text?: string | null;
+  b7Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b8Eyebrow?: string | null;
+  b8Title?: string | null;
+  b8Italic?: string | null;
+  b9Text?: string | null;
+  b10Label?: string | null;
+  b10Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-scholars".
+ */
+export interface ResearchScholar {
+  id: number;
+  b1Eyebrow?: string | null;
+  b1Title?: string | null;
+  b1Italic?: string | null;
+  b2Text?: string | null;
+  b3Text?: string | null;
+  b4Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        c3?: string | null;
+        c4?: string | null;
+        c5?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Caption?: string | null;
+  b5Eyebrow?: string | null;
+  b5Title?: string | null;
+  b5Italic?: string | null;
+  b6Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-doctoral-faculty".
+ */
+export interface ResearchDoctoralFaculty {
+  id: number;
+  b1Eyebrow?: string | null;
+  b1Title?: string | null;
+  b1Italic?: string | null;
+  b2Items?:
+    | {
+        name?: string | null;
+        tag?: string | null;
+        detail?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b3Eyebrow?: string | null;
+  b3Title?: string | null;
+  b3Italic?: string | null;
+  b4Items?:
+    | {
+        name?: string | null;
+        tag?: string | null;
+        detail?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Eyebrow?: string | null;
+  b5Title?: string | null;
+  b5Italic?: string | null;
+  b6Items?:
+    | {
+        name?: string | null;
+        tag?: string | null;
+        detail?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b7Eyebrow?: string | null;
+  b7Title?: string | null;
+  b7Italic?: string | null;
+  b8Items?:
+    | {
+        name?: string | null;
+        tag?: string | null;
+        detail?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-ipfc".
+ */
+export interface ResearchIpfc {
+  id: number;
+  b1Items?:
+    | {
+        num?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b2Text?: string | null;
+  b3Eyebrow?: string | null;
+  b3Title?: string | null;
+  b3Italic?: string | null;
+  b4Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Eyebrow?: string | null;
+  b5Title?: string | null;
+  b5Italic?: string | null;
+  b6Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b7Eyebrow?: string | null;
+  b7Title?: string | null;
+  b7Italic?: string | null;
+  b8Text?: string | null;
+  b9Label?: string | null;
+  b9Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-publications".
+ */
+export interface ResearchPublication {
+  id: number;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  b1Src?: string | null;
+  b1Alt?: string | null;
+  b2Eyebrow?: string | null;
+  b2Title?: string | null;
+  b2Italic?: string | null;
+  b3Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Eyebrow?: string | null;
+  b4Title?: string | null;
+  b4Italic?: string | null;
+  b5Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b6Eyebrow?: string | null;
+  b6Title?: string | null;
+  b6Italic?: string | null;
+  b7Text?: string | null;
+  b8Label?: string | null;
+  b8Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-patents".
+ */
+export interface ResearchPatent {
+  id: number;
+  b1Items?:
+    | {
+        num?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b2Eyebrow?: string | null;
+  b2Title?: string | null;
+  b2Italic?: string | null;
+  b3Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b3Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        c3?: string | null;
+        c4?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Eyebrow?: string | null;
+  b4Title?: string | null;
+  b4Italic?: string | null;
+  b5Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b6Eyebrow?: string | null;
+  b6Title?: string | null;
+  b6Italic?: string | null;
+  b7Text?: string | null;
+  b8Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-consultancy".
+ */
+export interface ResearchConsultancy {
+  id: number;
+  b1Eyebrow?: string | null;
+  b1Title?: string | null;
+  b1Italic?: string | null;
+  b2Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b3Eyebrow?: string | null;
+  b3Title?: string | null;
+  b3Italic?: string | null;
+  b4Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Eyebrow?: string | null;
+  b5Title?: string | null;
+  b5Italic?: string | null;
+  b6Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b6Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        c3?: string | null;
+        c4?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b7Text?: string | null;
+  b8Eyebrow?: string | null;
+  b8Title?: string | null;
+  b8Italic?: string | null;
+  b9Text?: string | null;
+  b10Label?: string | null;
+  b10Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-entrepreneurship".
+ */
+export interface ResearchEntrepreneurship {
+  id: number;
+  b1Eyebrow?: string | null;
+  b1Title?: string | null;
+  b1Italic?: string | null;
+  b2Text?: string | null;
+  b3Text?: string | null;
+  b3Attribution?: string | null;
+  b4Eyebrow?: string | null;
+  b4Title?: string | null;
+  b4Italic?: string | null;
+  b5Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b6Eyebrow?: string | null;
+  b6Title?: string | null;
+  b6Italic?: string | null;
+  b7Text?: string | null;
+  b8Label?: string | null;
+  b8Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-policies".
+ */
+export interface ResearchPolicy {
+  id: number;
+  b1Eyebrow?: string | null;
+  b1Title?: string | null;
+  b1Italic?: string | null;
+  b2Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b3Eyebrow?: string | null;
+  b3Title?: string | null;
+  b3Italic?: string | null;
+  b4Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Eyebrow?: string | null;
+  b5Title?: string | null;
+  b5Italic?: string | null;
+  b6Text?: string | null;
+  b7Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b7Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b7Caption?: string | null;
+  b8Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b8Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b8Caption?: string | null;
+  b9Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b9Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b9Caption?: string | null;
+  b10Eyebrow?: string | null;
+  b10Title?: string | null;
+  b10Italic?: string | null;
+  b11Items?:
+    | {
+        label?: string | null;
+        sub?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "examinations-menu".
+ */
+export interface ExaminationsMenu {
+  id: number;
+  items?:
+    | {
+        label?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-transport".
+ */
+export interface CampusTransport {
+  id: number;
+  eyebrow?: string | null;
+  title?: string | null;
+  titleItalic?: string | null;
+  intro?: string | null;
+  searchPlaceholder?: string | null;
+  routeCount?: string | null;
+  noResults?: string | null;
+  viaLabel?: string | null;
+  routeLabel?: string | null;
+  destination?: string | null;
+  stopCount?: string | null;
+  distance?: string | null;
+  inchargeLabel?: string | null;
+  driverLabel?: string | null;
+  mapNote?: string | null;
+  mapUnavailable?: string | null;
+  mapFollow?: string | null;
+  mapFree?: string | null;
+  mapOverview?: string | null;
+  mapStartsAt?: string | null;
+  mapPassed?: string | null;
+  mapArrived?: string | null;
+  mapNow?: string | null;
+  inchargesHeading?: string | null;
+  inchargesLabel?: string | null;
+  incharges?:
+    | {
+        name?: string | null;
+        phone?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  footnote?: string | null;
+  routes?:
+    | {
+        routeNumber?: number | null;
+        stops?: string | null;
+        inchargeName?: string | null;
+        inchargeContact?: string | null;
+        driverName?: string | null;
+        driverContact?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-index".
+ */
+export interface ClubsIndex {
+  id: number;
+  heroEyebrow?: string | null;
+  heroHeading?: string | null;
+  heroHeadingMuted?: string | null;
+  heroText?: string | null;
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  wallCount?: string | null;
+  wallHeading?: string | null;
+  allLabel?: string | null;
+  exploreClubLabel?: string | null;
+  closingEyebrow?: string | null;
+  closingHeading?: string | null;
+  closingText?: string | null;
+  closingButton?: string | null;
+  closingLink?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-list".
+ */
+export interface ClubsList {
+  id: number;
+  clubs?:
+    | {
+        slug?: string | null;
+        name?: string | null;
+        shortName?: string | null;
+        category?: string | null;
+        description?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        hasPage?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        logo?: string | null;
+        tagline?: string | null;
+        members?: string | null;
+        facultyCoordinator?: string | null;
+        studentLead?: string | null;
+        what?: string | null;
+        why?: string | null;
+        recognition?: string | null;
+        joinLink?: string | null;
+        instagramLink?: string | null;
+        linkedinLink?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-activities".
+ */
+export interface ClubsActivity {
+  id: number;
+  activities?:
+    | {
+        club?: string | null;
+        title?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-events".
+ */
+export interface ClubsEvent {
+  id: number;
+  events?:
+    | {
+        club?: string | null;
+        title?: string | null;
+        tag?: string | null;
+        blurb?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        poster?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-memories".
+ */
+export interface ClubsMemory {
+  id: number;
+  memories?:
+    | {
+        club?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        alt?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-detail".
+ */
+export interface ClubsDetail {
+  id: number;
+  allClubsLabel?: string | null;
+  titleWord?: string | null;
+  membersWord?: string | null;
+  aboutEyebrow?: string | null;
+  plainAboutHeading?: string | null;
+  whatHeading?: string | null;
+  whyHeading?: string | null;
+  activitiesHeading?: string | null;
+  recognitionHeading?: string | null;
+  eventsEyebrow?: string | null;
+  eventsHeading?: string | null;
+  eventsHeadingAccent?: string | null;
+  eventsNote?: string | null;
+  eventsNoteNoPosters?: string | null;
+  eventsNoteNoLinks?: string | null;
+  viewPostLabel?: string | null;
+  samplePosterLabel?: string | null;
+  viewInstagramLabel?: string | null;
+  memoryEyebrow?: string | null;
+  memoryHeading?: string | null;
+  closingHeading?: string | null;
+  closingHeadingAccent?: string | null;
+  closingText?: string | null;
+  joinLabel?: string | null;
+  exploreLabel?: string | null;
+  exploreLink?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-apex".
+ */
+export interface ClubsApex {
+  id: number;
+  /**
+   * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroVideo?: string | null;
+  backLabel?: string | null;
+  heroTag?: string | null;
+  scrollLabel?: string | null;
+  quote?: string | null;
+  quoteEyebrow?: string | null;
+  aboutHeading?: string | null;
+  aboutText?: string | null;
+  facts?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  howEyebrow?: string | null;
+  howHeading?: string | null;
+  bookMark?: string | null;
+  coverTitle?: string | null;
+  coverText?: string | null;
+  domains?:
+    | {
+        title?: string | null;
+        sub?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openHint?: string | null;
+  prevHint?: string | null;
+  nextHint?: string | null;
+  closeHint?: string | null;
+  collectionNumber?: string | null;
+  collectionHeading?: string | null;
+  collection?:
+    | {
+        label?: string | null;
+        count?: string | null;
+        quote?: string | null;
+        /**
+         * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        video?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        poster?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  memoryEyebrow?: string | null;
+  memoryHeading?: string | null;
+  memoryIntro?: string | null;
+  memories?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        label?: string | null;
+        caption?: string | null;
+        category?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-came".
+ */
+export interface ClubsCame {
+  id: number;
+  /**
+   * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroVideo?: string | null;
+  backLabel?: string | null;
+  heroTag?: string | null;
+  scrollLabel?: string | null;
+  quote?: string | null;
+  quoteEyebrow?: string | null;
+  aboutHeading?: string | null;
+  aboutText?: string | null;
+  facts?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  howEyebrow?: string | null;
+  howHeading?: string | null;
+  bookMark?: string | null;
+  coverTitle?: string | null;
+  coverText?: string | null;
+  domains?:
+    | {
+        title?: string | null;
+        sub?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openHint?: string | null;
+  prevHint?: string | null;
+  nextHint?: string | null;
+  closeHint?: string | null;
+  collectionNumber?: string | null;
+  collectionHeading?: string | null;
+  collection?:
+    | {
+        label?: string | null;
+        count?: string | null;
+        quote?: string | null;
+        /**
+         * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        video?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  memoryEyebrow?: string | null;
+  memoryHeading?: string | null;
+  memoryIntro?: string | null;
+  memories?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        label?: string | null;
+        caption?: string | null;
+        category?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-code".
+ */
+export interface ClubsCode {
+  id: number;
+  /**
+   * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroVideo?: string | null;
+  backLabel?: string | null;
+  heroTag?: string | null;
+  scrollLabel?: string | null;
+  quote?: string | null;
+  quoteEyebrow?: string | null;
+  aboutHeading?: string | null;
+  aboutText?: string | null;
+  facts?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  howEyebrow?: string | null;
+  howHeading?: string | null;
+  bookMark?: string | null;
+  coverTitle?: string | null;
+  coverText?: string | null;
+  domains?:
+    | {
+        title?: string | null;
+        sub?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openHint?: string | null;
+  prevHint?: string | null;
+  nextHint?: string | null;
+  closeHint?: string | null;
+  collectionNumber?: string | null;
+  collectionHeading?: string | null;
+  collection?:
+    | {
+        label?: string | null;
+        count?: string | null;
+        quote?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  memoryEyebrow?: string | null;
+  memoryHeading?: string | null;
+  memoryIntro?: string | null;
+  memories?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        label?: string | null;
+        caption?: string | null;
+        category?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-ewb".
+ */
+export interface ClubsEwb {
+  id: number;
+  /**
+   * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroVideo?: string | null;
+  backLabel?: string | null;
+  heroTag?: string | null;
+  scrollLabel?: string | null;
+  quote?: string | null;
+  quoteEyebrow?: string | null;
+  aboutHeading?: string | null;
+  aboutText?: string | null;
+  facts?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  howEyebrow?: string | null;
+  howHeading?: string | null;
+  bookMark?: string | null;
+  coverTitle?: string | null;
+  coverText?: string | null;
+  domains?:
+    | {
+        title?: string | null;
+        sub?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openHint?: string | null;
+  prevHint?: string | null;
+  nextHint?: string | null;
+  closeHint?: string | null;
+  collectionNumber?: string | null;
+  collectionHeading?: string | null;
+  collection?:
+    | {
+        label?: string | null;
+        count?: string | null;
+        quote?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  memoryEyebrow?: string | null;
+  memoryHeading?: string | null;
+  memoryIntro?: string | null;
+  memories?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        label?: string | null;
+        caption?: string | null;
+        category?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-scope".
+ */
+export interface ClubsScope {
+  id: number;
+  /**
+   * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroVideo?: string | null;
+  backLabel?: string | null;
+  heroTag?: string | null;
+  scrollLabel?: string | null;
+  quote?: string | null;
+  quoteEyebrow?: string | null;
+  aboutHeading?: string | null;
+  aboutText?: string | null;
+  facts?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  howEyebrow?: string | null;
+  howHeading?: string | null;
+  bookMark?: string | null;
+  coverTitle?: string | null;
+  coverText?: string | null;
+  domains?:
+    | {
+        title?: string | null;
+        sub?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openHint?: string | null;
+  prevHint?: string | null;
+  nextHint?: string | null;
+  closeHint?: string | null;
+  collectionNumber?: string | null;
+  collectionHeading?: string | null;
+  collection?:
+    | {
+        label?: string | null;
+        count?: string | null;
+        quote?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  recapLabel?: string | null;
+  memoryEyebrow?: string | null;
+  memoryHeading?: string | null;
+  memoryIntro?: string | null;
+  memories?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        label?: string | null;
+        caption?: string | null;
+        category?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  toolEyebrow?: string | null;
+  toolName?: string | null;
+  toolTagline?: string | null;
+  toolText?: string | null;
+  toolButton?: string | null;
+  toolLink?: string | null;
+  toolStats?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-cie".
+ */
+export interface ClubsCie {
+  id: number;
+  backLabel?: string | null;
+  heroTag?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroImage?: string | null;
+  heroImageAlt?: string | null;
+  heroEyebrow?: string | null;
+  heroHeading?: string | null;
+  heroText?: string | null;
+  siteButton?: string | null;
+  siteLink?: string | null;
+  readOnButton?: string | null;
+  aboutChapter?: string | null;
+  aboutNumber?: string | null;
+  aboutEyebrow?: string | null;
+  aboutFacts?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  aboutHeading?: string | null;
+  aboutParagraphs?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  bandImage?: string | null;
+  bandLabel?: string | null;
+  bandQuote?: string | null;
+  visionEyebrow?: string | null;
+  visionBlocks?:
+    | {
+        label?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pillarsEyebrow?: string | null;
+  pillarsHeading?: string | null;
+  pillarsRange?: string | null;
+  pillars?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pillarWord?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  roomsBackdrop?: string | null;
+  roomsEyebrow?: string | null;
+  roomsHeading?: string | null;
+  roomsNote?: string | null;
+  rooms?:
+    | {
+        code?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        logo?: string | null;
+        name?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  roomWord?: string | null;
+  eventsEyebrow?: string | null;
+  eventsHeading?: string | null;
+  eventsHint?: string | null;
+  events?:
+    | {
+        name?: string | null;
+        kind?: string | null;
+        date?: string | null;
+        body?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        poster?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  facilitiesEyebrow?: string | null;
+  facilitiesHeading?: string | null;
+  facilities?:
+    | {
+        title?: string | null;
+        meta?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  numbersChapter?: string | null;
+  numbersEyebrow?: string | null;
+  numbersHeading?: string | null;
+  stats?:
+    | {
+        value?: number | null;
+        suffix?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  valuesEyebrow?: string | null;
+  values?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  galleryEyebrow?: string | null;
+  galleryHeading?: string | null;
+  gallery?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        caption?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  galleryButton?: string | null;
+  galleryLink?: string | null;
+  contactEyebrow?: string | null;
+  contactHeading?: string | null;
+  contactText?: string | null;
+  emailButton?: string | null;
+  addressLabel?: string | null;
+  address?: string | null;
+  emailsLabel?: string | null;
+  emails?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  followLabel?: string | null;
+  socials?:
+    | {
+        name?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-robotics".
+ */
+export interface ClubsRobotic {
+  id: number;
+  instagramLink?: string | null;
+  linkedinLink?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroImage?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  logo?: string | null;
+  heroTitle?: string | null;
+  heroTitleAccent?: string | null;
+  heroTagline?: string | null;
+  followButton?: string | null;
+  floatingButton?: string | null;
+  aboutEyebrow?: string | null;
+  aboutHeading?: string | null;
+  aboutHeadingAccent?: string | null;
+  about?: string | null;
+  tagline?: string | null;
+  objectivesHeading?: string | null;
+  objectives?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  collaborationsHeading?: string | null;
+  collaborations?:
+    | {
+        name?: string | null;
+        fullName?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  achievementsHeading?: string | null;
+  achievementsHeadingAccent?: string | null;
+  achievements?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  activitiesEyebrow?: string | null;
+  activitiesHeading?: string | null;
+  activitiesHeadingAccent?: string | null;
+  pillars?:
+    | {
+        title?: string | null;
+        items?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  projectsHeading?: string | null;
+  projects?:
+    | {
+        name?: string | null;
+        subtitle?: string | null;
+        description?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  eventsEyebrow?: string | null;
+  eventsHeading?: string | null;
+  eventsHeadingAccent?: string | null;
+  eventsNote?: string | null;
+  events?:
+    | {
+        name?: string | null;
+        type?: string | null;
+        date?: string | null;
+        description?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        link?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  viewFeaturedLabel?: string | null;
+  viewLabel?: string | null;
+  memoryEyebrow?: string | null;
+  memoryHeading?: string | null;
+  memoryHeadingAccent?: string | null;
+  memories?:
+    | {
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        alt?: string | null;
+        caption?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  closingEyebrow?: string | null;
+  closingHeading?: string | null;
+  closingHeadingAccent?: string | null;
+  closingText?: string | null;
+  instagramButton?: string | null;
+  linkedinButton?: string | null;
+  allClubsButton?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-life-sports".
+ */
+export interface StudentLifeSport {
+  id: number;
+  /**
+   * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  heroVideo?: string | null;
+  heroWords?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  heroTitle?: string | null;
+  heroTagline?: string | null;
+  heroButton?: string | null;
+  heroButtonLink?: string | null;
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  goalLabel?: string | null;
+  goalTitle?: string | null;
+  goalText?: string | null;
+  mottoLabel?: string | null;
+  mottoLines?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  legacyLabel?: string | null;
+  legacyParagraphs?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  sportsLabel?: string | null;
+  sportsHeading?: string | null;
+  sportsItalic?: string | null;
+  sports?:
+    | {
+        name?: string | null;
+        facility?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        photo?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  morePhotos?:
+    | {
+        sport?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  viewPhotos?: string | null;
+  galleryTitleEnd?: string | null;
+  quotaLabel?: string | null;
+  quotaHeading?: string | null;
+  quotaItalic?: string | null;
+  quotaStats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  quotaDocs?:
+    | {
+        year?: string | null;
+        label?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        file?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  docViewLabel?: string | null;
+  docDownloadLabel?: string | null;
+  trainersLabel?: string | null;
+  trainersHeading?: string | null;
+  trainersItalic?: string | null;
+  trainers?:
+    | {
+        name?: string | null;
+        role?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        photo?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  accoladesLabel?: string | null;
+  accoladesHeading?: string | null;
+  accoladesItalic?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  trophyImage?: string | null;
+  trophyAlt?: string | null;
+  accolades?:
+    | {
+        name?: string | null;
+        sport?: string | null;
+        level?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        photo?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  closingQuote?: string | null;
+  closingButtons?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-life-facilities".
+ */
+export interface StudentLifeFacility {
+  id: number;
+  eyebrow?: string | null;
+  exploreLabel?: string | null;
+  galleryHint?: string | null;
+  facilities?:
+    | {
+        title?: string | null;
+        tag?: string | null;
+        description?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        cover?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  photos?:
+    | {
+        facility?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-life-discover-mlr".
+ */
+export interface StudentLifeDiscoverMlr {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  headingItalic?: string | null;
+  intro?: string | null;
+  loadingText?: string | null;
+  errorTitle?: string | null;
+  errorText?: string | null;
+  errorLinkLabel?: string | null;
+  errorLink?: string | null;
+  errorTextEnd?: string | null;
+  locations?:
+    | {
+        tab?: string | null;
+        title?: string | null;
+        embedUrl?: string | null;
+        iframeTitle?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-profile".
+ */
+export interface DepartmentsProfile {
+  id: number;
+  departments?:
+    | {
+        dept?: string | null;
+        code?: string | null;
+        name?: string | null;
+        shortName?: string | null;
+        degree?: string | null;
+        duration?: string | null;
+        level?: string | null;
+        tagline?: string | null;
+        introduction?: string | null;
+        vision?: string | null;
+        mission?: string | null;
+        teachingMethodology?: string | null;
+        history?: string | null;
+        hodName?: string | null;
+        hodTitle?: string | null;
+        hodMessage?: string | null;
+        hod2Message?: string | null;
+        placementNote?: string | null;
+        publicationsNote?: string | null;
+        internshipNote?: string | null;
+        mouNote?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-reels".
+ */
+export interface DepartmentsReel {
+  id: number;
+  reels?:
+    | {
+        dept?: string | null;
+        reelUrl?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        thumbnail?: string | null;
+        quote?: string | null;
+        name?: string | null;
+        role?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-objectives".
+ */
+export interface DepartmentsObjective {
+  id: number;
+  peos?:
+    | {
+        dept?: string | null;
+        code?: string | null;
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-labs".
+ */
+export interface DepartmentsLab {
+  id: number;
+  labs?:
+    | {
+        dept?: string | null;
+        name?: string | null;
+        desc?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-intake".
+ */
+export interface DepartmentsIntake {
+  id: number;
+  intake?:
+    | {
+        dept?: string | null;
+        year?: string | null;
+        students?: number | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-achievements".
+ */
+export interface DepartmentsAchievement {
+  id: number;
+  achievements?:
+    | {
+        dept?: string | null;
+        title?: string | null;
+        desc?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  rollOfHonour?:
+    | {
+        dept?: string | null;
+        year?: string | null;
+        name?: string | null;
+        achievement?: string | null;
+        score?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-publications".
+ */
+export interface DepartmentsPublication {
+  id: number;
+  publications?:
+    | {
+        dept?: string | null;
+        title?: string | null;
+        authors?: string | null;
+        journal?: string | null;
+        year?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-placements".
+ */
+export interface DepartmentsPlacement {
+  id: number;
+  placementStats?:
+    | {
+        dept?: string | null;
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  internshipStats?:
+    | {
+        dept?: string | null;
+        value?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  internships?:
+    | {
+        dept?: string | null;
+        company?: string | null;
+        type?: string | null;
+        students?: string | null;
+        year?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  internshipPoints?:
+    | {
+        dept?: string | null;
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-mous".
+ */
+export interface DepartmentsMous {
+  id: number;
+  mous?:
+    | {
+        dept?: string | null;
+        name?: string | null;
+        domain?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        logo?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-committees".
+ */
+export interface DepartmentsCommittee {
+  id: number;
+  committees?:
+    | {
+        dept?: string | null;
+        tag?: string | null;
+        name?: string | null;
+        members?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-subjects".
+ */
+export interface DepartmentsSubject {
+  id: number;
+  subjects?:
+    | {
+        dept?: string | null;
+        faculty?: string | null;
+        subject?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-labels".
+ */
+export interface DepartmentsLabel {
+  id: number;
+  backLabel?: string | null;
+  backLink?: string | null;
+  heroEyebrow?: string | null;
+  degreeLabel?: string | null;
+  durationLabel?: string | null;
+  levelLabel?: string | null;
+  admissionsButton?: string | null;
+  admissionsLink?: string | null;
+  programmeButton?: string | null;
+  programmeLink?: string | null;
+  reelCaption?: string | null;
+  reelButton?: string | null;
+  reelClose?: string | null;
+  reelTitle?: string | null;
+  reelHint?: string | null;
+  tabOverview?: string | null;
+  tabObjectives?: string | null;
+  tabFaculty?: string | null;
+  tabCurriculum?: string | null;
+  tabAchievements?: string | null;
+  tabPublications?: string | null;
+  tabPlacements?: string | null;
+  tabMous?: string | null;
+  tabCommittees?: string | null;
+  navHeading?: string | null;
+  navIntroduction?: string | null;
+  navVision?: string | null;
+  navTeaching?: string | null;
+  navHistory?: string | null;
+  navLabs?: string | null;
+  navPeos?: string | null;
+  navObe?: string | null;
+  navHandbook?: string | null;
+  navFaculty?: string | null;
+  navSyllabusPdfs?: string | null;
+  navCatalog?: string | null;
+  navExplorer?: string | null;
+  navFirstYearPdf?: string | null;
+  navFirstYear?: string | null;
+  navMbaSyllabus?: string | null;
+  navAchievements?: string | null;
+  navHonour?: string | null;
+  navPublications?: string | null;
+  navPlacements?: string | null;
+  navInternships?: string | null;
+  navMous?: string | null;
+  navDac?: string | null;
+  navPac?: string | null;
+  navExperts?: string | null;
+  introHeading?: string | null;
+  hodCaption?: string | null;
+  visionMissionHeading?: string | null;
+  visionTitle?: string | null;
+  missionTitle?: string | null;
+  teachingHeading?: string | null;
+  historyHeading?: string | null;
+  intakeTitle?: string | null;
+  intakeTagline?: string | null;
+  intakeUnit?: string | null;
+  labsHeading?: string | null;
+  peosHeading?: string | null;
+  obeHeading?: string | null;
+  obeUgTitle?: string | null;
+  obePgTitle?: string | null;
+  obeItems?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  handbookHeading?: string | null;
+  handbookTitle?: string | null;
+  handbookBody?: string | null;
+  handbookContact?: string | null;
+  handbookEmail?: string | null;
+  facultyHeading?: string | null;
+  facultyIntro?: string | null;
+  allSubjects?: string | null;
+  viewProfile?: string | null;
+  achievementsHeading?: string | null;
+  studentAchievements?: string | null;
+  facultyAchievements?: string | null;
+  achievementsEmpty?: string | null;
+  honourHeading?: string | null;
+  honourYear?: string | null;
+  honourName?: string | null;
+  honourAchievement?: string | null;
+  honourScore?: string | null;
+  honourEmpty?: string | null;
+  publicationsHeading?: string | null;
+  publicationsAll?: string | null;
+  publicationsEmpty?: string | null;
+  placementsHeading?: string | null;
+  placementHighlights?: string | null;
+  internshipsHeading?: string | null;
+  internshipCount?: string | null;
+  placementsMore?: string | null;
+  placementsMoreLink?: string | null;
+  placementsMoreUrl?: string | null;
+  mousHeading?: string | null;
+  mousIntro?: string | null;
+  mousEmpty?: string | null;
+  committeesHeading?: string | null;
+  committeeNote?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-curriculum".
+ */
+export interface DepartmentsCurriculum {
+  id: number;
+  heading?: string | null;
+  pdfsHeading?: string | null;
+  pdfsEmpty?: string | null;
+  completeSyllabus?: string | null;
+  view?: string | null;
+  download?: string | null;
+  catalogHeading?: string | null;
+  catalogTitle?: string | null;
+  catalogMeta?: string | null;
+  catalogOpen?: string | null;
+  subjectsHeading?: string | null;
+  subjectsEmpty?: string | null;
+  yearSemester?: string | null;
+  semesterTitle?: string | null;
+  codeColumn?: string | null;
+  subjectColumn?: string | null;
+  pdfColumn?: string | null;
+  viewSubject?: string | null;
+  firstYearIntro?: string | null;
+  branchHeading?: string | null;
+  showingBefore?: string | null;
+  showingAfter?: string | null;
+  firstYearPdfTitle?: string | null;
+  firstYearPdfMeta?: string | null;
+  firstYearHeading?: string | null;
+  branches?:
+    | {
+        program?: string | null;
+        code?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  mbaHeading?: string | null;
+  mbaTitle?: string | null;
+  mbaMeta?: string | null;
+  mbaFile?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-documents".
+ */
+export interface SyllabusDocument {
+  id: number;
+  regulations?:
+    | {
+        code?: string | null;
+        slug?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  completePdfs?:
+    | {
+        program?: string | null;
+        regulation?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  fallbackPdfs?:
+    | {
+        program?: string | null;
+        regulation?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-cse".
+ */
+export interface SyllabusCse {
+  id: number;
+  courses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  olderCourses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-cse-ds".
+ */
+export interface SyllabusCseD {
+  id: number;
+  courses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  olderCourses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-aiml".
+ */
+export interface SyllabusAiml {
+  id: number;
+  courses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  olderCourses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-ece".
+ */
+export interface SyllabusEce {
+  id: number;
+  courses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  olderCourses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-eee".
+ */
+export interface SyllabusEee {
+  id: number;
+  courses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  olderCourses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-mechanical".
+ */
+export interface SyllabusMechanical {
+  id: number;
+  courses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  olderCourses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-aeronautical".
+ */
+export interface SyllabusAeronautical {
+  id: number;
+  courses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  olderCourses?:
+    | {
+        regulation?: string | null;
+        semester?: number | null;
+        code?: string | null;
+        title?: string | null;
+        /**
+         * PDF — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        pdf?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-composition".
+ */
+export interface AboutComposition {
+  id: number;
+  headerEyebrow?: string | null;
+  headerTitle?: string | null;
+  headerItalic?: string | null;
+  headerIntro?: string | null;
+  eyebrow?: string | null;
+  titleLead?: string | null;
+  titleAccent?: string | null;
+  intro?: string | null;
+  people?:
+    | {
+        group?: string | null;
+        department?: string | null;
+        name?: string | null;
+        designation?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        photo?: string | null;
+        borderless?: string | null;
+        facultySlug?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-quick-nav".
+ */
+export interface AboutQuickNav {
+  id: number;
+  tabs?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  jumpLinks?:
+    | {
+        page?: string | null;
+        label?: string | null;
+        anchor?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-mlrit-story".
+ */
+export interface AdmissionsMlritStory {
+  id: number;
+  letters?:
+    | {
+        letter?: string | null;
+        label?: string | null;
+        desc?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-menu".
+ */
+export interface SiteMenu {
+  id: number;
+  menus?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        blurb?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        image?: string | null;
+        caption?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  links?:
+    | {
+        menu?: string | null;
+        column?: string | null;
+        label?: string | null;
+        href?: string | null;
+        external?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  logo?: string | null;
+  instituteName?: string | null;
+  contactLabel?: string | null;
+  contactHref?: string | null;
+  contactLabelMobile?: string | null;
+  chroniclesLabel?: string | null;
+  chroniclesHref?: string | null;
+  chroniclesBadge?: string | null;
+  exploreLabel?: string | null;
+  photoTag?: string | null;
+  mobileTitle?: string | null;
+  clubLabel?: string | null;
+  clubs?:
+    | {
+        slug?: string | null;
+        name?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        logo?: string | null;
+        initials?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  quickNavTitle?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-side-buttons".
+ */
+export interface SiteSideButton {
+  id: number;
+  brochureLabel?: string | null;
+  brochureFileName?: string | null;
+  resourcesLabel?: string | null;
+  popupTitle?: string | null;
+  popupNote?: string | null;
+  links?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        external?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  subPopupTitle?: string | null;
+  subPopupLinks?:
+    | {
+        label?: string | null;
+        note?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-chatbot".
+ */
+export interface SiteChatbot {
+  id: number;
+  name?: string | null;
+  tagline?: string | null;
+  /**
+   * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  emblem?: string | null;
+  greeting?: string | null;
+  questions?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  placeholder?: string | null;
+  disclaimer?: string | null;
+  shortcutLead?: string | null;
+  shortcutTail?: string | null;
+  unavailable?: string | null;
+  retryLabel?: string | null;
+  newMessageLabel?: string | null;
+  quickLinks?:
+    | {
+        topic?: string | null;
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pageButtons?:
+    | {
+        topic?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  viewPrefix?: string | null;
+  viewPage?: string | null;
+  viewDepartment?: string | null;
+  viewFaculty?: string | null;
+  facultyLabel?: string | null;
+  labsLabel?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-search".
+ */
+export interface SiteSearch {
+  id: number;
+  placeholder?: string | null;
+  filterAll?: string | null;
+  filterPages?: string | null;
+  filterDepartments?: string | null;
+  filterFaculty?: string | null;
+  filterLabs?: string | null;
+  filterNews?: string | null;
+  resultSingular?: string | null;
+  resultPlural?: string | null;
+  emptyTitle?: string | null;
+  emptyText?: string | null;
+  suggestionsTitle?: string | null;
+  suggestions?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  quickLinksTitle?: string | null;
+  quickLinks?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  tipLead?: string | null;
+  tipNavigate?: string | null;
+  tipOpen?: string | null;
+  tipClose?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-not-found".
+ */
+export interface SiteNotFound {
+  id: number;
+  code?: string | null;
+  title?: string | null;
+  message?: string | null;
+  buttonLabel?: string | null;
+  buttonHref?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-messages-principal".
+ */
+export interface AboutMessagesPrincipal {
+  id: number;
+  b1Text?: string | null;
+  b1Attribution?: string | null;
+  b1Role?: string | null;
+  b2Text?: string | null;
+  b3Label?: string | null;
+  b3Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-messages-dean".
+ */
+export interface AboutMessagesDean {
+  id: number;
+  b1Text?: string | null;
+  b1Attribution?: string | null;
+  b1Role?: string | null;
+  b2Text?: string | null;
+  b3Label?: string | null;
+  b3Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-how-to-apply".
+ */
+export interface AdmissionsHowToApply {
+  id: number;
+  b1Text?: string | null;
+  b2Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b3Title?: string | null;
+  b3Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Items?:
+    | {
+        label?: string | null;
+        href?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-eligibility".
+ */
+export interface AdmissionsEligibility {
+  id: number;
+  b1Eyebrow?: string | null;
+  b1Title?: string | null;
+  b1Italic?: string | null;
+  b2Title?: string | null;
+  b2Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b3Title?: string | null;
+  b3Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Title?: string | null;
+  b4Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Eyebrow?: string | null;
+  b5Title?: string | null;
+  b5Italic?: string | null;
+  b6Title?: string | null;
+  b6Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b7Eyebrow?: string | null;
+  b7Title?: string | null;
+  b7Italic?: string | null;
+  b8Title?: string | null;
+  b8Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b9Items?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-fee-structure".
+ */
+export interface AdmissionsFeeStructure {
+  id: number;
+  b1Text?: string | null;
+  b2Caption?: string | null;
+  b2Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b2Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        c3?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b3Title?: string | null;
+  b3Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Title?: string | null;
+  b4Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Label?: string | null;
+  b5Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-hostels".
+ */
+export interface CampusHostel {
+  id: number;
+  b1Text?: string | null;
+  b2Items?:
+    | {
+        num?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b3Items?:
+    | {
+        eyebrow?: string | null;
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b4Items?:
+    | {
+        title?: string | null;
+        items?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Columns?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Rows?:
+    | {
+        c1?: string | null;
+        c2?: string | null;
+        c3?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Caption?: string | null;
+  b6Eyebrow?: string | null;
+  b6Title?: string | null;
+  b6Italic?: string | null;
+  b7Items?:
+    | {
+        name?: string | null;
+        detail?: string | null;
+        tag?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b8Items?:
+    | {
+        title?: string | null;
+        items?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-sports".
+ */
+export interface CampusSport {
+  id: number;
+  b1Text?: string | null;
+  b2Text?: string | null;
+  b3Text?: string | null;
+  b4Items?:
+    | {
+        num?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b5Items?:
+    | {
+        eyebrow?: string | null;
+        title?: string | null;
+        body?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b6Eyebrow?: string | null;
+  b6Title?: string | null;
+  b6Italic?: string | null;
+  /**
+   * video — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+   */
+  b7Video?: string | null;
+  b7Items?:
+    | {
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b8Eyebrow?: string | null;
+  b8Title?: string | null;
+  b8Italic?: string | null;
+  b9Items?:
+    | {
+        name?: string | null;
+        detail?: string | null;
+        tag?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        photo?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b10Eyebrow?: string | null;
+  b10Title?: string | null;
+  b10Italic?: string | null;
+  b11Items?:
+    | {
+        name?: string | null;
+        detail?: string | null;
+        tag?: string | null;
+        /**
+         * image — upload under Administration → Media, copy the file's URL (it starts with /media/) and paste it here. A path on the site (/examinations/…) or a link from the S3 bucket also works.
+         */
+        photo?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b12Eyebrow?: string | null;
+  b12Title?: string | null;
+  b12Italic?: string | null;
+  b13Items?:
+    | {
+        num?: string | null;
+        label?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b14Eyebrow?: string | null;
+  b14Title?: string | null;
+  b14Italic?: string | null;
+  b15Items?:
+    | {
+        title?: string | null;
+        items?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  b16Text?: string | null;
+  b17Label?: string | null;
+  b17Href?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-cafeteria".
+ */
+export interface CampusCafeteria {
+  id: number;
+  b1Text?: string | null;
+  b2Title?: string | null;
+  b2Items?:
+    | {
+        text?: string | null;
+        /**
+         * Stable identifier. Generated on save; do not edit.
+         */
+        itemId?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2723,6 +9035,10 @@ export interface HomeHeroSelect<T extends boolean = true> {
   body?: T;
   film?: T;
   poster?: T;
+  primaryLabel?: T;
+  primaryHref?: T;
+  secondaryLabel?: T;
+  secondaryHref?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2744,6 +9060,7 @@ export interface HomeStatsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  ghostNumber?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2775,6 +9092,9 @@ export interface HomeAchievementsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  badge?: T;
+  emblem?: T;
+  emblemLabel?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2812,6 +9132,10 @@ export interface HomeProgramsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  badge?: T;
+  ugTab?: T;
+  pgTab?: T;
+  exploreLabel?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2828,6 +9152,17 @@ export interface HomeWhyMlritSelect<T extends boolean = true> {
   body?: T;
   footnote?: T;
   video?: T;
+  eyebrow?: T;
+  buttonLabel?: T;
+  buttonHref?: T;
+  phoneNote?: T;
+  phoneNoteMobile?: T;
+  phone?: T;
+  phoneHref?: T;
+  cardEyebrow?: T;
+  cardTitle?: T;
+  cardText?: T;
+  cardCaption?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2879,6 +9214,17 @@ export interface HomeTestimonialsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  socialLinks?:
+    | T
+    | {
+        name?: T;
+        linkedin?: T;
+        twitter?: T;
+        youtube?: T;
+        github?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2904,6 +9250,8 @@ export interface HomeEventsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  signature?: T;
+  nextButton?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2925,6 +9273,23 @@ export interface HomePlacementsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  eyebrow?: T;
+  headingLead?: T;
+  headingAccent?: T;
+  featuredTag?: T;
+  featuredTitle?: T;
+  featuredCompany?: T;
+  featuredNote?: T;
+  featuredPoints?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  buttonLabel?: T;
+  buttonHref?: T;
+  partnersTitle?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2997,6 +9362,21 @@ export interface PlacementsStatisticsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  seasonsEyebrow?: T;
+  seasonsHeading?: T;
+  seasonsHeadingItalic?: T;
+  seasonsIntro?: T;
+  yearColumn?: T;
+  offersColumn?: T;
+  companiesColumn?: T;
+  highestColumn?: T;
+  companyColumn?: T;
+  roleColumn?: T;
+  packageColumn?: T;
+  selectedColumn?: T;
+  provisionalBadge?: T;
+  topBadge?: T;
+  inProgressText?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3027,6 +9407,8 @@ export interface PlacementsMousSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  sideNavLabel?: T;
+  packagePrefix?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3056,6 +9438,9 @@ export interface PlacementsSupportSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  sideNavLabel?: T;
+  emailButtonLink?: T;
+  callButtonLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3074,6 +9459,22 @@ export interface PlacementsRecruitersSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  eyebrow?: T;
+  heading?: T;
+  headingItalic?: T;
+  intro?: T;
+  names?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  mouEyebrow?: T;
+  mouHeading?: T;
+  mouHeadingItalic?: T;
+  mouIntro?: T;
+  mouPackagePrefix?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3111,6 +9512,10 @@ export interface IqacAqarSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  cardLabel?: T;
+  helpText?: T;
+  helpCallText?: T;
+  helpPhone?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3121,12 +9526,14 @@ export interface IqacAqarSelect<T extends boolean = true> {
  * via the `definition` "iqac-best-practices_select".
  */
 export interface IqacBestPracticesSelect<T extends boolean = true> {
-  practices?:
+  heading?: T;
+  numberLabel?: T;
+  practiceCards?:
     | T
     | {
-        n?: T;
-        t?: T;
-        d?: T;
+        title?: T;
+        subtitle?: T;
+        body?: T;
         itemId?: T;
         id?: T;
       };
@@ -3161,6 +9568,8 @@ export interface IqacFunctionsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  methodologyName?: T;
+  navProcessFlow?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3193,6 +9602,8 @@ export interface IqacObjectivesSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  policyBody?: T;
+  navGoals?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3203,41 +9614,29 @@ export interface IqacObjectivesSelect<T extends boolean = true> {
  * via the `definition` "iqac-overview_select".
  */
 export interface IqacOverviewSelect<T extends boolean = true> {
-  theInternalQualityAssurance?: T;
-  theIqacActsAs?: T;
-  throughContinuousMonitoringAnd?: T;
   toNurtureACulture?: T;
   qualityIsNotAn?: T;
-  iqacAlignsInstitutionalActivities?: T;
-  institutionalQualityFramework?: T;
-  ourCommitmentToQuality?: T;
-  iqacIsCommittedTo?: T;
   visionMission?: T;
   aboutIqac?: T;
   iqacMotto?: T;
-  framework?: T;
-  fullName?: T;
   missionHeading?: T;
   vision?: T;
-  mission?:
+  overviewHeading?: T;
+  overviewBody?: T;
+  missionPoints?:
     | T
     | {
         text?: T;
         itemId?: T;
         id?: T;
       };
-  commitments?:
+  qualityPolicyHeading?: T;
+  qualityPolicyBody?: T;
+  functionsHeading?: T;
+  functions?:
     | T
     | {
         text?: T;
-        itemId?: T;
-        id?: T;
-      };
-  frameworks?:
-    | T
-    | {
-        code?: T;
-        label?: T;
         itemId?: T;
         id?: T;
       };
@@ -3269,6 +9668,7 @@ export interface IqacInitiativesSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  navInitiatives?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3298,6 +9698,8 @@ export interface IqacSupportSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  tollFreeNote?: T;
+  officeEmail?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3308,39 +9710,16 @@ export interface IqacSupportSelect<T extends boolean = true> {
  * via the `definition` "iqac-reports_select".
  */
 export interface IqacReportsSelect<T extends boolean = true> {
-  contentToBeUpdated?: T;
-  policyDocuments?: T;
-  auditReports?: T;
-  aqarReports?: T;
-  minutesHeading?: T;
-  open?: T;
-  aqar?:
+  heading?: T;
+  links?:
     | T
     | {
         label?: T;
         href?: T;
-        tag?: T;
         itemId?: T;
         id?: T;
       };
-  minutes?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-        tag?: T;
-        itemId?: T;
-        id?: T;
-      };
-  other?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-        tag?: T;
-        itemId?: T;
-        id?: T;
-      };
+  comingSoon?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3351,15 +9730,16 @@ export interface IqacReportsSelect<T extends boolean = true> {
  * via the `definition` "iqac-feedback_select".
  */
 export interface IqacFeedbackSelect<T extends boolean = true> {
-  types?:
+  heading?: T;
+  links?:
     | T
     | {
-        tag?: T;
-        title?: T;
-        desc?: T;
+        label?: T;
+        href?: T;
         itemId?: T;
         id?: T;
       };
+  comingSoon?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3370,19 +9750,13 @@ export interface IqacFeedbackSelect<T extends boolean = true> {
  * via the `definition` "iqac-contact_select".
  */
 export interface IqacContactSelect<T extends boolean = true> {
-  forQuestionsRelatedTo?: T;
-  emailIqac?: T;
-  contactDetails?: T;
-  sendAQuery?: T;
-  sendQuery?: T;
-  details?:
-    | T
-    | {
-        label?: T;
-        value?: T;
-        itemId?: T;
-        id?: T;
-      };
+  heading?: T;
+  personName?: T;
+  designation?: T;
+  phoneLabel?: T;
+  phone?: T;
+  emailLabel?: T;
+  email?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3394,7 +9768,6 @@ export interface IqacContactSelect<T extends boolean = true> {
  */
 export interface IqacNbaSelect<T extends boolean = true> {
   theFollowingBTech?: T;
-  download?: T;
   downloadPdf?: T;
   accreditationCycle?: T;
   accredited?: T;
@@ -3412,6 +9785,22 @@ export interface IqacNbaSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  aboutAccent?: T;
+  aboutBody1?: T;
+  aboutBody2?: T;
+  facts?:
+    | T
+    | {
+        val?: T;
+        sub?: T;
+        itemId?: T;
+        id?: T;
+      };
+  programmesAccent?: T;
+  dcpHeading?: T;
+  dcpAccent?: T;
+  dcpLede?: T;
+  dcpCycleLabel?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3481,6 +9870,27 @@ export interface ExaminationsAnnualReportsSelect<T extends boolean = true> {
   contactUs?: T;
   examinationReports?: T;
   reports?: T;
+  sideLabel?: T;
+  headingLead?: T;
+  reportList?:
+    | T
+    | {
+        year?: T;
+        title?: T;
+        description?: T;
+        link?: T;
+        isExternal?: T;
+        isLatest?: T;
+        itemId?: T;
+        id?: T;
+      };
+  requestLabel?: T;
+  requestExternal?: T;
+  noteIntro?: T;
+  emailLink?: T;
+  noteMiddle?: T;
+  contactLink?: T;
+  noteEnd?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3499,6 +9909,22 @@ export interface ExaminationsCertificatesSelect<T extends boolean = true> {
   availableDocuments?: T;
   applicationForm?: T;
   startHere?: T;
+  sideLabel?: T;
+  headingLead?: T;
+  introText?: T;
+  formPdf?: T;
+  contactLink?: T;
+  certificateList?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        timeline?: T;
+        itemId?: T;
+        id?: T;
+      };
+  noteIntro?: T;
+  emailLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3526,6 +9952,13 @@ export interface ExaminationsCircularsSelect<T extends boolean = true> {
   contactUs?: T;
   recent?: T;
   circulars?: T;
+  sideLabel?: T;
+  countUnit?: T;
+  noteIntro?: T;
+  noteMiddle?: T;
+  noteEnd?: T;
+  emailLink?: T;
+  contactLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3545,6 +9978,22 @@ export interface ExaminationsCitizenCharterSelect<T extends boolean = true> {
   serviceStandards?: T;
   serviceTimelines?: T;
   expectFromUs?: T;
+  sideLabel?: T;
+  headingLead?: T;
+  charterPdf?: T;
+  serviceList?:
+    | T
+    | {
+        service?: T;
+        description?: T;
+        timeline?: T;
+        itemId?: T;
+        id?: T;
+      };
+  escalateIntro?: T;
+  emailLink?: T;
+  escalateOutro?: T;
+  contactLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3566,6 +10015,39 @@ export interface ExaminationsCoeSelect<T extends boolean = true> {
   milestones?: T;
   functions?: T;
   timeline?: T;
+  sideLabel?: T;
+  frameworkLead?: T;
+  introText?: T;
+  facts?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  functionsLead?: T;
+  functionLabel?: T;
+  functionList?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  milestonesLead?: T;
+  milestoneList?:
+    | T
+    | {
+        year?: T;
+        event?: T;
+        note?: T;
+        itemId?: T;
+        id?: T;
+      };
+  profilePdf?: T;
+  contactLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3583,6 +10065,22 @@ export interface ExaminationsContactSelect<T extends boolean = true> {
   mlrInstituteOfTechnology?: T;
   coeOfficeAdministrativeBlock?: T;
   officeLocation?: T;
+  sideLabel?: T;
+  contacts?:
+    | T
+    | {
+        role?: T;
+        name?: T;
+        purpose?: T;
+        phone?: T;
+        email?: T;
+        isTollFree?: T;
+        itemId?: T;
+        id?: T;
+      };
+  tollFreeNote?: T;
+  emailLink?: T;
+  portalLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3623,6 +10121,20 @@ export interface SiteFooterSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  usefulTitle?: T;
+  usefulLinks?:
+    | T
+    | {
+        group?: T;
+        label?: T;
+        href?: T;
+        external?: T;
+        itemId?: T;
+        id?: T;
+      };
+  backToTop?: T;
+  cookiesLabel?: T;
+  cookiesHref?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3648,6 +10160,30 @@ export interface AboutOverviewSelect<T extends boolean = true> {
   whatDefinesUs?: T;
   ourStory?: T;
   mlrit?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  foundedLead?: T;
+  foundedMiddle?: T;
+  growthLead?: T;
+  growthMiddle?: T;
+  alumniLead?: T;
+  legacyLink?: T;
+  timelineLink?: T;
+  pillarsHeading?: T;
+  pillars?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3681,6 +10217,7 @@ export interface AboutRankingsAwardsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  awardsHeading?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3706,6 +10243,8 @@ export interface SiteCookiesSelect<T extends boolean = true> {
         id?: T;
       };
   closing?: T;
+  durationLabel?: T;
+  kindLabel?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3726,6 +10265,10 @@ export interface AboutTimelineSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  eyebrow?: T;
+  titleLead?: T;
+  titleAccent?: T;
+  scrollHint?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3766,6 +10309,20 @@ export interface AboutVisionMissionSelect<T extends boolean = true> {
   coreValues?: T;
   mission?: T;
   vision?: T;
+  missionPoints?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  valueNames?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3784,6 +10341,25 @@ export interface AcademicsOverviewSelect<T extends boolean = true> {
   explore?: T;
   thread?: T;
   open?: T;
+  frameworkCards?:
+    | T
+    | {
+        tag?: T;
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  programmeCards?:
+    | T
+    | {
+        tag?: T;
+        title?: T;
+        body?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3805,6 +10381,20 @@ export interface AdmissionsBCategorySelect<T extends boolean = true> {
   admissions2?: T;
   bCategory2?: T;
   home?: T;
+  heroText?: T;
+  contactAdmissionsLink?: T;
+  viewFeeStructureLink?: T;
+  image?: T;
+  imageAlt?: T;
+  infoCards?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  getInTouchLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3826,6 +10416,42 @@ export interface AdmissionsFeesSelect<T extends boolean = true> {
   feeRevisionNote?: T;
   tuitionYear?: T;
   programme?: T;
+  feeCards?:
+    | T
+    | {
+        degree?: T;
+        title?: T;
+        via?: T;
+        itemId?: T;
+        id?: T;
+      };
+  feeRows?:
+    | T
+    | {
+        degree?: T;
+        programme?: T;
+        tuition?: T;
+        total?: T;
+        itemId?: T;
+        id?: T;
+      };
+  otherFees?:
+    | T
+    | {
+        label?: T;
+        amount?: T;
+        itemId?: T;
+        id?: T;
+      };
+  howToApplyLink?: T;
+  paymentModes?:
+    | T
+    | {
+        mode?: T;
+        detail?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3840,6 +10466,195 @@ export interface AdmissionsWhyMlritSelect<T extends boolean = true> {
   everyLetterOfMlrit?: T;
   scrollToExplore?: T;
   youCanFeel?: T;
+  introTitleSecondLine?: T;
+  introText?: T;
+  campusLabel?: T;
+  campusTitle?: T;
+  campusTitleItalic?: T;
+  campusTitleSecondLine?: T;
+  campusText?: T;
+  campusButton?: T;
+  campusButtonLink?: T;
+  campusStats?:
+    | T
+    | {
+        number?: T;
+        suffix?: T;
+        unit?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  campusImage?: T;
+  campusImageAlt?: T;
+  campusImageCaption?: T;
+  campusGallery?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  placementsLabel?: T;
+  placementsVideo?: T;
+  placementsTitle?: T;
+  placementsTitleItalic?: T;
+  placementsText?: T;
+  placementsButton?: T;
+  placementsButtonLink?: T;
+  placementsStats?:
+    | T
+    | {
+        number?: T;
+        suffix?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  placementsTableTitle?: T;
+  placementsRows?:
+    | T
+    | {
+        company?: T;
+        role?: T;
+        packageAmount?: T;
+        offers?: T;
+        itemId?: T;
+        id?: T;
+      };
+  placementsLogosTitle?: T;
+  placementsLogos?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  safetyLabel?: T;
+  safetyTitle?: T;
+  safetyTitleItalic?: T;
+  safetyCards?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        points?: T;
+        links?: T;
+        itemId?: T;
+        id?: T;
+      };
+  posterImage?: T;
+  posterImageAlt?: T;
+  posterLabel?: T;
+  posterTitle?: T;
+  posterText?: T;
+  posterFacts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        itemId?: T;
+        id?: T;
+      };
+  posterButton?: T;
+  posterButtonLink?: T;
+  innovationLabel?: T;
+  innovationTitle?: T;
+  innovationTitleItalic?: T;
+  innovationText?: T;
+  innovationStats?:
+    | T
+    | {
+        number?: T;
+        suffix?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  innovationImage?: T;
+  innovationImageAlt?: T;
+  innovationImageCaption?: T;
+  innovationGallery?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  innovationLinks?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  facilitiesLabel?: T;
+  facilitiesTitle?: T;
+  facilitiesTitleItalic?: T;
+  facilitiesText?: T;
+  facilitiesButton?: T;
+  facilitiesButtonLink?: T;
+  facilitiesPoints?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  facilitiesCards?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        sub?: T;
+        itemId?: T;
+        id?: T;
+      };
+  clubsLabel?: T;
+  clubsTitle?: T;
+  clubsTitleItalic?: T;
+  clubsText?: T;
+  clubsStats?:
+    | T
+    | {
+        number?: T;
+        suffix?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  clubsListTitle?: T;
+  clubsList?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  clubsButton?: T;
+  clubsButtonLink?: T;
+  clubsPhotos?:
+    | T
+    | {
+        image?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  closingLabel?: T;
+  closingTitle?: T;
+  closingTitleItalic?: T;
+  closingText?: T;
+  closingLinks?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3863,6 +10678,109 @@ export interface ChroniclesOverviewSelect<T extends boolean = true> {
   volVNo23?: T;
   springEdition?: T;
   mostRead?: T;
+  logo?: T;
+  tickerLabel?: T;
+  menu?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  leadSection?: T;
+  leadTitle?: T;
+  leadSummary?: T;
+  leadByline?: T;
+  leadImage?: T;
+  leadLink?: T;
+  leadBody?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  briefItems?:
+    | T
+    | {
+        date?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  liveStatus?: T;
+  liveEmptyStatus?: T;
+  liveEmptyText?: T;
+  mostReadStories?:
+    | T
+    | {
+        section?: T;
+        title?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  recentHeading?: T;
+  recentStories?:
+    | T
+    | {
+        section?: T;
+        title?: T;
+        meta?: T;
+        img?: T;
+        href?: T;
+        dek?: T;
+        itemId?: T;
+        id?: T;
+      };
+  issueHeading?: T;
+  issueStories?:
+    | T
+    | {
+        section?: T;
+        title?: T;
+        meta?: T;
+        img?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  photoHeading?: T;
+  photoEssay?:
+    | T
+    | {
+        tag?: T;
+        title?: T;
+        href?: T;
+        img?: T;
+        itemId?: T;
+        id?: T;
+      };
+  archiveHeading?: T;
+  archiveStories?:
+    | T
+    | {
+        section?: T;
+        title?: T;
+        meta?: T;
+        img?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  newslettersHeading?: T;
+  newslettersNote?: T;
+  newsletterKicker?: T;
+  newsletterButton?: T;
+  newsletters?:
+    | T
+    | {
+        label?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3876,6 +10794,19 @@ export interface DepartmentsPgSelect<T extends boolean = true> {
   fourResearchLedM?: T;
   exploreMbaProgramme?: T;
   mTech?: T;
+  mTechItalic?: T;
+  specialisations?:
+    | T
+    | {
+        code?: T;
+        name?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  mbaHeading?: T;
+  mbaItalic?: T;
+  mbaButtonLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3889,6 +10820,7 @@ export interface DepartmentsUgSelect<T extends boolean = true> {
   everyBTechBranch?: T;
   engineering?: T;
   open?: T;
+  engineeringItalic?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3908,6 +10840,42 @@ export interface ExaminationsDownloadsSelect<T extends boolean = true> {
   documents?: T;
   calendars?: T;
   forms?: T;
+  sideLabel?: T;
+  formsLead?: T;
+  formList?:
+    | T
+    | {
+        badge?: T;
+        label?: T;
+        description?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  policyEyebrow?: T;
+  policyLead?: T;
+  policyList?:
+    | T
+    | {
+        badge?: T;
+        label?: T;
+        description?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  calendarsLead?: T;
+  calendarList?:
+    | T
+    | {
+        year?: T;
+        label?: T;
+        description?: T;
+        pdf?: T;
+        isCurrent?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3930,6 +10898,21 @@ export interface ExaminationsFeeResultsSelect<T extends boolean = true> {
   howToPay?: T;
   results?: T;
   results2?: T;
+  sideLabel?: T;
+  portalLink?: T;
+  stepsLead?: T;
+  steps?:
+    | T
+    | {
+        number?: T;
+        title?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  resultsLead?: T;
+  resultsLink?: T;
+  contactLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3946,6 +10929,25 @@ export interface ExaminationsNotificationsSelect<T extends boolean = true> {
   coeMlrinstitutionsAcIn?: T;
   new?: T;
   notifications?: T;
+  sideLabel?: T;
+  countUnit?: T;
+  headingLead?: T;
+  notificationList?:
+    | T
+    | {
+        title?: T;
+        category?: T;
+        date?: T;
+        isNew?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  noteIntro?: T;
+  emailLink?: T;
+  noteMiddle?: T;
+  phone?: T;
+  phoneLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3968,6 +10970,37 @@ export interface ExaminationsPyqsSelect<T extends boolean = true> {
   undergraduate?: T;
   text7Zip?: T;
   postgraduate?: T;
+  sideLabel?: T;
+  btechHeading?: T;
+  btechPapers?:
+    | T
+    | {
+        year?: T;
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  pgHeading?: T;
+  pgPapers?:
+    | T
+    | {
+        year?: T;
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  setSingular?: T;
+  setPlural?: T;
+  fileNote?: T;
+  noteIntro?: T;
+  portalLink?: T;
+  noteExtractor?: T;
+  winrarLink?: T;
+  noteOr?: T;
+  sevenZipLink?: T;
+  noteEnd?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3984,6 +11017,35 @@ export interface ExaminationsRegulationsSelect<T extends boolean = true> {
   allRegulations?: T;
   programme?: T;
   regulations?: T;
+  sideLabel?: T;
+  regulationList?:
+    | T
+    | {
+        code?: T;
+        title?: T;
+        years?: T;
+        status?: T;
+        summary?: T;
+        itemId?: T;
+        id?: T;
+      };
+  documentList?:
+    | T
+    | {
+        regulation?: T;
+        badge?: T;
+        label?: T;
+        description?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  viewLabel?: T;
+  downloadLabel?: T;
+  noteIntro?: T;
+  policyPdf?: T;
+  noteMiddle?: T;
+  supportLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4008,6 +11070,20 @@ export interface ExaminationsStudentVerificationsSelect<T extends boolean = true
   contactUs?: T;
   step1?: T;
   step2?: T;
+  sideLabel?: T;
+  formPdf?: T;
+  submitText?: T;
+  emailLink?: T;
+  useCases?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  wesNote?: T;
+  officeLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4025,6 +11101,30 @@ export interface ExaminationsTimetableExternalSelect<T extends boolean = true> {
   coeOffice?: T;
   circulars?: T;
   schedules?: T;
+  sideLabel?: T;
+  tabInternal?: T;
+  internalLink?: T;
+  tabExternal?: T;
+  externalLink?: T;
+  countLead?: T;
+  countUnit?: T;
+  headingLead?: T;
+  timetables?:
+    | T
+    | {
+        title?: T;
+        programme?: T;
+        regulation?: T;
+        period?: T;
+        isCurrent?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  noteIntro?: T;
+  circularsLink?: T;
+  noteMiddle?: T;
+  coeLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4041,6 +11141,28 @@ export interface ExaminationsTimetableInternalSelect<T extends boolean = true> {
   current?: T;
   coeOffice?: T;
   schedules?: T;
+  sideLabel?: T;
+  tabInternal?: T;
+  internalLink?: T;
+  tabExternal?: T;
+  externalLink?: T;
+  countLead?: T;
+  countUnit?: T;
+  headingLead?: T;
+  timetables?:
+    | T
+    | {
+        title?: T;
+        programme?: T;
+        regulation?: T;
+        period?: T;
+        isCurrent?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  noteIntro?: T;
+  coeLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4051,23 +11173,22 @@ export interface ExaminationsTimetableInternalSelect<T extends boolean = true> {
  * via the `definition` "iqac-composition_select".
  */
 export interface IqacCompositionSelect<T extends boolean = true> {
-  anAcclaimedAcademicianAnd?: T;
-  sheHasOrganisedAnd?: T;
-  theIqacFunctionsAs?: T;
-  theIqacFunctionsAs2?: T;
-  tcosSmartMaterialsHigher?: T;
-  densityFunctionalTheoryTransparent?: T;
-  hyderabadCentralUniversity?: T;
-  iqacMemberComposition?: T;
-  mScPhD?: T;
-  drRadhikaDeviV?: T;
-  specialisation?: T;
-  researchFocus?: T;
-  qualification?: T;
-  iqacMembers?: T;
-  headIqac?: T;
-  category?: T;
-  position?: T;
+  heading?: T;
+  intro?: T;
+  serialColumn?: T;
+  nameColumn?: T;
+  designationColumn?: T;
+  roleColumn?: T;
+  members?:
+    | T
+    | {
+        group?: T;
+        name?: T;
+        designation?: T;
+        role?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4084,6 +11205,15 @@ export interface IqacNaacSelect<T extends boolean = true> {
   iqacMlrinstitutionsAcIn?: T;
   accreditation?: T;
   document?: T;
+  headingAccent?: T;
+  navDocuments?: T;
+  documents?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4100,6 +11230,15 @@ export interface PlacementsDrivesSelect<T extends boolean = true> {
   placement?: T;
   onCampus?: T;
   drives?: T;
+  photos?:
+    | T
+    | {
+        src?: T;
+        alt?: T;
+        caption?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4120,6 +11259,27 @@ export interface PlacementsGlobalCertificationSelect<T extends boolean = true> {
   programmes?: T;
   partner?: T;
   degree?: T;
+  sideNavLabel?: T;
+  certCards?:
+    | T
+    | {
+        name?: T;
+        issuer?: T;
+        description?: T;
+        skills?: T;
+        studentsCount?: T;
+        logoSrc?: T;
+        itemId?: T;
+        id?: T;
+      };
+  whyCards?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4135,6 +11295,24 @@ export interface PlacementsIndustryReadinessSelect<T extends boolean = true> {
   curriculum?: T;
   training?: T;
   areas?: T;
+  sideNavLabel?: T;
+  modules?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        items?: T;
+        itemId?: T;
+        id?: T;
+      };
+  branches?:
+    | T
+    | {
+        branch?: T;
+        curriculum?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4153,6 +11331,33 @@ export interface PlacementsOverviewSelect<T extends boolean = true> {
   begin?: T;
   whyMlrit?: T;
   overview?: T;
+  sideNavLabel?: T;
+  headingLead?: T;
+  dropCap?: T;
+  introText?: T;
+  metricWord?: T;
+  reasonsHeading?: T;
+  reasonsIntro?: T;
+  reasonWord?: T;
+  reasons?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  exploreHeading?: T;
+  exploreWord?: T;
+  exploreCards?:
+    | T
+    | {
+        label?: T;
+        desc?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4177,6 +11382,8 @@ export interface ResearchDownloadsSelect<T extends boolean = true> {
         itemId?: T;
         id?: T;
       };
+  downloadLabel?: T;
+  requestLabel?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4194,6 +11401,19 @@ export interface ResearchSupportSelect<T extends boolean = true> {
   rDCellResearch?: T;
   phoneToBeUpdated?: T;
   officeLocation?: T;
+  contacts?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        phone?: T;
+        email?: T;
+        purpose?: T;
+        itemId?: T;
+        id?: T;
+      };
+  officeEmail?: T;
+  navLabel?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4213,6 +11433,29 @@ export interface StudentLifeOverviewSelect<T extends boolean = true> {
   engagements?: T;
   welcomeToStudentLife?: T;
   mlrInstituteOfTechnology?: T;
+  heroImage?: T;
+  personImage?: T;
+  personAlt?: T;
+  heroQuote?: T;
+  memoryPhotos?:
+    | T
+    | {
+        image?: T;
+        alt?: T;
+        itemId?: T;
+        id?: T;
+      };
+  welcomeJoiner?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  engagementsImage?: T;
+  engagementsAlt?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4245,6 +11488,69 @@ export interface AdmissionsOverviewSelect<T extends boolean = true> {
   yourSeat?: T;
   types?: T;
   home?: T;
+  heroBackgroundWord?: T;
+  heroTitle?: T;
+  heroTitleItalic?: T;
+  whyMlritLink?: T;
+  bCategoryLink?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        sub?: T;
+        itemId?: T;
+        id?: T;
+      };
+  stepsImage?: T;
+  stepsImageAlt?: T;
+  stepWord?: T;
+  stepOfWord?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  checkDetailsLink?: T;
+  bCatDetailsLink?: T;
+  scholarshipCards?:
+    | T
+    | {
+        title?: T;
+        sub?: T;
+        image?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  valuesEyebrow?: T;
+  valuesTitle?: T;
+  valuesTitleItalic?: T;
+  valuesText?: T;
+  valuesPhotoAlt?: T;
+  valuesFirstRow?:
+    | T
+    | {
+        word?: T;
+        photo?: T;
+        itemId?: T;
+        id?: T;
+      };
+  valuesSecondRow?:
+    | T
+    | {
+        photo?: T;
+        word?: T;
+        itemId?: T;
+        id?: T;
+      };
+  viewFeeStructureLink?: T;
+  exploreScholarshipsLink?: T;
+  feesImage?: T;
+  feesImageAlt?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4274,6 +11580,67 @@ export interface AdmissionsCounsellingSelect<T extends boolean = true> {
   admissionsMlrinstitutionsAcIn?: T;
   needHelpWithAdmissions?: T;
   admissionsHelpdesk?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  schedules?:
+    | T
+    | {
+        title?: T;
+        rounds?: T;
+        note?: T;
+        itemId?: T;
+        id?: T;
+      };
+  documents?:
+    | T
+    | {
+        title?: T;
+        items?: T;
+        itemId?: T;
+        id?: T;
+      };
+  cutoffText?: T;
+  cutoffCardTitle?: T;
+  cutoffCardText?: T;
+  cutoffButton?: T;
+  cutoffPdf?: T;
+  cutoffDownloadName?: T;
+  instructions?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  bCategoryTitle?: T;
+  bCategoryEligibility?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  bCategorySteps?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  bCategoryForm?: T;
+  phoneNumbers?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4301,6 +11668,52 @@ export interface AdmissionsSupportSelect<T extends boolean = true> {
   contact?: T;
   email?: T;
   name?: T;
+  resultWord?: T;
+  resultsWord?: T;
+  noResultsText?: T;
+  noResultsHint?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        searchWords?: T;
+        itemId?: T;
+        id?: T;
+      };
+  serialNumberHeading?: T;
+  noEmailText?: T;
+  noEmailTextMobile?: T;
+  contacts?:
+    | T
+    | {
+        name?: T;
+        designation?: T;
+        phone?: T;
+        email?: T;
+        itemId?: T;
+        id?: T;
+      };
+  reachUsText?: T;
+  enquiryPhones?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  eapcetCodeValue?: T;
+  helpCards?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        sub?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4316,6 +11729,23 @@ export interface AdmissionsScholarshipsSelect<T extends boolean = true> {
   telanganaEpassPortal?: T;
   applicationsAreProcessedAt?: T;
   governmentExternalSchemes?: T;
+  sideMenuLabel?: T;
+  eligibilityHeading?: T;
+  benefitHeading?: T;
+  howToApplyHeading?: T;
+  scholarships?:
+    | T
+    | {
+        badge?: T;
+        title?: T;
+        amount?: T;
+        eligibility?: T;
+        benefit?: T;
+        howToApply?: T;
+        itemId?: T;
+        id?: T;
+      };
+  epassPortalLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4327,6 +11757,30 @@ export interface AdmissionsScholarshipsSelect<T extends boolean = true> {
  */
 export interface AdmissionsByDegreeSelect<T extends boolean = true> {
   admissionCriteria?: T;
+  programmes?:
+    | T
+    | {
+        degree?: T;
+        abbreviation?: T;
+        name?: T;
+        seats?: T;
+        duration?: T;
+        description?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  seatsWord?: T;
+  exploreButton?: T;
+  criteria?:
+    | T
+    | {
+        degree?: T;
+        exam?: T;
+        qualification?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4345,6 +11799,52 @@ export interface ExaminationsSyllabusSelect<T extends boolean = true> {
   step2Regulation?: T;
   step3Semester?: T;
   noSemestersAvailableFor?: T;
+  sideLabel?: T;
+  departments?:
+    | T
+    | {
+        code?: T;
+        shortName?: T;
+        name?: T;
+        itemId?: T;
+        id?: T;
+      };
+  soonLabel?: T;
+  regulations?:
+    | T
+    | {
+        code?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  semesters?:
+    | T
+    | {
+        number?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  fullSyllabusText?: T;
+  fullSyllabuses?:
+    | T
+    | {
+        department?: T;
+        heading?: T;
+        title?: T;
+        details?: T;
+        file?: T;
+        itemId?: T;
+        id?: T;
+      };
+  downloadLabel?: T;
+  subjectSingular?: T;
+  subjectPlural?: T;
+  subjectsHint?: T;
+  theoryLabel?: T;
+  labLabel?: T;
+  portalLink?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4360,6 +11860,54 @@ export interface PlacementsAlumniSelect<T extends boolean = true> {
   contactTPCell?: T;
   alumniNetwork?: T;
   member?: T;
+  sideNavLabel?: T;
+  headingLead?: T;
+  intro?: T;
+  introSecond?: T;
+  cards?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  portalTooltip?: T;
+  contactButtonLink?: T;
+  globeEyebrow?: T;
+  globeHeading?: T;
+  globeHeadingItalic?: T;
+  globeIntro?: T;
+  globeHintHighlight?: T;
+  globeHint?: T;
+  globeWatermark?: T;
+  mobileHint?: T;
+  placementWord?: T;
+  placementsWord?: T;
+  companyWord?: T;
+  companiesWord?: T;
+  countries?:
+    | T
+    | {
+        name?: T;
+        flag?: T;
+        lat?: T;
+        lon?: T;
+        itemId?: T;
+        id?: T;
+      };
+  companies?:
+    | T
+    | {
+        country?: T;
+        company?: T;
+        location?: T;
+        role?: T;
+        package?: T;
+        logo?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4373,6 +11921,21 @@ export interface AboutInternalGovernanceSelect<T extends boolean = true> {
   thePeopleWhoLead?: T;
   principal?: T;
   leadership?: T;
+  headingLead?: T;
+  leaders?:
+    | T
+    | {
+        tag?: T;
+        name?: T;
+        role?: T;
+        image?: T;
+        message?: T;
+        accent?: T;
+        video?: T;
+        itemId?: T;
+        id?: T;
+      };
+  playLabel?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4399,6 +11962,18 @@ export interface SiteFacultyProfileSelect<T extends boolean = true> {
   publications?: T;
   profile?: T;
   patents?: T;
+  heroEyebrow?: T;
+  experienceYears?: T;
+  orcid?: T;
+  backLink?: T;
+  departmentNames?:
+    | T
+    | {
+        dept?: T;
+        name?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4410,6 +11985,15 @@ export interface SiteFacultyProfileSelect<T extends boolean = true> {
  */
 export interface SiteResearchProfileSelect<T extends boolean = true> {
   researchAreas?: T;
+  browseLead?: T;
+  browseLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4425,6 +12009,14 @@ export interface SiteSyllabusRegulationSelect<T extends boolean = true> {
   syllabus?: T;
   subject?: T;
   code?: T;
+  heroEyebrow?: T;
+  heroTitle?: T;
+  heroItalic?: T;
+  heroText?: T;
+  notPublished?: T;
+  backLink?: T;
+  yearSemester?: T;
+  semesterTitle?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4441,6 +12033,18 @@ export interface SiteSyllabusSemesterSelect<T extends boolean = true> {
   courses?: T;
   subject?: T;
   code?: T;
+  heroEyebrow?: T;
+  heroTitle?: T;
+  heroItalic?: T;
+  heroText?: T;
+  coursesItalic?: T;
+  notPublished?: T;
+  backLink?: T;
+  subjectCount?: T;
+  otherSemestersItalic?: T;
+  otherSemestersText?: T;
+  semesterButton?: T;
+  regulationButton?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4464,6 +12068,3507 @@ export interface AdmissionsPoliciesSelect<T extends boolean = true> {
   convenerQuota?: T;
   ugcHelpline?: T;
   category?: T;
+  criteriaTitle?: T;
+  criteriaText?: T;
+  criteriaPoints?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  reservationTitle?: T;
+  reservationText?: T;
+  reservationRows?:
+    | T
+    | {
+        category?: T;
+        convener?: T;
+        management?: T;
+        itemId?: T;
+        id?: T;
+      };
+  conductTitle?: T;
+  conductPoints?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  raggingTitle?: T;
+  raggingText?: T;
+  raggingPoints?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  ugcHelplineNumber?: T;
+  mlritHelplineNumber?: T;
+  grievanceTitle?: T;
+  grievanceLevels?:
+    | T
+    | {
+        title?: T;
+        detail?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "iqac-nav_select".
+ */
+export interface IqacNavSelect<T extends boolean = true> {
+  tabs?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "iqac-distinctiveness_select".
+ */
+export interface IqacDistinctivenessSelect<T extends boolean = true> {
+  headerEyebrow?: T;
+  headerTitle?: T;
+  headerItalic?: T;
+  headerDek?: T;
+  heading?: T;
+  intro?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  groups?:
+    | T
+    | {
+        heading?: T;
+        bullets?: T;
+        paragraph?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "iqac-minutes_select".
+ */
+export interface IqacMinutesSelect<T extends boolean = true> {
+  headerEyebrow?: T;
+  headerTitle?: T;
+  headerItalic?: T;
+  headerDek?: T;
+  heading?: T;
+  intro?: T;
+  documents?:
+    | T
+    | {
+        tag?: T;
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openLabel?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "iqac-policies_select".
+ */
+export interface IqacPoliciesSelect<T extends boolean = true> {
+  headerEyebrow?: T;
+  headerTitle?: T;
+  headerItalic?: T;
+  headerDek?: T;
+  heading?: T;
+  intro?: T;
+  documents?:
+    | T
+    | {
+        tag?: T;
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openLabel?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-financials_select".
+ */
+export interface AboutFinancialsSelect<T extends boolean = true> {
+  headerEyebrow?: T;
+  headerTitle?: T;
+  headerItalic?: T;
+  headerDek?: T;
+  heading?: T;
+  intro?: T;
+  documents?:
+    | T
+    | {
+        tag?: T;
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openLabel?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-disclosures_select".
+ */
+export interface AboutDisclosuresSelect<T extends boolean = true> {
+  headerEyebrow?: T;
+  headerTitle?: T;
+  headerItalic?: T;
+  headerDek?: T;
+  heading?: T;
+  intro?: T;
+  documents?:
+    | T
+    | {
+        tag?: T;
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openLabel?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-life-nss-reports_select".
+ */
+export interface StudentLifeNssReportsSelect<T extends boolean = true> {
+  headerEyebrow?: T;
+  headerTitle?: T;
+  headerItalic?: T;
+  headerDek?: T;
+  heading?: T;
+  intro?: T;
+  documents?:
+    | T
+    | {
+        tag?: T;
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openLabel?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-quick-nav_select".
+ */
+export interface AdmissionsQuickNavSelect<T extends boolean = true> {
+  links?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  sectionLinks?:
+    | T
+    | {
+        page?: T;
+        anchor?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "academics-quick-nav_select".
+ */
+export interface AcademicsQuickNavSelect<T extends boolean = true> {
+  links?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  sectionLinks?:
+    | T
+    | {
+        page?: T;
+        anchor?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placements-shared_select".
+ */
+export interface PlacementsSharedSelect<T extends boolean = true> {
+  contactName?: T;
+  contactDesignation?: T;
+  mobileLabel?: T;
+  mobile?: T;
+  dialNumber?: T;
+  emailLabel?: T;
+  email?: T;
+  menu?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placements-overview-hero_select".
+ */
+export interface PlacementsOverviewHeroSelect<T extends boolean = true> {
+  eyebrow?: T;
+  headingLead?: T;
+  headingItalic?: T;
+  headingEnd?: T;
+  introLead?: T;
+  introBold?: T;
+  introTail?: T;
+  statWord?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        sub?: T;
+        itemId?: T;
+        id?: T;
+      };
+  recruitersHeading?: T;
+  recruiters?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  primaryButton?: T;
+  primaryButtonLink?: T;
+  secondaryButton?: T;
+  secondaryButtonLink?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-quick-nav_select".
+ */
+export interface ResearchQuickNavSelect<T extends boolean = true> {
+  tabs?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-overview_select".
+ */
+export interface ResearchOverviewSelect<T extends boolean = true> {
+  projectsEyebrow?: T;
+  projectsTitle?: T;
+  projectsAccent?: T;
+  projectsIntro?: T;
+  projectsStats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  partnersHeading?: T;
+  partners?:
+    | T
+    | {
+        name?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  projectsButton?: T;
+  projectsLink?: T;
+  centresEyebrow?: T;
+  centresTitle?: T;
+  centresAccent?: T;
+  centresIntro?: T;
+  centres?:
+    | T
+    | {
+        code?: T;
+        name?: T;
+        description?: T;
+        areas?: T;
+        itemId?: T;
+        id?: T;
+      };
+  centresButton?: T;
+  centresLink?: T;
+  policiesEyebrow?: T;
+  policiesTitle?: T;
+  policiesAccent?: T;
+  policiesIntro?: T;
+  policies?:
+    | T
+    | {
+        name?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  policiesButton?: T;
+  policiesLink?: T;
+  publicationsEyebrow?: T;
+  publicationsTitle?: T;
+  publicationsAccent?: T;
+  publicationsIntro?: T;
+  publicationYears?:
+    | T
+    | {
+        year?: T;
+        count?: T;
+        itemId?: T;
+        id?: T;
+      };
+  publicationsButton?: T;
+  publicationsLink?: T;
+  patentsButton?: T;
+  patentsLink?: T;
+  contactEyebrow?: T;
+  contactTitle?: T;
+  contactAccent?: T;
+  contactIntro?: T;
+  contactRole?: T;
+  contactName?: T;
+  contactInstitute?: T;
+  phoneLabel?: T;
+  phone?: T;
+  emailLabel?: T;
+  email?: T;
+  officeLabel?: T;
+  officeAddress?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  contactButton?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-about-rdc_select".
+ */
+export interface ResearchAboutRdcSelect<T extends boolean = true> {
+  eyebrow?: T;
+  titleLead?: T;
+  titleAccent?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  quote?: T;
+  quoteBy?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-areas_select".
+ */
+export interface ResearchAreasSelect<T extends boolean = true> {
+  eyebrow?: T;
+  titleLead?: T;
+  titleAccent?: T;
+  intro?: T;
+  departments?:
+    | T
+    | {
+        name?: T;
+        areas?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-committees_select".
+ */
+export interface ResearchCommitteesSelect<T extends boolean = true> {
+  eyebrow?: T;
+  titleLead?: T;
+  titleAccent?: T;
+  intro?: T;
+  committees?:
+    | T
+    | {
+        code?: T;
+        name?: T;
+        description?: T;
+        duties?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-facilities_select".
+ */
+export interface ResearchFacilitiesSelect<T extends boolean = true> {
+  eyebrow?: T;
+  titleLead?: T;
+  titleAccent?: T;
+  intro?: T;
+  labs?:
+    | T
+    | {
+        name?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-centers_select".
+ */
+export interface ResearchCentersSelect<T extends boolean = true> {
+  b1Eyebrow?: T;
+  b1Title?: T;
+  b1Italic?: T;
+  b2Text?: T;
+  b3Items?:
+    | T
+    | {
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Eyebrow?: T;
+  b4Title?: T;
+  b4Italic?: T;
+  b5Text?: T;
+  b6Items?:
+    | T
+    | {
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b7Eyebrow?: T;
+  b7Title?: T;
+  b7Italic?: T;
+  b8Text?: T;
+  b9Items?:
+    | T
+    | {
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-sponsored-projects_select".
+ */
+export interface ResearchSponsoredProjectsSelect<T extends boolean = true> {
+  b1Items?:
+    | T
+    | {
+        num?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b2Eyebrow?: T;
+  b2Title?: T;
+  b2Italic?: T;
+  b3Text?: T;
+  b4Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        c3?: T;
+        c4?: T;
+        c5?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Eyebrow?: T;
+  b5Title?: T;
+  b5Italic?: T;
+  b6Text?: T;
+  b7Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b8Eyebrow?: T;
+  b8Title?: T;
+  b8Italic?: T;
+  b9Text?: T;
+  b10Label?: T;
+  b10Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-scholars_select".
+ */
+export interface ResearchScholarsSelect<T extends boolean = true> {
+  b1Eyebrow?: T;
+  b1Title?: T;
+  b1Italic?: T;
+  b2Text?: T;
+  b3Text?: T;
+  b4Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        c3?: T;
+        c4?: T;
+        c5?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Caption?: T;
+  b5Eyebrow?: T;
+  b5Title?: T;
+  b5Italic?: T;
+  b6Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-doctoral-faculty_select".
+ */
+export interface ResearchDoctoralFacultySelect<T extends boolean = true> {
+  b1Eyebrow?: T;
+  b1Title?: T;
+  b1Italic?: T;
+  b2Items?:
+    | T
+    | {
+        name?: T;
+        tag?: T;
+        detail?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b3Eyebrow?: T;
+  b3Title?: T;
+  b3Italic?: T;
+  b4Items?:
+    | T
+    | {
+        name?: T;
+        tag?: T;
+        detail?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Eyebrow?: T;
+  b5Title?: T;
+  b5Italic?: T;
+  b6Items?:
+    | T
+    | {
+        name?: T;
+        tag?: T;
+        detail?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b7Eyebrow?: T;
+  b7Title?: T;
+  b7Italic?: T;
+  b8Items?:
+    | T
+    | {
+        name?: T;
+        tag?: T;
+        detail?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-ipfc_select".
+ */
+export interface ResearchIpfcSelect<T extends boolean = true> {
+  b1Items?:
+    | T
+    | {
+        num?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b2Text?: T;
+  b3Eyebrow?: T;
+  b3Title?: T;
+  b3Italic?: T;
+  b4Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Eyebrow?: T;
+  b5Title?: T;
+  b5Italic?: T;
+  b6Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b7Eyebrow?: T;
+  b7Title?: T;
+  b7Italic?: T;
+  b8Text?: T;
+  b9Label?: T;
+  b9Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-publications_select".
+ */
+export interface ResearchPublicationsSelect<T extends boolean = true> {
+  b1Src?: T;
+  b1Alt?: T;
+  b2Eyebrow?: T;
+  b2Title?: T;
+  b2Italic?: T;
+  b3Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Eyebrow?: T;
+  b4Title?: T;
+  b4Italic?: T;
+  b5Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b6Eyebrow?: T;
+  b6Title?: T;
+  b6Italic?: T;
+  b7Text?: T;
+  b8Label?: T;
+  b8Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-patents_select".
+ */
+export interface ResearchPatentsSelect<T extends boolean = true> {
+  b1Items?:
+    | T
+    | {
+        num?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b2Eyebrow?: T;
+  b2Title?: T;
+  b2Italic?: T;
+  b3Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b3Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        c3?: T;
+        c4?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Eyebrow?: T;
+  b4Title?: T;
+  b4Italic?: T;
+  b5Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b6Eyebrow?: T;
+  b6Title?: T;
+  b6Italic?: T;
+  b7Text?: T;
+  b8Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-consultancy_select".
+ */
+export interface ResearchConsultancySelect<T extends boolean = true> {
+  b1Eyebrow?: T;
+  b1Title?: T;
+  b1Italic?: T;
+  b2Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b3Eyebrow?: T;
+  b3Title?: T;
+  b3Italic?: T;
+  b4Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Eyebrow?: T;
+  b5Title?: T;
+  b5Italic?: T;
+  b6Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b6Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        c3?: T;
+        c4?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b7Text?: T;
+  b8Eyebrow?: T;
+  b8Title?: T;
+  b8Italic?: T;
+  b9Text?: T;
+  b10Label?: T;
+  b10Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-entrepreneurship_select".
+ */
+export interface ResearchEntrepreneurshipSelect<T extends boolean = true> {
+  b1Eyebrow?: T;
+  b1Title?: T;
+  b1Italic?: T;
+  b2Text?: T;
+  b3Text?: T;
+  b3Attribution?: T;
+  b4Eyebrow?: T;
+  b4Title?: T;
+  b4Italic?: T;
+  b5Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b6Eyebrow?: T;
+  b6Title?: T;
+  b6Italic?: T;
+  b7Text?: T;
+  b8Label?: T;
+  b8Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-policies_select".
+ */
+export interface ResearchPoliciesSelect<T extends boolean = true> {
+  b1Eyebrow?: T;
+  b1Title?: T;
+  b1Italic?: T;
+  b2Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b3Eyebrow?: T;
+  b3Title?: T;
+  b3Italic?: T;
+  b4Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Eyebrow?: T;
+  b5Title?: T;
+  b5Italic?: T;
+  b6Text?: T;
+  b7Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b7Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b7Caption?: T;
+  b8Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b8Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b8Caption?: T;
+  b9Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b9Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b9Caption?: T;
+  b10Eyebrow?: T;
+  b10Title?: T;
+  b10Italic?: T;
+  b11Items?:
+    | T
+    | {
+        label?: T;
+        sub?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "examinations-menu_select".
+ */
+export interface ExaminationsMenuSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-transport_select".
+ */
+export interface CampusTransportSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  titleItalic?: T;
+  intro?: T;
+  searchPlaceholder?: T;
+  routeCount?: T;
+  noResults?: T;
+  viaLabel?: T;
+  routeLabel?: T;
+  destination?: T;
+  stopCount?: T;
+  distance?: T;
+  inchargeLabel?: T;
+  driverLabel?: T;
+  mapNote?: T;
+  mapUnavailable?: T;
+  mapFollow?: T;
+  mapFree?: T;
+  mapOverview?: T;
+  mapStartsAt?: T;
+  mapPassed?: T;
+  mapArrived?: T;
+  mapNow?: T;
+  inchargesHeading?: T;
+  inchargesLabel?: T;
+  incharges?:
+    | T
+    | {
+        name?: T;
+        phone?: T;
+        itemId?: T;
+        id?: T;
+      };
+  footnote?: T;
+  routes?:
+    | T
+    | {
+        routeNumber?: T;
+        stops?: T;
+        inchargeName?: T;
+        inchargeContact?: T;
+        driverName?: T;
+        driverContact?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-index_select".
+ */
+export interface ClubsIndexSelect<T extends boolean = true> {
+  heroEyebrow?: T;
+  heroHeading?: T;
+  heroHeadingMuted?: T;
+  heroText?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  wallCount?: T;
+  wallHeading?: T;
+  allLabel?: T;
+  exploreClubLabel?: T;
+  closingEyebrow?: T;
+  closingHeading?: T;
+  closingText?: T;
+  closingButton?: T;
+  closingLink?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-list_select".
+ */
+export interface ClubsListSelect<T extends boolean = true> {
+  clubs?:
+    | T
+    | {
+        slug?: T;
+        name?: T;
+        shortName?: T;
+        category?: T;
+        description?: T;
+        image?: T;
+        hasPage?: T;
+        logo?: T;
+        tagline?: T;
+        members?: T;
+        facultyCoordinator?: T;
+        studentLead?: T;
+        what?: T;
+        why?: T;
+        recognition?: T;
+        joinLink?: T;
+        instagramLink?: T;
+        linkedinLink?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-activities_select".
+ */
+export interface ClubsActivitiesSelect<T extends boolean = true> {
+  activities?:
+    | T
+    | {
+        club?: T;
+        title?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-events_select".
+ */
+export interface ClubsEventsSelect<T extends boolean = true> {
+  events?:
+    | T
+    | {
+        club?: T;
+        title?: T;
+        tag?: T;
+        blurb?: T;
+        poster?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-memories_select".
+ */
+export interface ClubsMemoriesSelect<T extends boolean = true> {
+  memories?:
+    | T
+    | {
+        club?: T;
+        image?: T;
+        alt?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-detail_select".
+ */
+export interface ClubsDetailSelect<T extends boolean = true> {
+  allClubsLabel?: T;
+  titleWord?: T;
+  membersWord?: T;
+  aboutEyebrow?: T;
+  plainAboutHeading?: T;
+  whatHeading?: T;
+  whyHeading?: T;
+  activitiesHeading?: T;
+  recognitionHeading?: T;
+  eventsEyebrow?: T;
+  eventsHeading?: T;
+  eventsHeadingAccent?: T;
+  eventsNote?: T;
+  eventsNoteNoPosters?: T;
+  eventsNoteNoLinks?: T;
+  viewPostLabel?: T;
+  samplePosterLabel?: T;
+  viewInstagramLabel?: T;
+  memoryEyebrow?: T;
+  memoryHeading?: T;
+  closingHeading?: T;
+  closingHeadingAccent?: T;
+  closingText?: T;
+  joinLabel?: T;
+  exploreLabel?: T;
+  exploreLink?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-apex_select".
+ */
+export interface ClubsApexSelect<T extends boolean = true> {
+  heroVideo?: T;
+  backLabel?: T;
+  heroTag?: T;
+  scrollLabel?: T;
+  quote?: T;
+  quoteEyebrow?: T;
+  aboutHeading?: T;
+  aboutText?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        itemId?: T;
+        id?: T;
+      };
+  howEyebrow?: T;
+  howHeading?: T;
+  bookMark?: T;
+  coverTitle?: T;
+  coverText?: T;
+  domains?:
+    | T
+    | {
+        title?: T;
+        sub?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openHint?: T;
+  prevHint?: T;
+  nextHint?: T;
+  closeHint?: T;
+  collectionNumber?: T;
+  collectionHeading?: T;
+  collection?:
+    | T
+    | {
+        label?: T;
+        count?: T;
+        quote?: T;
+        video?: T;
+        poster?: T;
+        itemId?: T;
+        id?: T;
+      };
+  memoryEyebrow?: T;
+  memoryHeading?: T;
+  memoryIntro?: T;
+  memories?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        caption?: T;
+        category?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-came_select".
+ */
+export interface ClubsCameSelect<T extends boolean = true> {
+  heroVideo?: T;
+  backLabel?: T;
+  heroTag?: T;
+  scrollLabel?: T;
+  quote?: T;
+  quoteEyebrow?: T;
+  aboutHeading?: T;
+  aboutText?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        itemId?: T;
+        id?: T;
+      };
+  howEyebrow?: T;
+  howHeading?: T;
+  bookMark?: T;
+  coverTitle?: T;
+  coverText?: T;
+  domains?:
+    | T
+    | {
+        title?: T;
+        sub?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openHint?: T;
+  prevHint?: T;
+  nextHint?: T;
+  closeHint?: T;
+  collectionNumber?: T;
+  collectionHeading?: T;
+  collection?:
+    | T
+    | {
+        label?: T;
+        count?: T;
+        quote?: T;
+        video?: T;
+        image?: T;
+        itemId?: T;
+        id?: T;
+      };
+  memoryEyebrow?: T;
+  memoryHeading?: T;
+  memoryIntro?: T;
+  memories?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        caption?: T;
+        category?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-code_select".
+ */
+export interface ClubsCodeSelect<T extends boolean = true> {
+  heroVideo?: T;
+  backLabel?: T;
+  heroTag?: T;
+  scrollLabel?: T;
+  quote?: T;
+  quoteEyebrow?: T;
+  aboutHeading?: T;
+  aboutText?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        itemId?: T;
+        id?: T;
+      };
+  howEyebrow?: T;
+  howHeading?: T;
+  bookMark?: T;
+  coverTitle?: T;
+  coverText?: T;
+  domains?:
+    | T
+    | {
+        title?: T;
+        sub?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openHint?: T;
+  prevHint?: T;
+  nextHint?: T;
+  closeHint?: T;
+  collectionNumber?: T;
+  collectionHeading?: T;
+  collection?:
+    | T
+    | {
+        label?: T;
+        count?: T;
+        quote?: T;
+        itemId?: T;
+        id?: T;
+      };
+  memoryEyebrow?: T;
+  memoryHeading?: T;
+  memoryIntro?: T;
+  memories?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        caption?: T;
+        category?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-ewb_select".
+ */
+export interface ClubsEwbSelect<T extends boolean = true> {
+  heroVideo?: T;
+  backLabel?: T;
+  heroTag?: T;
+  scrollLabel?: T;
+  quote?: T;
+  quoteEyebrow?: T;
+  aboutHeading?: T;
+  aboutText?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        itemId?: T;
+        id?: T;
+      };
+  howEyebrow?: T;
+  howHeading?: T;
+  bookMark?: T;
+  coverTitle?: T;
+  coverText?: T;
+  domains?:
+    | T
+    | {
+        title?: T;
+        sub?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openHint?: T;
+  prevHint?: T;
+  nextHint?: T;
+  closeHint?: T;
+  collectionNumber?: T;
+  collectionHeading?: T;
+  collection?:
+    | T
+    | {
+        label?: T;
+        count?: T;
+        quote?: T;
+        itemId?: T;
+        id?: T;
+      };
+  memoryEyebrow?: T;
+  memoryHeading?: T;
+  memoryIntro?: T;
+  memories?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        caption?: T;
+        category?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-scope_select".
+ */
+export interface ClubsScopeSelect<T extends boolean = true> {
+  heroVideo?: T;
+  backLabel?: T;
+  heroTag?: T;
+  scrollLabel?: T;
+  quote?: T;
+  quoteEyebrow?: T;
+  aboutHeading?: T;
+  aboutText?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        itemId?: T;
+        id?: T;
+      };
+  howEyebrow?: T;
+  howHeading?: T;
+  bookMark?: T;
+  coverTitle?: T;
+  coverText?: T;
+  domains?:
+    | T
+    | {
+        title?: T;
+        sub?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  openHint?: T;
+  prevHint?: T;
+  nextHint?: T;
+  closeHint?: T;
+  collectionNumber?: T;
+  collectionHeading?: T;
+  collection?:
+    | T
+    | {
+        label?: T;
+        count?: T;
+        quote?: T;
+        image?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  recapLabel?: T;
+  memoryEyebrow?: T;
+  memoryHeading?: T;
+  memoryIntro?: T;
+  memories?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        caption?: T;
+        category?: T;
+        itemId?: T;
+        id?: T;
+      };
+  toolEyebrow?: T;
+  toolName?: T;
+  toolTagline?: T;
+  toolText?: T;
+  toolButton?: T;
+  toolLink?: T;
+  toolStats?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-cie_select".
+ */
+export interface ClubsCieSelect<T extends boolean = true> {
+  backLabel?: T;
+  heroTag?: T;
+  heroImage?: T;
+  heroImageAlt?: T;
+  heroEyebrow?: T;
+  heroHeading?: T;
+  heroText?: T;
+  siteButton?: T;
+  siteLink?: T;
+  readOnButton?: T;
+  aboutChapter?: T;
+  aboutNumber?: T;
+  aboutEyebrow?: T;
+  aboutFacts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        itemId?: T;
+        id?: T;
+      };
+  aboutHeading?: T;
+  aboutParagraphs?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  bandImage?: T;
+  bandLabel?: T;
+  bandQuote?: T;
+  visionEyebrow?: T;
+  visionBlocks?:
+    | T
+    | {
+        label?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  pillarsEyebrow?: T;
+  pillarsHeading?: T;
+  pillarsRange?: T;
+  pillars?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  pillarWord?: T;
+  roomsBackdrop?: T;
+  roomsEyebrow?: T;
+  roomsHeading?: T;
+  roomsNote?: T;
+  rooms?:
+    | T
+    | {
+        code?: T;
+        logo?: T;
+        name?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  roomWord?: T;
+  eventsEyebrow?: T;
+  eventsHeading?: T;
+  eventsHint?: T;
+  events?:
+    | T
+    | {
+        name?: T;
+        kind?: T;
+        date?: T;
+        body?: T;
+        poster?: T;
+        itemId?: T;
+        id?: T;
+      };
+  facilitiesEyebrow?: T;
+  facilitiesHeading?: T;
+  facilities?:
+    | T
+    | {
+        title?: T;
+        meta?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  numbersChapter?: T;
+  numbersEyebrow?: T;
+  numbersHeading?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        suffix?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  valuesEyebrow?: T;
+  values?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  galleryEyebrow?: T;
+  galleryHeading?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        itemId?: T;
+        id?: T;
+      };
+  galleryButton?: T;
+  galleryLink?: T;
+  contactEyebrow?: T;
+  contactHeading?: T;
+  contactText?: T;
+  emailButton?: T;
+  addressLabel?: T;
+  address?: T;
+  emailsLabel?: T;
+  emails?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  followLabel?: T;
+  socials?:
+    | T
+    | {
+        name?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clubs-robotics_select".
+ */
+export interface ClubsRoboticsSelect<T extends boolean = true> {
+  instagramLink?: T;
+  linkedinLink?: T;
+  heroImage?: T;
+  logo?: T;
+  heroTitle?: T;
+  heroTitleAccent?: T;
+  heroTagline?: T;
+  followButton?: T;
+  floatingButton?: T;
+  aboutEyebrow?: T;
+  aboutHeading?: T;
+  aboutHeadingAccent?: T;
+  about?: T;
+  tagline?: T;
+  objectivesHeading?: T;
+  objectives?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  collaborationsHeading?: T;
+  collaborations?:
+    | T
+    | {
+        name?: T;
+        fullName?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  achievementsHeading?: T;
+  achievementsHeadingAccent?: T;
+  achievements?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  activitiesEyebrow?: T;
+  activitiesHeading?: T;
+  activitiesHeadingAccent?: T;
+  pillars?:
+    | T
+    | {
+        title?: T;
+        items?: T;
+        itemId?: T;
+        id?: T;
+      };
+  projectsHeading?: T;
+  projects?:
+    | T
+    | {
+        name?: T;
+        subtitle?: T;
+        description?: T;
+        itemId?: T;
+        id?: T;
+      };
+  eventsEyebrow?: T;
+  eventsHeading?: T;
+  eventsHeadingAccent?: T;
+  eventsNote?: T;
+  events?:
+    | T
+    | {
+        name?: T;
+        type?: T;
+        date?: T;
+        description?: T;
+        image?: T;
+        link?: T;
+        itemId?: T;
+        id?: T;
+      };
+  viewFeaturedLabel?: T;
+  viewLabel?: T;
+  memoryEyebrow?: T;
+  memoryHeading?: T;
+  memoryHeadingAccent?: T;
+  memories?:
+    | T
+    | {
+        image?: T;
+        alt?: T;
+        caption?: T;
+        itemId?: T;
+        id?: T;
+      };
+  closingEyebrow?: T;
+  closingHeading?: T;
+  closingHeadingAccent?: T;
+  closingText?: T;
+  instagramButton?: T;
+  linkedinButton?: T;
+  allClubsButton?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-life-sports_select".
+ */
+export interface StudentLifeSportsSelect<T extends boolean = true> {
+  heroVideo?: T;
+  heroWords?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  heroTitle?: T;
+  heroTagline?: T;
+  heroButton?: T;
+  heroButtonLink?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  goalLabel?: T;
+  goalTitle?: T;
+  goalText?: T;
+  mottoLabel?: T;
+  mottoLines?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  legacyLabel?: T;
+  legacyParagraphs?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  sportsLabel?: T;
+  sportsHeading?: T;
+  sportsItalic?: T;
+  sports?:
+    | T
+    | {
+        name?: T;
+        facility?: T;
+        photo?: T;
+        itemId?: T;
+        id?: T;
+      };
+  morePhotos?:
+    | T
+    | {
+        sport?: T;
+        image?: T;
+        itemId?: T;
+        id?: T;
+      };
+  viewPhotos?: T;
+  galleryTitleEnd?: T;
+  quotaLabel?: T;
+  quotaHeading?: T;
+  quotaItalic?: T;
+  quotaStats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  quotaDocs?:
+    | T
+    | {
+        year?: T;
+        label?: T;
+        file?: T;
+        itemId?: T;
+        id?: T;
+      };
+  docViewLabel?: T;
+  docDownloadLabel?: T;
+  trainersLabel?: T;
+  trainersHeading?: T;
+  trainersItalic?: T;
+  trainers?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        photo?: T;
+        itemId?: T;
+        id?: T;
+      };
+  accoladesLabel?: T;
+  accoladesHeading?: T;
+  accoladesItalic?: T;
+  trophyImage?: T;
+  trophyAlt?: T;
+  accolades?:
+    | T
+    | {
+        name?: T;
+        sport?: T;
+        level?: T;
+        photo?: T;
+        itemId?: T;
+        id?: T;
+      };
+  closingQuote?: T;
+  closingButtons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-life-facilities_select".
+ */
+export interface StudentLifeFacilitiesSelect<T extends boolean = true> {
+  eyebrow?: T;
+  exploreLabel?: T;
+  galleryHint?: T;
+  facilities?:
+    | T
+    | {
+        title?: T;
+        tag?: T;
+        description?: T;
+        cover?: T;
+        itemId?: T;
+        id?: T;
+      };
+  photos?:
+    | T
+    | {
+        facility?: T;
+        image?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-life-discover-mlr_select".
+ */
+export interface StudentLifeDiscoverMlrSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingItalic?: T;
+  intro?: T;
+  loadingText?: T;
+  errorTitle?: T;
+  errorText?: T;
+  errorLinkLabel?: T;
+  errorLink?: T;
+  errorTextEnd?: T;
+  locations?:
+    | T
+    | {
+        tab?: T;
+        title?: T;
+        embedUrl?: T;
+        iframeTitle?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-profile_select".
+ */
+export interface DepartmentsProfileSelect<T extends boolean = true> {
+  departments?:
+    | T
+    | {
+        dept?: T;
+        code?: T;
+        name?: T;
+        shortName?: T;
+        degree?: T;
+        duration?: T;
+        level?: T;
+        tagline?: T;
+        introduction?: T;
+        vision?: T;
+        mission?: T;
+        teachingMethodology?: T;
+        history?: T;
+        hodName?: T;
+        hodTitle?: T;
+        hodMessage?: T;
+        hod2Message?: T;
+        placementNote?: T;
+        publicationsNote?: T;
+        internshipNote?: T;
+        mouNote?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-reels_select".
+ */
+export interface DepartmentsReelsSelect<T extends boolean = true> {
+  reels?:
+    | T
+    | {
+        dept?: T;
+        reelUrl?: T;
+        thumbnail?: T;
+        quote?: T;
+        name?: T;
+        role?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-objectives_select".
+ */
+export interface DepartmentsObjectivesSelect<T extends boolean = true> {
+  peos?:
+    | T
+    | {
+        dept?: T;
+        code?: T;
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-labs_select".
+ */
+export interface DepartmentsLabsSelect<T extends boolean = true> {
+  labs?:
+    | T
+    | {
+        dept?: T;
+        name?: T;
+        desc?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-intake_select".
+ */
+export interface DepartmentsIntakeSelect<T extends boolean = true> {
+  intake?:
+    | T
+    | {
+        dept?: T;
+        year?: T;
+        students?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-achievements_select".
+ */
+export interface DepartmentsAchievementsSelect<T extends boolean = true> {
+  achievements?:
+    | T
+    | {
+        dept?: T;
+        title?: T;
+        desc?: T;
+        itemId?: T;
+        id?: T;
+      };
+  rollOfHonour?:
+    | T
+    | {
+        dept?: T;
+        year?: T;
+        name?: T;
+        achievement?: T;
+        score?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-publications_select".
+ */
+export interface DepartmentsPublicationsSelect<T extends boolean = true> {
+  publications?:
+    | T
+    | {
+        dept?: T;
+        title?: T;
+        authors?: T;
+        journal?: T;
+        year?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-placements_select".
+ */
+export interface DepartmentsPlacementsSelect<T extends boolean = true> {
+  placementStats?:
+    | T
+    | {
+        dept?: T;
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  internshipStats?:
+    | T
+    | {
+        dept?: T;
+        value?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  internships?:
+    | T
+    | {
+        dept?: T;
+        company?: T;
+        type?: T;
+        students?: T;
+        year?: T;
+        itemId?: T;
+        id?: T;
+      };
+  internshipPoints?:
+    | T
+    | {
+        dept?: T;
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-mous_select".
+ */
+export interface DepartmentsMousSelect<T extends boolean = true> {
+  mous?:
+    | T
+    | {
+        dept?: T;
+        name?: T;
+        domain?: T;
+        logo?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-committees_select".
+ */
+export interface DepartmentsCommitteesSelect<T extends boolean = true> {
+  committees?:
+    | T
+    | {
+        dept?: T;
+        tag?: T;
+        name?: T;
+        members?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-subjects_select".
+ */
+export interface DepartmentsSubjectsSelect<T extends boolean = true> {
+  subjects?:
+    | T
+    | {
+        dept?: T;
+        faculty?: T;
+        subject?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-labels_select".
+ */
+export interface DepartmentsLabelsSelect<T extends boolean = true> {
+  backLabel?: T;
+  backLink?: T;
+  heroEyebrow?: T;
+  degreeLabel?: T;
+  durationLabel?: T;
+  levelLabel?: T;
+  admissionsButton?: T;
+  admissionsLink?: T;
+  programmeButton?: T;
+  programmeLink?: T;
+  reelCaption?: T;
+  reelButton?: T;
+  reelClose?: T;
+  reelTitle?: T;
+  reelHint?: T;
+  tabOverview?: T;
+  tabObjectives?: T;
+  tabFaculty?: T;
+  tabCurriculum?: T;
+  tabAchievements?: T;
+  tabPublications?: T;
+  tabPlacements?: T;
+  tabMous?: T;
+  tabCommittees?: T;
+  navHeading?: T;
+  navIntroduction?: T;
+  navVision?: T;
+  navTeaching?: T;
+  navHistory?: T;
+  navLabs?: T;
+  navPeos?: T;
+  navObe?: T;
+  navHandbook?: T;
+  navFaculty?: T;
+  navSyllabusPdfs?: T;
+  navCatalog?: T;
+  navExplorer?: T;
+  navFirstYearPdf?: T;
+  navFirstYear?: T;
+  navMbaSyllabus?: T;
+  navAchievements?: T;
+  navHonour?: T;
+  navPublications?: T;
+  navPlacements?: T;
+  navInternships?: T;
+  navMous?: T;
+  navDac?: T;
+  navPac?: T;
+  navExperts?: T;
+  introHeading?: T;
+  hodCaption?: T;
+  visionMissionHeading?: T;
+  visionTitle?: T;
+  missionTitle?: T;
+  teachingHeading?: T;
+  historyHeading?: T;
+  intakeTitle?: T;
+  intakeTagline?: T;
+  intakeUnit?: T;
+  labsHeading?: T;
+  peosHeading?: T;
+  obeHeading?: T;
+  obeUgTitle?: T;
+  obePgTitle?: T;
+  obeItems?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  handbookHeading?: T;
+  handbookTitle?: T;
+  handbookBody?: T;
+  handbookContact?: T;
+  handbookEmail?: T;
+  facultyHeading?: T;
+  facultyIntro?: T;
+  allSubjects?: T;
+  viewProfile?: T;
+  achievementsHeading?: T;
+  studentAchievements?: T;
+  facultyAchievements?: T;
+  achievementsEmpty?: T;
+  honourHeading?: T;
+  honourYear?: T;
+  honourName?: T;
+  honourAchievement?: T;
+  honourScore?: T;
+  honourEmpty?: T;
+  publicationsHeading?: T;
+  publicationsAll?: T;
+  publicationsEmpty?: T;
+  placementsHeading?: T;
+  placementHighlights?: T;
+  internshipsHeading?: T;
+  internshipCount?: T;
+  placementsMore?: T;
+  placementsMoreLink?: T;
+  placementsMoreUrl?: T;
+  mousHeading?: T;
+  mousIntro?: T;
+  mousEmpty?: T;
+  committeesHeading?: T;
+  committeeNote?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "departments-curriculum_select".
+ */
+export interface DepartmentsCurriculumSelect<T extends boolean = true> {
+  heading?: T;
+  pdfsHeading?: T;
+  pdfsEmpty?: T;
+  completeSyllabus?: T;
+  view?: T;
+  download?: T;
+  catalogHeading?: T;
+  catalogTitle?: T;
+  catalogMeta?: T;
+  catalogOpen?: T;
+  subjectsHeading?: T;
+  subjectsEmpty?: T;
+  yearSemester?: T;
+  semesterTitle?: T;
+  codeColumn?: T;
+  subjectColumn?: T;
+  pdfColumn?: T;
+  viewSubject?: T;
+  firstYearIntro?: T;
+  branchHeading?: T;
+  showingBefore?: T;
+  showingAfter?: T;
+  firstYearPdfTitle?: T;
+  firstYearPdfMeta?: T;
+  firstYearHeading?: T;
+  branches?:
+    | T
+    | {
+        program?: T;
+        code?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  mbaHeading?: T;
+  mbaTitle?: T;
+  mbaMeta?: T;
+  mbaFile?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-documents_select".
+ */
+export interface SyllabusDocumentsSelect<T extends boolean = true> {
+  regulations?:
+    | T
+    | {
+        code?: T;
+        slug?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  completePdfs?:
+    | T
+    | {
+        program?: T;
+        regulation?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  fallbackPdfs?:
+    | T
+    | {
+        program?: T;
+        regulation?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-cse_select".
+ */
+export interface SyllabusCseSelect<T extends boolean = true> {
+  courses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  olderCourses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-cse-ds_select".
+ */
+export interface SyllabusCseDsSelect<T extends boolean = true> {
+  courses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  olderCourses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-aiml_select".
+ */
+export interface SyllabusAimlSelect<T extends boolean = true> {
+  courses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  olderCourses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-ece_select".
+ */
+export interface SyllabusEceSelect<T extends boolean = true> {
+  courses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  olderCourses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-eee_select".
+ */
+export interface SyllabusEeeSelect<T extends boolean = true> {
+  courses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  olderCourses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-mechanical_select".
+ */
+export interface SyllabusMechanicalSelect<T extends boolean = true> {
+  courses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  olderCourses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus-aeronautical_select".
+ */
+export interface SyllabusAeronauticalSelect<T extends boolean = true> {
+  courses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  olderCourses?:
+    | T
+    | {
+        regulation?: T;
+        semester?: T;
+        code?: T;
+        title?: T;
+        pdf?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-composition_select".
+ */
+export interface AboutCompositionSelect<T extends boolean = true> {
+  headerEyebrow?: T;
+  headerTitle?: T;
+  headerItalic?: T;
+  headerIntro?: T;
+  eyebrow?: T;
+  titleLead?: T;
+  titleAccent?: T;
+  intro?: T;
+  people?:
+    | T
+    | {
+        group?: T;
+        department?: T;
+        name?: T;
+        designation?: T;
+        photo?: T;
+        borderless?: T;
+        facultySlug?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-quick-nav_select".
+ */
+export interface AboutQuickNavSelect<T extends boolean = true> {
+  tabs?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  jumpLinks?:
+    | T
+    | {
+        page?: T;
+        label?: T;
+        anchor?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-mlrit-story_select".
+ */
+export interface AdmissionsMlritStorySelect<T extends boolean = true> {
+  letters?:
+    | T
+    | {
+        letter?: T;
+        label?: T;
+        desc?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-menu_select".
+ */
+export interface SiteMenuSelect<T extends boolean = true> {
+  menus?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        blurb?: T;
+        image?: T;
+        caption?: T;
+        itemId?: T;
+        id?: T;
+      };
+  links?:
+    | T
+    | {
+        menu?: T;
+        column?: T;
+        label?: T;
+        href?: T;
+        external?: T;
+        itemId?: T;
+        id?: T;
+      };
+  logo?: T;
+  instituteName?: T;
+  contactLabel?: T;
+  contactHref?: T;
+  contactLabelMobile?: T;
+  chroniclesLabel?: T;
+  chroniclesHref?: T;
+  chroniclesBadge?: T;
+  exploreLabel?: T;
+  photoTag?: T;
+  mobileTitle?: T;
+  clubLabel?: T;
+  clubs?:
+    | T
+    | {
+        slug?: T;
+        name?: T;
+        logo?: T;
+        initials?: T;
+        itemId?: T;
+        id?: T;
+      };
+  quickNavTitle?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-side-buttons_select".
+ */
+export interface SiteSideButtonsSelect<T extends boolean = true> {
+  brochureLabel?: T;
+  brochureFileName?: T;
+  resourcesLabel?: T;
+  popupTitle?: T;
+  popupNote?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        external?: T;
+        itemId?: T;
+        id?: T;
+      };
+  subPopupTitle?: T;
+  subPopupLinks?:
+    | T
+    | {
+        label?: T;
+        note?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-chatbot_select".
+ */
+export interface SiteChatbotSelect<T extends boolean = true> {
+  name?: T;
+  tagline?: T;
+  emblem?: T;
+  greeting?: T;
+  questions?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  placeholder?: T;
+  disclaimer?: T;
+  shortcutLead?: T;
+  shortcutTail?: T;
+  unavailable?: T;
+  retryLabel?: T;
+  newMessageLabel?: T;
+  quickLinks?:
+    | T
+    | {
+        topic?: T;
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  pageButtons?:
+    | T
+    | {
+        topic?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  viewPrefix?: T;
+  viewPage?: T;
+  viewDepartment?: T;
+  viewFaculty?: T;
+  facultyLabel?: T;
+  labsLabel?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-search_select".
+ */
+export interface SiteSearchSelect<T extends boolean = true> {
+  placeholder?: T;
+  filterAll?: T;
+  filterPages?: T;
+  filterDepartments?: T;
+  filterFaculty?: T;
+  filterLabs?: T;
+  filterNews?: T;
+  resultSingular?: T;
+  resultPlural?: T;
+  emptyTitle?: T;
+  emptyText?: T;
+  suggestionsTitle?: T;
+  suggestions?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  quickLinksTitle?: T;
+  quickLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  tipLead?: T;
+  tipNavigate?: T;
+  tipOpen?: T;
+  tipClose?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-not-found_select".
+ */
+export interface SiteNotFoundSelect<T extends boolean = true> {
+  code?: T;
+  title?: T;
+  message?: T;
+  buttonLabel?: T;
+  buttonHref?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-messages-principal_select".
+ */
+export interface AboutMessagesPrincipalSelect<T extends boolean = true> {
+  b1Text?: T;
+  b1Attribution?: T;
+  b1Role?: T;
+  b2Text?: T;
+  b3Label?: T;
+  b3Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-messages-dean_select".
+ */
+export interface AboutMessagesDeanSelect<T extends boolean = true> {
+  b1Text?: T;
+  b1Attribution?: T;
+  b1Role?: T;
+  b2Text?: T;
+  b3Label?: T;
+  b3Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-how-to-apply_select".
+ */
+export interface AdmissionsHowToApplySelect<T extends boolean = true> {
+  b1Text?: T;
+  b2Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b3Title?: T;
+  b3Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Items?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-eligibility_select".
+ */
+export interface AdmissionsEligibilitySelect<T extends boolean = true> {
+  b1Eyebrow?: T;
+  b1Title?: T;
+  b1Italic?: T;
+  b2Title?: T;
+  b2Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b3Title?: T;
+  b3Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Title?: T;
+  b4Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Eyebrow?: T;
+  b5Title?: T;
+  b5Italic?: T;
+  b6Title?: T;
+  b6Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b7Eyebrow?: T;
+  b7Title?: T;
+  b7Italic?: T;
+  b8Title?: T;
+  b8Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b9Items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-fee-structure_select".
+ */
+export interface AdmissionsFeeStructureSelect<T extends boolean = true> {
+  b1Text?: T;
+  b2Caption?: T;
+  b2Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b2Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        c3?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b3Title?: T;
+  b3Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Title?: T;
+  b4Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Label?: T;
+  b5Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-hostels_select".
+ */
+export interface CampusHostelsSelect<T extends boolean = true> {
+  b1Text?: T;
+  b2Items?:
+    | T
+    | {
+        num?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b3Items?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b4Items?:
+    | T
+    | {
+        title?: T;
+        items?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Columns?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Rows?:
+    | T
+    | {
+        c1?: T;
+        c2?: T;
+        c3?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Caption?: T;
+  b6Eyebrow?: T;
+  b6Title?: T;
+  b6Italic?: T;
+  b7Items?:
+    | T
+    | {
+        name?: T;
+        detail?: T;
+        tag?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b8Items?:
+    | T
+    | {
+        title?: T;
+        items?: T;
+        itemId?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-sports_select".
+ */
+export interface CampusSportsSelect<T extends boolean = true> {
+  b1Text?: T;
+  b2Text?: T;
+  b3Text?: T;
+  b4Items?:
+    | T
+    | {
+        num?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b5Items?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b6Eyebrow?: T;
+  b6Title?: T;
+  b6Italic?: T;
+  b7Video?: T;
+  b7Items?:
+    | T
+    | {
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b8Eyebrow?: T;
+  b8Title?: T;
+  b8Italic?: T;
+  b9Items?:
+    | T
+    | {
+        name?: T;
+        detail?: T;
+        tag?: T;
+        photo?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b10Eyebrow?: T;
+  b10Title?: T;
+  b10Italic?: T;
+  b11Items?:
+    | T
+    | {
+        name?: T;
+        detail?: T;
+        tag?: T;
+        photo?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b12Eyebrow?: T;
+  b12Title?: T;
+  b12Italic?: T;
+  b13Items?:
+    | T
+    | {
+        num?: T;
+        label?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b14Eyebrow?: T;
+  b14Title?: T;
+  b14Italic?: T;
+  b15Items?:
+    | T
+    | {
+        title?: T;
+        items?: T;
+        itemId?: T;
+        id?: T;
+      };
+  b16Text?: T;
+  b17Label?: T;
+  b17Href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-cafeteria_select".
+ */
+export interface CampusCafeteriaSelect<T extends boolean = true> {
+  b1Text?: T;
+  b2Title?: T;
+  b2Items?:
+    | T
+    | {
+        text?: T;
+        itemId?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

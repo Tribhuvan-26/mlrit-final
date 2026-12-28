@@ -3,11 +3,13 @@ import PageHeader from '@/components/PageHeader';
 import { Section, H2 } from '@/components/PageSection';
 import IQACQuickNav from '@/components/IQACQuickNav';
 import { LinkList } from '@/components/IQACBits';
-import { IQAC_REPORTS } from '@/lib/iqac-content';
+import { getPageData } from '@/lib/content/page-data';
+import { REPORTS } from '@/lib/content/pages/iqac-data';
 
 export const metadata: Metadata = { title: 'Reports — IQAC — MLRIT' };
 
-export default function ReportsPage() {
+export default async function ReportsPage() {
+  const d = await getPageData('iqac/reports', REPORTS);
   return (
     <>
       <PageHeader
@@ -21,8 +23,8 @@ export default function ReportsPage() {
       <IQACQuickNav active="/iqac/reports" />
 
       <Section compact>
-        <H2 italic="">Reports</H2>
-        <LinkList items={IQAC_REPORTS} />
+        <H2 italic="">{d.heading}</H2>
+        <LinkList items={d.links} comingSoon={d.comingSoon} />
       </Section>
     </>
   );

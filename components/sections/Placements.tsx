@@ -5,8 +5,10 @@ import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-import { asGalleryItems, asNumber, asRepeaterItems, asText } from '@/lib/content/sections';
+import { renderRich } from '@/components/sections/WhyMLRIT';
+import { asGalleryItems, asNumber, asRepeaterItems, asText } from '@/lib/content/values';
 import { recruiterLogosFrom } from '@/lib/placements';
+import type { HOME_PLACEMENTS } from '@/lib/content/pages/site-data-home';
 import { sectionDomId, useMergedSection } from '@/lib/preview/context';
 
 /** The headline package figure and its unit, above the mini-stat grid. */
@@ -14,6 +16,7 @@ const DEFAULT_HIGHEST = 44;
 const DEFAULT_HIGHEST_UNIT = 'LPA';
 
 type PlacementsProps = {
+  text: typeof HOME_PLACEMENTS;
   logos?: unknown;
   /** Repeater rows from home/placements; falls back to the bundled MINI_STATS. */
   stats?: unknown;
@@ -81,7 +84,7 @@ function useCountUp(target: number, durationMs = 1400) {
   return { ref, n };
 }
 
-export default function Placements(props: PlacementsProps) {
+export default function Placements({ text, ...props }: PlacementsProps) {
   // Two section keys meet in this component: the logos are shared with
   // /placements/recruiters, the counters are homepage-only. Each is merged
   // against its own key so the editor's preview updates the right one.
@@ -157,11 +160,11 @@ export default function Placements(props: PlacementsProps) {
               <div className="flex items-center gap-3">
                 <span aria-hidden className="h-px w-8 bg-primary/70" />
                 <span className="font-mono text-[0.7rem] font-bold tracking-[0.3em] uppercase text-primary">
-                  Placements · 2025 / 26
+                  {text.eyebrow}
                 </span>
               </div>
               <h2 className="mt-6 font-sans font-black tracking-tighter-2 leading-[1.02] text-foreground text-[clamp(2.2rem,4.4vw,3.8rem)]">
-                Why MLRIT{' '}
+                {text.headingLead}{' '}
                 <span
                   className="font-display italic font-medium"
                   style={{
@@ -170,7 +173,7 @@ export default function Placements(props: PlacementsProps) {
                     WebkitTextFillColor: 'transparent', color: 'transparent',
                   }}
                 >
-                  gets hired.
+                  {text.headingAccent}
                 </span>
               </h2>
             </div>
@@ -212,14 +215,14 @@ export default function Placements(props: PlacementsProps) {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <span className="font-mono text-[0.65rem] font-bold tracking-[0.24em] uppercase text-white/50">
-                      Featured · Batch 2026
+                      {text.featuredTag}
                     </span>
                     <div className="mt-1 font-sans font-medium text-white/85 text-[1rem]">
-                      Highest Package of the Year
+                      {text.featuredTitle}
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-2 h-8 px-3 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm font-mono text-[0.62rem] font-bold tracking-[0.2em] uppercase text-white/85">
-                    Microsoft
+                    {text.featuredCompany}
                   </span>
                 </div>
 
@@ -237,17 +240,15 @@ export default function Placements(props: PlacementsProps) {
                     </span>
                   </div>
                   <div className="mt-4 font-sans font-medium text-white/70 text-[1.02rem] md:text-[1.1rem] max-w-[520px] leading-[1.55]">
-                    Awarded to <span className="text-white font-semibold">Sai Loukhya Chundi</span> and{' '}
-                    <span className="text-white font-semibold">Kakumanu Sailatha</span> — the two CSE
-                    engineers now interning at Microsoft on ₹1.25 L / month stipends.
+                    {renderRich(text.featuredNote, 'text-white font-semibold')}
                   </div>
                 </div>
 
                 {/* Bottom: mini meta pills */}
                 <div className="flex flex-wrap gap-2">
-                  {['CSE · Batch 2026', '₹1.25 L / month stipend', 'On-campus offer'].map((m) => (
+                  {text.featuredPoints.map((m, i) => (
                     <span
-                      key={m}
+                      key={i}
                       className="inline-flex items-center h-8 px-3 rounded-full bg-white/[0.06] border border-white/12 text-white/80 text-[0.78rem] font-medium backdrop-blur-sm"
                     >
                       {m}
@@ -274,11 +275,11 @@ export default function Placements(props: PlacementsProps) {
             className="mt-12 text-center"
           >
             <Link
-              href="/placements/overview"
+              href={text.buttonHref}
               style={{ backgroundColor: '#e85d04' }}
               className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full g2 text-white font-semibold text-[0.9rem] hover:shadow-primary-glow hover:-translate-y-[1px] transition-all duration-300"
             >
-              Explore All Placements
+              {text.buttonLabel}
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -290,7 +291,7 @@ export default function Placements(props: PlacementsProps) {
             <div className="flex items-center justify-center gap-3">
               <span aria-hidden className="h-px w-8 bg-muted/50" />
               <span className="font-mono text-[0.7rem] font-bold tracking-[0.3em] uppercase text-muted">
-                Global Hiring Partners
+                {text.partnersTitle}
               </span>
               <span aria-hidden className="h-px w-8 bg-muted/50" />
             </div>

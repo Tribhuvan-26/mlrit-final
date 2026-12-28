@@ -1,4 +1,6 @@
 import { getSection } from '@/lib/content/client';
+import { getPageData } from '@/lib/content/page-data';
+import { PLACEMENTS_ALUMNI } from '@/lib/content/pages/placements-data-alumni';
 
 import PlacementsAlumniPageView from './PlacementsAlumniPageView';
 
@@ -8,5 +10,6 @@ import PlacementsAlumniPageView from './PlacementsAlumniPageView';
  */
 export default async function PlacementsAlumniPage() {
   const row = await getSection('placements', 'alumni').catch(() => null);
-  return <PlacementsAlumniPageView content={(row?.content ?? {}) as Record<string, unknown>} />;
+  const d = await getPageData('placements/alumni', PLACEMENTS_ALUMNI);
+  return <PlacementsAlumniPageView content={(row?.content ?? {}) as Record<string, unknown>} d={d} />;
 }

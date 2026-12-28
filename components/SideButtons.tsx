@@ -2,10 +2,26 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { DEFAULT_BROCHURE } from '@/lib/content/documents-shared';
+import { isLink } from '@/lib/content/menu';
+import type { SITE_SIDE_BUTTONS } from '@/lib/content/pages/site-data';
 import Link from 'next/link';
 
+export type SideButtonsText = typeof SITE_SIDE_BUTTONS;
+
+const SUB_ICONS: React.ReactElement[] = [
+  <svg key="0" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </svg>,
+  <svg key="1" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M7 6h6M7 9.5h6M7 13h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <path d="M13 12l2 2-2 2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>,
+];
+
 /* ── Sub-popup for Syllabus & PYQs ─────────────────────────────── */
-function SyllabusSubPopup({ onClose }: { onClose: () => void }) {
+function SubPopup({ title, links, onClose }: { title: string; links: SideButtonsText['subPopupLinks']; onClose: () => void }) {
   return (
     <div
       className="absolute left-0 top-full mt-2 lg:left-auto lg:top-0 lg:right-full lg:mt-0 lg:mr-2 rounded-xl border border-border/50 overflow-hidden z-20"
@@ -16,130 +32,63 @@ function SyllabusSubPopup({ onClose }: { onClose: () => void }) {
       }}
     >
       <div className="px-3 py-2 border-b border-border/40">
-        <p className="font-sans font-bold text-foreground text-[0.8rem]">Syllabus &amp; PYQs</p>
+        <p className="font-sans font-bold text-foreground text-[0.8rem]">{title}</p>
       </div>
       <div className="p-2 flex flex-col gap-1.5">
-        <Link
-          href="/examinations/syllabus"
-          onClick={onClose}
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-orange-50 transition-colors group"
-        >
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[#e8600a] shrink-0"
-            style={{ background: 'rgba(232,96,10,0.09)' }}>
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden>
-              <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.6"/>
-              <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <p className="font-sans font-semibold text-foreground text-[0.8rem]">Syllabus Explorer</p>
-            <p className="font-mono text-muted text-[0.62rem]">Browse by department</p>
-          </div>
-        </Link>
-        <Link
-          href="/examinations/pyqs"
-          onClick={onClose}
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-orange-50 transition-colors group"
-        >
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[#e8600a] shrink-0"
-            style={{ background: 'rgba(232,96,10,0.09)' }}>
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden>
-              <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" strokeWidth="1.6"/>
-              <path d="M7 6h6M7 9.5h6M7 13h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-              <path d="M13 12l2 2-2 2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-          <div>
-            <p className="font-sans font-semibold text-foreground text-[0.8rem]">Previous Papers</p>
-            <p className="font-mono text-muted text-[0.62rem]">PYQs — all years</p>
-          </div>
-        </Link>
+        {links.map((l, i) => (
+          <Link
+            key={i}
+            href={l.href}
+            onClick={onClose}
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-orange-50 transition-colors group"
+          >
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[#e8600a] shrink-0"
+              style={{ background: 'rgba(232,96,10,0.09)' }}>
+              {SUB_ICONS[i % SUB_ICONS.length]}
+            </div>
+            <div>
+              <p className="font-sans font-semibold text-foreground text-[0.8rem]">{l.label}</p>
+              <p className="font-mono text-muted text-[0.62rem]">{l.note}</p>
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );
 }
 
-/* ── Main items ─────────────────────────────────────────────────── */
-type Item = {
-  label: string;
-  href?: string;
-  external?: boolean;
-  subPopup?: boolean;
-  icon: React.ReactNode;
-};
-
-const ITEMS: Item[] = [
-  {
-    label: 'CampusHub',
-    href: 'https://campushub.mlrit.ac.in/',
-    external: true,
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
-        <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6"/>
-        <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6"/>
-        <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6"/>
-        <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'LMS',
-    href: 'https://lms.mlrit.ac.in/',
-    external: true,
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
-        <path d="M3 5h14M3 10h14M3 15h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-        <circle cx="16" cy="15" r="2.5" stroke="currentColor" strokeWidth="1.6"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'Exam Portal',
-    href: 'https://exams.mlrinstitutions.ac.in/',
-    external: true,
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
-        <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" strokeWidth="1.6"/>
-        <path d="M7 7h6M7 10.5h6M7 14h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'Transport Fee Payment',
-    href: 'https://formbuilder.ccavenue.com/live/kotak-mahindra/kmr-educational-society',
-    external: true,
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
-        <rect x="3" y="3" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.6"/>
-        <path d="M3 7h14" stroke="currentColor" strokeWidth="1.6"/>
-        <path d="M6 16v1.5M14 16v1.5M5 17.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'Syllabus & PYQs',
-    subPopup: true,
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
-        <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.6"/>
-        <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'Calendar',
-    href: '/examinations#calendars',
-    external: false,
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
-        <rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.6"/>
-        <path d="M6 2v4M14 2v4M2 9h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-        <circle cx="7" cy="13" r="1" fill="currentColor"/>
-        <circle cx="10" cy="13" r="1" fill="currentColor"/>
-        <circle cx="13" cy="13" r="1" fill="currentColor"/>
-      </svg>
-    ),
-  },
+/* ── Icons, by position in the list ─────────────────────────────── */
+const ICONS: React.ReactElement[] = [
+  <svg key="0" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6"/>
+    <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6"/>
+    <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6"/>
+    <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6"/>
+  </svg>,
+  <svg key="1" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <path d="M3 5h14M3 10h14M3 15h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <circle cx="16" cy="15" r="2.5" stroke="currentColor" strokeWidth="1.6"/>
+  </svg>,
+  <svg key="2" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M7 7h6M7 10.5h6M7 14h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </svg>,
+  <svg key="3" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <rect x="3" y="3" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M3 7h14" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M6 16v1.5M14 16v1.5M5 17.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </svg>,
+  <svg key="4" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </svg>,
+  <svg key="5" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M6 2v4M14 2v4M2 9h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <circle cx="7" cy="13" r="1" fill="currentColor"/>
+    <circle cx="10" cy="13" r="1" fill="currentColor"/>
+    <circle cx="13" cy="13" r="1" fill="currentColor"/>
+  </svg>,
 ];
 
 const TAB_STYLE: React.CSSProperties = {
@@ -159,7 +108,7 @@ const TAB_STYLE: React.CSSProperties = {
   color: 'white',
 };
 
-export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochureUrl?: string }) {
+export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE, text }: { brochureUrl?: string; text: SideButtonsText }) {
   const [open, setOpen] = useState(false);
   const [subOpen, setSubOpen] = useState(false);
   const close = useCallback(() => { setOpen(false); setSubOpen(false); }, []);
@@ -185,7 +134,7 @@ export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochu
         {/* Brochure tab */}
         <a
           href={brochureUrl}
-          download="MLRIT-Brochure-2026.pdf"
+          download={text.brochureFileName}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Download Brochure"
@@ -196,7 +145,7 @@ export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochu
               <path d="M7 2v7M4 7l3 3 3-3M2 12h10"
                 stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-            Brochure
+            {text.brochureLabel}
           </div>
         </a>
 
@@ -214,7 +163,7 @@ export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochu
               <circle cx="7" cy="7" r="5.5" stroke="white" strokeWidth="1.6"/>
               <path d="M9 5L7.5 8.5 5 9l1.5-3.5L9 5z" fill="white"/>
             </svg>
-            Resources
+            {text.resourcesLabel}
           </div>
         </button>
       </div>
@@ -250,8 +199,8 @@ export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochu
                   </svg>
                 </div>
                 <div>
-                  <p className="font-sans font-extrabold text-foreground text-[0.88rem] leading-tight">Student Corner</p>
-                  <p className="font-mono text-muted text-[0.6rem] tracking-wide">Quick access to portals</p>
+                  <p className="font-sans font-extrabold text-foreground text-[0.88rem] leading-tight">{text.popupTitle}</p>
+                  <p className="font-mono text-muted text-[0.6rem] tracking-wide">{text.popupNote}</p>
                 </div>
               </div>
               <button
@@ -267,10 +216,12 @@ export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochu
 
             {/* 2-col icon grid */}
             <div className="p-3 grid grid-cols-2 gap-2">
-              {ITEMS.map((item) => {
+              {text.links.map((item, i) => {
+                if (!item.label || (item.href && !isLink(item.href))) return null;
+                const subPopup = !item.href;
                 const cls = `flex flex-col items-center gap-2 rounded-xl border py-4 px-2
                   transition-all group cursor-pointer ${
-                    item.subPopup && subOpen
+                    subPopup && subOpen
                       ? 'border-primary/60 bg-orange-50/70'
                       : 'border-border/50 hover:border-primary/50 hover:bg-orange-50/60'
                   }`;
@@ -278,13 +229,13 @@ export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochu
                   <>
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                        item.subPopup && subOpen
+                        subPopup && subOpen
                           ? 'bg-[#e8600a] text-white'
                           : 'text-[#e8600a] group-hover:bg-[#e8600a] group-hover:text-white'
                       }`}
-                      style={!(item.subPopup && subOpen) ? { background: 'rgba(232,96,10,0.09)' } : {}}
+                      style={!(subPopup && subOpen) ? { background: 'rgba(232,96,10,0.09)' } : {}}
                     >
-                      {item.icon}
+                      {ICONS[i % ICONS.length]}
                     </div>
                     <span className="font-sans font-semibold text-foreground text-[0.72rem] text-center leading-tight">
                       {item.label}
@@ -292,9 +243,9 @@ export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochu
                   </>
                 );
 
-                if (item.subPopup) {
+                if (subPopup) {
                   return (
-                    <div key={item.label} className="relative">
+                    <div key={i} className="relative">
                       <button
                         className={cls + ' w-full'}
                         onClick={() => setSubOpen(s => !s)}
@@ -303,17 +254,17 @@ export default function SideButtons({ brochureUrl = DEFAULT_BROCHURE }: { brochu
                         {iconEl}
                       </button>
                       {subOpen && (
-                        <SyllabusSubPopup onClose={close} />
+                        <SubPopup title={text.subPopupTitle} links={text.subPopupLinks.filter((l) => l.label && isLink(l.href))} onClose={close} />
                       )}
                     </div>
                   );
                 }
 
                 return item.external ? (
-                  <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer"
+                  <a key={i} href={item.href} target="_blank" rel="noopener noreferrer"
                     onClick={close} className={cls}>{iconEl}</a>
                 ) : (
-                  <Link key={item.label} href={item.href!} onClick={close} className={cls}>{iconEl}</Link>
+                  <Link key={i} href={item.href} onClick={close} className={cls}>{iconEl}</Link>
                 );
               })}
             </div>

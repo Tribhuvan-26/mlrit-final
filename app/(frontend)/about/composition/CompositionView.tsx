@@ -1,49 +1,22 @@
 import React from 'react';
 import Reveal from '@/components/motion/Reveal';
+import type { COMPOSITION } from '@/lib/content/pages/about-data';
 
 /**
  * Composition — Deans, Associate Deans and HoDs (About).
  *
- * Source: Circular MLRIT/PRN-OFFICE/GEN/CY26/266 (25-11-2026, Deans and
- * Associate Deans by wing) and Circular …/CY2/285 (18-12-2026, Dean – Academics).
- * Designations follow the circulars, not the faculty profiles, which can lag.
- * Photos are the people's faculty-profile portraits (most carry a thin white
- * frame, cropped here by a slight zoom); a person with no profile
- * gets an initials tile instead of a stranger's or a blank photo.
+ * Most portraits carry a thin white frame, cropped here by a slight zoom; a
+ * person without a photo gets an initials tile instead of a blank one.
  */
 
-type Person = {
-  /** Wing the person heads / assists. */
-  wing: string;
-  name: string;
-  /** e.g. "Professor, Dept. of CSIT" */
-  designation: string;
-  img?: string;
-  /** Source photo has no baked-in white frame, so don't zoom to crop one. */
-  flush?: boolean;
+type Person = (typeof COMPOSITION)['people'][number];
+
+/** Anchors of the original groups; a group added in the admin gets one from its name. */
+const ANCHORS: Record<string, string> = {
+  'Executive Heads of Department': 'executive-hods',
+  'In-charge Heads of Department': 'incharge-hods',
 };
-
-const DEANS: Person[] = [
-  { wing: 'Academics', name: 'Dr. D. B. K. Kamesh', designation: 'Professor, Dept. of CSIT', img: '/faculty-new/cse/cse-dbk-kamesh.jpg' },
-  { wing: 'IQAC', name: 'Dr. Vivek Anand', designation: 'Assoc. Prof., Dept. of AERO', img: '/faculty-new/aeronautical/aeronautical-a-vivek-anand.jpg' },
-  { wing: 'Teaching & Learning Centre', name: 'Dr. P. Subhashini', designation: 'Professor, Dept. of CSDS', img: '/faculty-new/cse-ds/cse-ds-p-subhashini.jpg' },
-  { wing: 'Information & Communications Technology', name: 'Dr. K. Sai Prasad', designation: 'Assoc. Prof., Dept. of AIML', img: '/faculty-new/aiml/aiml-kashi-sai-prasad.jpg' },
-  { wing: 'Admissions', name: 'Dr. Ch. Achi Reddy', designation: 'Professor, Dept. of H&S', img: '/faculty-new/hs/hs-ch-achi-reddy.jpg' },
-  // No faculty profile / photo on the site yet.
-  { wing: 'Research & Development', name: 'Dr. T. Arun Kumar', designation: 'Professor, Dept. of H&S' },
-  { wing: 'Innovation & Entrepreneurship', name: 'Dr. Ajmeera Kiran', designation: 'Assoc. Prof., Dept. of CSE', img: '/faculty-new/cse/cse-ajmeera-kiran.jpg' },
-  { wing: 'Human Resources', name: 'Dr. P. Pramod Kumar', designation: 'Assoc. Prof., Dept. of MECH', img: '/faculty-new/mechanical/mechanical-p-pramod-kumar.jpg', flush: true },
-];
-
-// IQAC has no Associate Dean.
-const ASSOCIATE_DEANS: Person[] = [
-  { wing: 'Teaching & Learning Centre', name: 'Mr. Arif Ahammed', designation: 'Asst. Prof., Dept. of S&H', img: '/faculty-new/hs/hs-arif-ahammed.jpg' },
-  { wing: 'Information & Communications Technology', name: 'Dr. B. Murali Krishna', designation: 'Assoc. Prof., Dept. of CSE', img: '/faculty-new/cse/cse-boligarla-muralikrishna.jpg' },
-  { wing: 'Admissions', name: 'Prof. C. Ashok Kumar', designation: 'Assoc. Prof., Dept. of EEE', img: '/faculty-new/eee/eee-c-ashok-kumar.jpg' },
-  { wing: 'Research & Development', name: 'Dr. D. Jyothi', designation: 'Assoc. Prof., Dept. of CSE-DS', img: '/faculty-new/cse-ds/cse-ds-d-jyothi.jpg' },
-  { wing: 'Innovation & Entrepreneurship', name: 'Dr. K. Pushpa Rani', designation: 'Assoc. Prof., Dept. of CSE', img: '/faculty-new/cse/cse-dr-k-pushpa-rani.jpg' },
-  { wing: 'Human Resources', name: 'Dr. G. Aruna', designation: 'Assoc. Prof., Dept. of MBA', img: '/faculty-new/mba/mba-dr-aruna-gudimetla.jpg' },
-];
+const anchor = (group: string) => ANCHORS[group] ?? group.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -71,13 +44,13 @@ function PersonCard({ p, delay = 0 }: { p: Person; delay?: number }) {
     <Reveal preset="up" delay={delay} className={CARD_W}>
       <article className="group h-full rounded-2xl border border-border bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_12px_32px_rgba(1,116,31,0.12)]">
         <div className="relative aspect-square overflow-hidden bg-warm-light">
-          {p.img ? (
+          {p.photo ? (
             <img
-              src={p.img}
+              src={p.photo}
               alt={`Portrait of ${p.name}`}
               loading="lazy"
               className={`absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-out ${
-                p.flush ? 'group-hover:scale-105' : 'origin-[50%_46%] scale-[1.07] group-hover:scale-[1.12]'
+                p.borderless ? 'group-hover:scale-105' : 'origin-[50%_46%] scale-[1.07] group-hover:scale-[1.12]'
               }`}
             />
           ) : (
@@ -91,7 +64,7 @@ function PersonCard({ p, delay = 0 }: { p: Person; delay?: number }) {
           )}
         </div>
         <div className="p-3 md:p-3.5">
-          <span className="block font-mono text-[0.58rem] font-bold tracking-[0.16em] uppercase text-secondary leading-snug">{p.wing}</span>
+          <span className="block font-mono text-[0.58rem] font-bold tracking-[0.16em] uppercase text-secondary leading-snug">{p.department}</span>
           <h4 className="mt-1.5 font-sans font-extrabold text-foreground text-[0.92rem] md:text-[0.98rem] leading-snug tracking-tight">{p.name}</h4>
           <p className="mt-1 text-muted text-[0.76rem] md:text-[0.8rem] leading-snug">{p.designation}</p>
         </div>
@@ -109,35 +82,32 @@ function Group({ title, people }: { title: string; people: Person[] }) {
       </div>
       <div className="flex flex-wrap justify-center gap-x-5 gap-y-5 md:gap-y-7">
         {people.map((p, i) => (
-          <PersonCard key={`${p.wing}-${p.name}`} p={p} delay={(i % 4) * 0.05} />
+          <PersonCard key={i} p={p} delay={(i % 4) * 0.05} />
         ))}
       </div>
     </div>
   );
 }
 
-export type HodEntry = { dept: string; name: string; designation: string; img?: string };
-
-const toPeople = (list: HodEntry[]): Person[] =>
-  list.map((h) => ({ wing: h.dept, name: h.name, designation: h.designation, img: h.img }));
-
-export default function CompositionView({ executive, incharge }: { executive: HodEntry[]; incharge: HodEntry[] }) {
+export default function CompositionView({ d }: { d: typeof COMPOSITION }) {
+  const groups = [...new Set(d.people.map((p) => p.group))];
   return (
     <section id="composition" className="bg-white py-10 md:py-20">
       <div className="w-full px-6 md:px-10 lg:px-12">
-        <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">Administration</span>
+        <span className="font-mono text-[0.7rem] font-bold tracking-[0.22em] uppercase text-secondary">{d.eyebrow}</span>
         <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2rem,3.6vw,3rem)] leading-[1.04]">
-          Deans, Associate Deans{' '}
-          <span className="font-display italic font-medium" style={gradientText}>&amp; HoDs.</span>
+          {d.titleLead}{' '}
+          <span className="font-display italic font-medium" style={gradientText}>{d.titleAccent}</span>
         </h2>
         <p className="mt-3 text-muted text-[0.9rem] md:text-[1rem] leading-relaxed max-w-[640px]">
-          Deans and Associate Deans lead the institution&apos;s academic and administrative wings; Heads of Department lead each academic department.
+          {d.intro}
         </p>
 
-        <div id="deans"><Group title="Deans" people={DEANS} /></div>
-        <div id="associate-deans"><Group title="Associate Deans" people={ASSOCIATE_DEANS} /></div>
-        <div id="executive-hods"><Group title="Executive Heads of Department" people={toPeople(executive)} /></div>
-        <div id="incharge-hods"><Group title="In-charge Heads of Department" people={toPeople(incharge)} /></div>
+        {groups.map((group) => (
+          <div key={group} id={anchor(group)}>
+            <Group title={group} people={d.people.filter((p) => p.group === group)} />
+          </div>
+        ))}
       </div>
     </section>
   );

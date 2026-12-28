@@ -3,65 +3,13 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowUpRight, Instagram, Linkedin, Youtube, Twitter, Mail } from 'lucide-react';
+import { ArrowUpRight, Instagram, Linkedin, Youtube, Twitter, Mail, type LucideIcon } from 'lucide-react';
+import type { CIE } from '@/lib/content/pages/clubs-data-cie';
 
-// ─── Data (from https://mlritcie.in) ─────────────────────────────────────────
+// Column widths of the gallery mosaic, repeated when there are more photos.
+const GALLERY_SPANS = [8, 4, 4, 4, 4, 6, 6, 8, 4];
 
-const OBJECTIVES = [
-  { n: '01', t: 'Foster innovation',   b: 'Innovation and entrepreneurial thinking as everyday habits — not one-week competitions.' },
-  { n: '02', t: 'Build the room',      b: 'Facilities and resources that let the ambitious go from idea to working prototype.' },
-  { n: '03', t: 'Open the door',       b: 'Direct connections to industry mentors and founders who reply, review and open the next door.' },
-  { n: '04', t: 'Back the founders',   b: 'Support student-led startups — from the deck to DPIIT registration and the first customer.' },
-  { n: '05', t: 'Bring the stage',     b: 'Hackathons, workshops and speaker series that give every good idea an audience.' },
-  { n: '06', t: 'Bridge two worlds',   b: 'Sit at the intersection of academia and industry — turn coursework into launched product.' },
-];
-
-const VALUES = ['Innovation', 'Leadership', 'Collaboration', 'Creativity', 'Integrity', 'Impact', 'Continuous Learning', 'Inclusivity'];
-
-const VERTICALS = [
-  { code: 'MP', logo: '/images/clubs/cie/verticals/mp.svg', name: 'Microprojects',       body: 'Small teams. 8-week sprints. First place a raw idea meets a whiteboard, a deadline and teammates.' },
-  { code: 'CS', logo: '/images/clubs/cie/verticals/cs.svg', name: 'CIE Studios',         body: 'Six studios capturing campus stories through photography, video and digital content.' },
-  { code: 'PD', logo: '/images/clubs/cie/verticals/pd.svg', name: 'Product Development', body: 'Promising projects taken from prototype to real deployment. 15 currently live with real users.' },
-  { code: 'SC', logo: '/images/clubs/cie/verticals/sc.svg', name: 'Startup Cohort',      body: 'Founders in training — problem understanding, user interviews, unit economics. The parts people skip.' },
-];
-
-const EVENTS = [
-  { name: 'Workshop Carnival 2.0', date: 'Apr 10–11, 2026', kind: 'Workshop',              body: 'UI/UX, IoT, content and product design — expert mentors, real-time reviews on every table.', poster: '/images/clubs/cie/events/wc-2.png' },
-  { name: 'Business to Brand',     date: 'Apr 3–4, 2025',   kind: 'Innovation Challenge',  body: '48 hours to build branding, visual identity, logo and an ad-film — judged by an industry panel that arrives with opinions.', poster: '/images/clubs/cie/events/b2b.png' },
-  { name: 'Equinox E-Summit',      date: 'Nov 28–30, 2024', kind: 'Startup Summit',        body: 'A three-day summit — student pitches, investor connections, speaker series and an innovation showcase.', poster: '/images/clubs/cie/events/equinox.png' },
-  { name: 'GI Mahotsav 2024',      date: 'Mar 26–28, 2024', kind: 'Culture · Marketplace', body: 'A Geographical Indications mela — India\'s protected regional crafts and MSME connectivity, on campus.', poster: '/images/clubs/cie/events/gi.png' },
-  { name: 'Workshop Carnival',     date: 'Mar 11–16, 2024', kind: 'Workshop · 6 days',     body: 'Six-day hands-on run across UI/UX, IoT prototyping and WordPress, with domain contests every night.', poster: '/images/clubs/cie/events/wc.png' },
-  { name: 'MetaLoop',              date: 'Oct 6–7, 2023',   kind: 'Hackathon · Flagship',  body: '36-hour flagship hackathon — AR/VR, blockchain and virtual-world tracks. ₹75,000 prize pool.', poster: '/images/clubs/cie/events/metaloop.png' },
-  { name: 'Hustle Mania',          date: 'Apr 24, 2023',    kind: 'Innovation Challenge',  body: 'Five competitive domains — sales sprints, negotiation duels, ad-blitz and strategy — under one roof.', poster: '/images/clubs/cie/events/hustle-mania.png' },
-];
-
-const FACILITIES = [
-  { title: 'Innovation Hub / EPICS Lab', meta: 'Flagship',                body: 'Where cohort projects live and Friday demos happen.' },
-  { title: 'Makerspace',                 meta: '3D · Laser · CNC',        body: '3D printers, laser cutters, CNC routers.' },
-  { title: 'Prototype Lab',              meta: 'Bench · Test · Iterate',  body: 'Benches and instruments for the second and third builds.' },
-  { title: 'Internet of Things Lab',     meta: 'Sensors · MCUs · Radios', body: 'Dev kits, radios and MCUs — sensor to cloud.' },
-  { title: 'Social Square',              meta: 'Community · Events',      body: 'Cohort meets, speakers, the after-parties.' },
-  { title: 'Meeting Room',               meta: 'Investors · Mentors',     body: 'The quiet room for the harder conversations.' },
-];
-
-const STATS = [
-  { value: 500, label: 'Students engaged',  suffix: '+' },
-  { value: 80,  label: 'Microprojects',     suffix: '+' },
-  { value: 40,  label: 'Products built',    suffix: '+' },
-  { value: 25,  label: 'Startups mentored', suffix: '+' },
-];
-
-const GALLERY = [
-  { src: '/images/clubs/cie/gallery/cie.jpg',                caption: 'The CIE floor',        span: 8 },
-  { src: '/images/clubs/cie/gallery/makerspace.jpg',         caption: 'Makerspace',           span: 4 },
-  { src: '/images/clubs/cie/gallery/3d-printing.jpg',        caption: '3D printing',          span: 4 },
-  { src: '/images/clubs/cie/gallery/epicslab.jpg',           caption: 'EPICS Lab',            span: 4 },
-  { src: '/images/clubs/cie/gallery/laser-engraver.jpg',     caption: 'Laser engraver',       span: 4 },
-  { src: '/images/clubs/cie/gallery/wooden-graver.jpg',      caption: 'Wooden graver',        span: 6 },
-  { src: '/images/clubs/cie/gallery/u-table.jpg',            caption: 'The U-table',          span: 6 },
-  { src: '/images/clubs/cie/gallery/efest-auditorium.jpg',   caption: 'E-Summit stage',       span: 8 },
-  { src: '/images/clubs/cie/gallery/innovation-challenge.jpg', caption: 'Innovation challenge', span: 4 },
-];
+const SOCIAL_ICONS: Record<string, LucideIcon> = { instagram: Instagram, linkedin: Linkedin, youtube: Youtube, x: Twitter, twitter: Twitter };
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -117,7 +65,7 @@ function StatItem({ value, label, suffix, showDivider, index }: { value: number;
         }}
         className="font-mono text-[0.58rem] font-bold tracking-[0.28em] uppercase text-white/40 mb-4"
       >
-        № 0{index + 1}
+        № {String(index + 1).padStart(2, '0')}
       </motion.div>
       <motion.div
         ref={ref}
@@ -267,7 +215,7 @@ function LedgerRow({ children }: { children: React.ReactNode }) {
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
-export default function CIEClubPage() {
+export default function CIEClubPage({ content }: { content: typeof CIE }) {
   return (
     <main className="bg-black text-white">
       {/* ═════════ HERO — CIE editorial poster ═════════ */}
@@ -278,10 +226,10 @@ export default function CIEClubPage() {
               href="/campus/clubs"
               className="inline-flex items-center gap-2 font-mono text-[0.7rem] font-bold tracking-[0.24em] uppercase text-white/50 hover:text-primary transition-colors"
             >
-              ← Clubs &amp; Societies
+              {content.backLabel}
             </Link>
             <span className="font-mono text-[0.68rem] font-bold tracking-[0.24em] uppercase text-white/45 hidden md:inline">
-              MLRIT · Centre for Innovation &amp; Entrepreneurship
+              {content.heroTag}
             </span>
           </div>
         </div>
@@ -294,8 +242,8 @@ export default function CIEClubPage() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/clubs/cie-hero.svg"
-            alt="CIE — Centre for Innovation and Entrepreneurship"
+            src={content.heroImage}
+            alt={content.heroImageAlt}
             className="block w-full max-w-[1440px] h-auto max-h-[880px] object-contain"
           />
         </motion.div>
@@ -308,33 +256,31 @@ export default function CIEClubPage() {
             className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8"
           >
             <div className="max-w-[720px]">
-              <Eyebrow>Ideate · Build · Innovate</Eyebrow>
+              <Eyebrow>{content.heroEyebrow}</Eyebrow>
               <h1 className="mt-6 font-sans font-black tracking-tighter-2 leading-[1.02] text-white text-[clamp(2.4rem,4.6vw,4rem)]">
-                Where ideas become real ventures.
+                {content.heroHeading}
               </h1>
               <p className="mt-5 text-white/60 leading-[1.75] text-[1rem] md:text-[1.05rem] max-w-[600px]">
-                A student-driven community of builders, designers, writers and
-                first-time founders — turning curiosity into shipped work
-                through projects, workshops, hackathons and mentorship.
+                {content.heroText}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 lg:flex-shrink-0">
               <Link
-                href="https://mlritcie.in"
+                href={content.siteLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ backgroundColor: '#e85d04', color: '#fff' }}
                 className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full font-semibold text-[0.95rem] hover:-translate-y-[1px] hover:shadow-primary-glow transition-all duration-300"
               >
-                Visit mlritcie.in
+                {content.siteButton}
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 href="#about"
                 className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full font-semibold text-[0.95rem] bg-white/[0.06] text-white border border-white/15 hover:bg-white/[0.1] hover:border-white/30 hover:-translate-y-[1px] transition-all duration-300"
               >
-                Read on
+                {content.readOnButton}
               </Link>
             </div>
           </motion.div>
@@ -349,7 +295,7 @@ export default function CIEClubPage() {
           className="pointer-events-none select-none absolute -left-6 md:left-4 lg:left-8 top-[10%] hidden lg:block z-[0]"
         >
           <div className="font-mono text-[0.68rem] font-bold tracking-[0.36em] uppercase text-white/25 mb-2 ml-2">
-            § Chapter Two
+            {content.aboutChapter}
           </div>
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -359,7 +305,7 @@ export default function CIEClubPage() {
             className="font-sans font-black text-white/[0.06] leading-[0.8] tracking-tighter-3"
             style={{ fontSize: 'clamp(12rem, 22vw, 26rem)' }}
           >
-            02
+            {content.aboutNumber}
           </motion.div>
         </div>
 
@@ -373,16 +319,11 @@ export default function CIEClubPage() {
           <div className="grid lg:grid-cols-12 gap-y-14 lg:gap-x-10">
             {/* LEFT — meta rail */}
             <div className="lg:col-span-4 lg:pt-4">
-              <Eyebrow>About · The room</Eyebrow>
+              <Eyebrow>{content.aboutEyebrow}</Eyebrow>
               <div className="mt-10 space-y-6 border-l border-white/10 pl-6">
-                {[
-                  ['Location',  'Dundigal, Hyderabad'],
-                  ['Model',     'Student-run'],
-                  ['Verticals', 'MP · CS · PD · SC'],
-                  ['Home',      'Innovation Hub / EPICS'],
-                ].map(([k, v], i) => (
+                {content.aboutFacts.map(({ label, value }, i) => (
                   <motion.div
-                    key={k}
+                    key={i}
                     initial={{ opacity: 0, x: -12 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={IN_VIEW}
@@ -395,10 +336,10 @@ export default function CIEClubPage() {
                       style={{ boxShadow: '0 0 8px rgba(232,93,4,0.6)' }}
                     />
                     <div className="font-mono text-[0.6rem] font-bold tracking-[0.24em] uppercase text-white/40">
-                      {k}
+                      {label}
                     </div>
                     <div className="mt-1 text-white text-[0.98rem] leading-snug font-medium">
-                      {v}
+                      {value}
                     </div>
                   </motion.div>
                 ))}
@@ -408,7 +349,7 @@ export default function CIEClubPage() {
             {/* RIGHT — display heading + prose with drop cap */}
             <div className="lg:col-span-8 lg:pl-8 lg:border-l lg:border-white/10">
               <WordStagger
-                text="A student-run incubator, built for building."
+                text={content.aboutHeading}
                 className="font-sans font-black tracking-tighter-3 leading-[0.98] text-white text-[clamp(2.4rem,5.6vw,5rem)] mb-10 md:mb-14 max-w-[16ch]"
               />
 
@@ -419,26 +360,20 @@ export default function CIEClubPage() {
             viewport={IN_VIEW}
             variants={stagger(0.14, 0.05)}
           >
-            <motion.p variants={fadeUp}>
-              <span className="float-left text-white font-sans font-black text-[3.6rem] leading-[0.85] mr-3 pt-1 tracking-tighter-2">
-                C
-              </span>
-              IE is MLRIT&apos;s Centre for Innovation and Entrepreneurship — a
-              student-run incubator on the Dundigal campus. It exists to give
-              students a place to actually build the things they&apos;d otherwise
-              only talk about.
-            </motion.p>
-            <motion.p variants={fadeUp}>
-              The room is open. First years and final years show up, from every
-              branch. Some come to ship games or products; others come to run
-              tournaments, film the events, or handle the media desk for the
-              club that shipped last week.
-            </motion.p>
-            <motion.p variants={fadeUp}>
-              Failure is treated as part of the learning, not the outcome.
-              Ideas get argued with, not dismissed. Everyone here is either
-              building something or helping someone else build something.
-            </motion.p>
+            {content.aboutParagraphs.map((p, i) => (
+              <motion.p key={i} variants={fadeUp}>
+                {i === 0 ? (
+                  <>
+                    <span className="float-left text-white font-sans font-black text-[3.6rem] leading-[0.85] mr-3 pt-1 tracking-tighter-2">
+                      {p.charAt(0)}
+                    </span>
+                    {p.slice(1)}
+                  </>
+                ) : (
+                  p
+                )}
+              </motion.p>
+            ))}
           </motion.div>
             </div>
           </div>
@@ -449,7 +384,7 @@ export default function CIEClubPage() {
       <div className="relative w-full h-[260px] md:h-[380px] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/clubs/cie/gallery/cie.jpg"
+          src={content.bandImage}
           alt=""
           aria-hidden
           className="absolute inset-0 w-full h-full object-cover"
@@ -458,10 +393,10 @@ export default function CIEClubPage() {
         <div className="absolute inset-0 flex items-center">
           <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 w-full flex items-center justify-between gap-6">
             <div className="font-mono text-[0.66rem] font-bold tracking-[0.28em] uppercase text-white/70">
-              § Field notes · The floor
+              {content.bandLabel}
             </div>
             <div className="font-sans text-white/90 text-[clamp(1rem,1.8vw,1.6rem)] max-w-[38ch] text-right hidden md:block italic leading-snug">
-              &ldquo;Every idea starts somewhere.&rdquo;
+              &ldquo;{content.bandQuote}&rdquo;
             </div>
           </div>
         </div>
@@ -470,7 +405,7 @@ export default function CIEClubPage() {
       {/* ═════════ VISION + MISSION — two blocks, one rule ═════════ */}
       <section className="relative bg-black py-20 md:py-24 overflow-hidden border-t border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
-          <Eyebrow>Vision &amp; Mission</Eyebrow>
+          <Eyebrow>{content.visionEyebrow}</Eyebrow>
 
           <motion.div
             className="mt-10 grid lg:grid-cols-2 lg:divide-x lg:divide-white/10"
@@ -479,12 +414,9 @@ export default function CIEClubPage() {
             viewport={IN_VIEW}
             variants={stagger(0.16, 0.1)}
           >
-            {[
-              { n: '01', label: 'Vision',  body: 'Create a student culture where innovation is not limited to competitions or special occasions.' },
-              { n: '02', label: 'Mission', body: 'Make learning more practical, collaborative and student-driven.' },
-            ].map((v, i) => (
+            {content.visionBlocks.map((v, i) => (
               <motion.div
-                key={v.n}
+                key={i}
                 variants={stagger(0.1, 0)}
                 className={i === 0 ? 'lg:pr-14' : 'mt-12 lg:mt-0 lg:pl-14'}
               >
@@ -497,7 +429,7 @@ export default function CIEClubPage() {
                     className="font-sans font-black text-white text-[3rem] leading-none tracking-tighter-2 tabular-nums"
                     style={{ display: 'inline-block' }}
                   >
-                    {v.n}
+                    {String(i + 1).padStart(2, '0')}
                   </motion.span>
                   <motion.span
                     variants={fadeUpTight}
@@ -524,14 +456,14 @@ export default function CIEClubPage() {
           {/* Header row with 03 / 06 counter as editorial mark */}
           <div className="flex items-end justify-between gap-6 mb-16 md:mb-20 flex-wrap">
             <div>
-              <Eyebrow>Six pillars · How we work</Eyebrow>
+              <Eyebrow>{content.pillarsEyebrow}</Eyebrow>
               <WordStagger
-                text="Six ways of moving."
+                text={content.pillarsHeading}
                 className="mt-6 font-sans font-black tracking-tighter-3 leading-[0.98] text-white text-[clamp(2.6rem,6vw,5.5rem)] max-w-[14ch]"
               />
             </div>
             <div className="font-mono text-[0.66rem] font-bold tracking-[0.28em] uppercase text-white/40 pb-2">
-              § 01 → 06
+              {content.pillarsRange}
             </div>
           </div>
 
@@ -539,11 +471,11 @@ export default function CIEClubPage() {
               with the numeral bleeding out into the margin. Each row's own
               hairline draws in on view. */}
           <div className="space-y-2">
-            {OBJECTIVES.map((o, i) => {
+            {content.pillars.map((o, i) => {
               const isEven = i % 2 === 0;
               return (
                 <motion.div
-                  key={o.n}
+                  key={i}
                   initial="hidden"
                   whileInView="show"
                   viewport={IN_VIEW}
@@ -575,7 +507,7 @@ export default function CIEClubPage() {
                         className="font-sans font-black leading-[0.85] tracking-tighter-3 tabular-nums text-white/40 group-hover:text-primary transition-colors duration-500"
                         style={{ fontSize: 'clamp(3.8rem, 8vw, 7rem)' }}
                       >
-                        {o.n}
+                        {String(i + 1).padStart(2, '0')}
                       </div>
                     </motion.div>
 
@@ -585,10 +517,10 @@ export default function CIEClubPage() {
                       className="pt-2 md:pt-4 max-w-[62ch]"
                     >
                       <h3 className="font-sans font-black text-white text-[clamp(1.3rem,2vw,1.8rem)] leading-[1.1] tracking-tight">
-                        {o.t}
+                        {o.title}
                       </h3>
                       <p className="mt-3 md:mt-4 text-white/55 text-[0.98rem] md:text-[1.02rem] leading-[1.7]">
-                        {o.b}
+                        {o.body}
                       </p>
                     </motion.div>
 
@@ -598,7 +530,7 @@ export default function CIEClubPage() {
                       className="hidden md:flex flex-col items-end gap-3 pt-3 min-w-[3rem]"
                     >
                       <span className="font-mono text-[0.6rem] font-bold tracking-[0.24em] uppercase text-white/30">
-                        Pillar
+                        {content.pillarWord}
                       </span>
                       <span
                         aria-hidden
@@ -627,7 +559,7 @@ export default function CIEClubPage() {
         {/* Faint beam decor, blends into the top */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/clubs/cie/decor/beam.svg"
+          src={content.roomsBackdrop}
           alt=""
           aria-hidden
           className="hidden lg:block absolute -top-12 -right-32 w-[520px] h-auto pointer-events-none select-none z-0"
@@ -637,24 +569,24 @@ export default function CIEClubPage() {
         <div className="relative max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16">
           <div className="flex items-end justify-between gap-6 mb-16 md:mb-20 flex-wrap max-w-[1200px]">
             <div>
-              <Eyebrow>What&apos;s inside</Eyebrow>
+              <Eyebrow>{content.roomsEyebrow}</Eyebrow>
               <WordStagger
-                text="Four rooms. Four teams."
+                text={content.roomsHeading}
                 className="mt-6 font-sans font-black tracking-tighter-3 leading-[0.98] text-white text-[clamp(2.6rem,6vw,5.5rem)] max-w-[14ch]"
               />
             </div>
             <div className="font-mono text-[0.66rem] font-bold tracking-[0.28em] uppercase text-white/40 pb-2">
-              § 04 / MP · CS · PD · SC
+              {content.roomsNote}
             </div>
           </div>
 
           {/* Full-width alternating bands — logo left OR right, big display code letters as graphic */}
           <div className="space-y-2">
-            {VERTICALS.map((v, i) => {
+            {content.rooms.map((v, i) => {
               const flipped = i % 2 === 1;
               return (
                 <motion.article
-                  key={v.code}
+                  key={i}
                   initial="hidden"
                   whileInView="show"
                   viewport={IN_VIEW}
@@ -710,7 +642,7 @@ export default function CIEClubPage() {
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={v.logo}
+                          src={v.logo || undefined}
                           alt={`${v.name} logo`}
                           className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.06]"
                         />
@@ -724,7 +656,7 @@ export default function CIEClubPage() {
                     >
                       <div className={`flex items-center gap-3 mb-4 ${flipped ? 'md:justify-end' : ''}`}>
                         <span className="font-mono text-[0.62rem] font-bold tracking-[0.28em] uppercase text-primary">
-                          Vertical · {String(i + 1).padStart(2, '0')}
+                          {content.roomWord} · {String(i + 1).padStart(2, '0')}
                         </span>
                         <span aria-hidden className="h-px w-8 bg-primary" />
                       </div>
@@ -755,9 +687,9 @@ export default function CIEClubPage() {
       {/* ═════════ EVENTS — infinite marquee (posters only) ═════════ */}
       <section id="events" className="relative bg-black py-20 md:py-28 overflow-hidden border-t border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 mb-12">
-          <Eyebrow>Events</Eyebrow>
+          <Eyebrow>{content.eventsEyebrow}</Eyebrow>
           <WordStagger
-            text="The record."
+            text={content.eventsHeading}
             className="mt-5 font-sans font-black tracking-tighter-2 leading-[1.02] text-white text-[clamp(1.8rem,3vw,2.6rem)]"
           />
           <motion.p
@@ -767,7 +699,7 @@ export default function CIEClubPage() {
             transition={{ duration: 0.6, delay: 0.35, ease: EASE }}
             className="mt-3 text-white/50 text-[0.92rem] max-w-[52ch]"
           >
-            Hover any poster to read what it was.
+            {content.eventsHint}
           </motion.p>
         </div>
 
@@ -781,14 +713,14 @@ export default function CIEClubPage() {
           }}
         >
           <div className="flex w-max gap-5 md:gap-6 py-2 cie-events-marquee">
-            {[...EVENTS, ...EVENTS].map((e, i) => (
+            {[...content.events, ...content.events].map((e, i) => (
               <article
                 key={`${e.name}-${i}`}
                 className="group relative flex-shrink-0 w-[260px] md:w-[300px] aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] cursor-pointer"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={e.poster}
+                  src={e.poster || undefined}
                   alt={e.name}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
@@ -846,16 +778,16 @@ export default function CIEClubPage() {
       {/* ═════════ FACILITIES — vertical ledger ═════════ */}
       <section className="relative bg-black py-20 md:py-28 overflow-hidden border-t border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
-          <Eyebrow>Facilities</Eyebrow>
+          <Eyebrow>{content.facilitiesEyebrow}</Eyebrow>
           <WordStagger
-            text="Rooms we use."
+            text={content.facilitiesHeading}
             className="mt-5 font-sans font-black tracking-tighter-2 leading-[1.02] text-white text-[clamp(1.8rem,3vw,2.6rem)] mb-14"
           />
 
           <div className="grid md:grid-cols-2 md:gap-x-14 lg:gap-x-20">
-            {FACILITIES.map((f, i) => (
+            {content.facilities.map((f, i) => (
               <motion.div
-                key={f.title}
+                key={i}
                 initial="hidden"
                 whileInView="show"
                 viewport={IN_VIEW}
@@ -902,29 +834,29 @@ export default function CIEClubPage() {
         {/* Background ambient — big "07" chapter marker in the corner */}
         <div aria-hidden className="absolute top-8 right-8 hidden md:block z-[1]">
           <div className="font-mono text-[0.66rem] font-bold tracking-[0.28em] uppercase text-white/40 text-right">
-            § Chapter Seven
+            {content.numbersChapter}
           </div>
         </div>
 
         <div className="relative max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 z-[1]">
           <div className="flex items-end justify-between gap-6 mb-16 md:mb-20 flex-wrap">
             <div>
-              <Eyebrow>By the numbers</Eyebrow>
+              <Eyebrow>{content.numbersEyebrow}</Eyebrow>
               <WordStagger
-                text="In practice."
+                text={content.numbersHeading}
                 className="mt-6 font-sans font-black tracking-tighter-3 leading-[0.98] text-white text-[clamp(2.6rem,6vw,5.5rem)]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-y-14 md:gap-y-0">
-            {STATS.map((s, i) => (
+            {content.stats.map((s, i) => (
               <StatItem
-                key={s.label}
+                key={i}
                 value={s.value}
                 label={s.label}
                 suffix={s.suffix}
-                showDivider={i < STATS.length - 1}
+                showDivider={i < content.stats.length - 1}
                 index={i}
               />
             ))}
@@ -935,7 +867,7 @@ export default function CIEClubPage() {
       {/* ═════════ VALUES — quiet marquee ribbon ═════════ */}
       <section className="relative bg-black py-14 overflow-hidden border-t border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 mb-6">
-          <Eyebrow>Core values</Eyebrow>
+          <Eyebrow>{content.valuesEyebrow}</Eyebrow>
         </div>
         <div
           className="relative overflow-hidden py-2"
@@ -947,7 +879,7 @@ export default function CIEClubPage() {
           }}
         >
           <div className="flex w-max gap-10 items-center cie-values-marquee">
-            {[...VALUES, ...VALUES, ...VALUES].map((v, i) => (
+            {[...content.values, ...content.values, ...content.values].map((v, i) => (
               <span
                 key={i}
                 className="inline-flex items-center gap-10 whitespace-nowrap font-sans font-black text-white/85 text-[clamp(1.4rem,2vw,1.8rem)] tracking-tight"
@@ -980,9 +912,9 @@ export default function CIEClubPage() {
       <section className="relative bg-black py-20 md:py-28 overflow-hidden border-t border-white/[0.08]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16">
           <div className="max-w-[1200px] mx-auto mb-12">
-            <Eyebrow>Gallery</Eyebrow>
+            <Eyebrow>{content.galleryEyebrow}</Eyebrow>
             <WordStagger
-              text="Living document."
+              text={content.galleryHeading}
               className="mt-5 font-sans font-black tracking-tighter-2 leading-[1.02] text-white text-[clamp(1.8rem,3vw,2.6rem)]"
             />
           </div>
@@ -994,9 +926,11 @@ export default function CIEClubPage() {
             viewport={IN_VIEW}
             variants={stagger(0.06, 0.05)}
           >
-            {GALLERY.map((g) => (
+            {content.gallery.map((g, i) => {
+              const span = GALLERY_SPANS[i % GALLERY_SPANS.length];
+              return (
               <motion.figure
-                key={g.src}
+                key={i}
                 variants={{
                   hidden: { opacity: 0, y: 32, clipPath: 'inset(0 0 100% 0)' },
                   show:   {
@@ -1007,11 +941,11 @@ export default function CIEClubPage() {
                   },
                 }}
                 className="relative group overflow-hidden rounded-xl bg-white/[0.03] aspect-[4/3]"
-                style={{ gridColumn: `span ${g.span} / span ${g.span}` }}
+                style={{ gridColumn: `span ${span} / span ${span}` }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={g.src}
+                  src={g.image || undefined}
                   alt={g.caption}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
                 />
@@ -1034,17 +968,18 @@ export default function CIEClubPage() {
                   </span>
                 </figcaption>
               </motion.figure>
-            ))}
+              );
+            })}
           </motion.div>
 
           <div className="mt-10 flex justify-center">
             <Link
-              href="https://mlritcie.in/gallery"
+              href={content.galleryLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 h-11 px-5 rounded-full font-sans font-semibold text-[0.9rem] bg-white/[0.06] text-white border border-white/15 hover:bg-white/[0.1] hover:border-white/30 transition-all"
             >
-              Full archive on mlritcie.in
+              {content.galleryButton}
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -1054,9 +989,9 @@ export default function CIEClubPage() {
       {/* ═════════ CONTACT — plain, no card ═════════ */}
       <section className="relative bg-black py-20 md:py-28 overflow-hidden border-t border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
-          <Eyebrow>Get involved</Eyebrow>
+          <Eyebrow>{content.contactEyebrow}</Eyebrow>
           <WordStagger
-            text="Bring the idea."
+            text={content.contactHeading}
             className="mt-5 font-sans font-black tracking-tighter-2 leading-[1.02] text-white text-[clamp(2rem,3.6vw,3rem)] mb-8"
           />
           <motion.p
@@ -1066,8 +1001,7 @@ export default function CIEClubPage() {
             transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
             className="text-white/60 leading-[1.75] text-[1rem] md:text-[1.05rem] max-w-[52ch]"
           >
-            Any branch, any year. Walk in during club hours, or reach out on
-            any channel below.
+            {content.contactText}
           </motion.p>
 
           <motion.div
@@ -1078,69 +1012,65 @@ export default function CIEClubPage() {
             className="mt-10 flex flex-wrap items-center gap-3"
           >
             <Link
-              href="https://mlritcie.in"
+              href={content.siteLink}
               target="_blank"
               rel="noopener noreferrer"
               style={{ backgroundColor: '#e85d04', color: '#fff' }}
               className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full font-semibold text-[0.95rem] hover:-translate-y-[1px] hover:shadow-primary-glow transition-all duration-300"
             >
-              Visit mlritcie.in
+              {content.siteButton}
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
-              href="mailto:ciemlrit@mlrit.ac.in"
+              href={`mailto:${content.emails[0] ?? ''}`}
               className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full font-semibold text-[0.95rem] bg-white/[0.06] text-white border border-white/15 hover:bg-white/[0.1] hover:border-white/30 hover:-translate-y-[1px] transition-all duration-300"
             >
               <Mail className="w-4 h-4" />
-              Email us
+              {content.emailButton}
             </Link>
           </motion.div>
 
           <div className="mt-14 border-t border-white/10 pt-8 grid md:grid-cols-3 gap-y-8 gap-x-10">
             <div>
               <div className="font-mono text-[0.62rem] font-bold tracking-[0.22em] uppercase text-white/45">
-                Address
+                {content.addressLabel}
               </div>
-              <div className="mt-2 text-white/85 text-[0.95rem] leading-snug">
-                MLRIT, Dundigal,<br />
-                Hyderabad, Telangana 500043
+              <div className="mt-2 text-white/85 text-[0.95rem] leading-snug whitespace-pre-line">
+                {content.address}
               </div>
             </div>
             <div>
               <div className="font-mono text-[0.62rem] font-bold tracking-[0.22em] uppercase text-white/45">
-                Email
+                {content.emailsLabel}
               </div>
               <div className="mt-2 space-y-1">
-                <Link href="mailto:ciemlrit@mlrit.ac.in" className="block text-white/85 hover:text-primary text-[0.95rem]">
-                  ciemlrit@mlrit.ac.in
-                </Link>
-                <Link href="mailto:cie@mlrinstitutions.ac.in" className="block text-white/85 hover:text-primary text-[0.95rem]">
-                  cie@mlrinstitutions.ac.in
-                </Link>
+                {content.emails.map((email, i) => (
+                  <Link key={i} href={`mailto:${email}`} className="block text-white/85 hover:text-primary text-[0.95rem]">
+                    {email}
+                  </Link>
+                ))}
               </div>
             </div>
             <div>
               <div className="font-mono text-[0.62rem] font-bold tracking-[0.22em] uppercase text-white/45">
-                Follow
+                {content.followLabel}
               </div>
               <div className="mt-3 flex items-center gap-2">
-                {[
-                  { Icon: Instagram, href: 'https://mlritcie.in', label: 'Instagram' },
-                  { Icon: Linkedin,  href: 'https://mlritcie.in', label: 'LinkedIn' },
-                  { Icon: Youtube,   href: 'https://mlritcie.in', label: 'YouTube' },
-                  { Icon: Twitter,   href: 'https://mlritcie.in', label: 'X' },
-                ].map(({ Icon, href, label }) => (
+                {content.socials.map(({ name, link }, i) => {
+                  const Icon = SOCIAL_ICONS[name.toLowerCase()] ?? ArrowUpRight;
+                  return (
                   <Link
-                    key={label}
-                    href={href}
+                    key={i}
+                    href={link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={label}
+                    aria-label={name}
                     className="w-9 h-9 rounded-full border border-white/15 text-white/70 grid place-items-center hover:text-primary hover:border-primary/40 transition-colors"
                   >
                     <Icon className="w-4 h-4" />
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>

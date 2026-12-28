@@ -40,18 +40,18 @@ export default function LeadershipCards({ leaders: LEADERS, copy }: { leaders: L
           bottomSpace="10vh"
         >
           {LEADERS.map((l, i) => (
-            <LeaderStackItem key={l.name}>
+            <LeaderStackItem key={i}>
               <div
                 className="rounded-2xl overflow-hidden bg-white border border-border shadow-card-soft grid grid-cols-1 md:grid-cols-[320px_1fr]"
                 style={{ borderTop: `3px solid ${l.accent}` }}
               >
                 {/* Short image */}
                 <div className="relative overflow-hidden" style={{ minHeight: '180px' }}>
-                  <img
+                  {l.img && <img
                     src={l.img}
                     alt={l.name}
                     className="absolute inset-0 w-full h-full object-cover"
-                  />
+                  />}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                   <span className="absolute top-3 right-3 font-mono text-[0.58rem] text-white/80 tracking-widest bg-black/30 px-2 py-0.5 rounded-full backdrop-blur-sm">
                     {String(i + 1).padStart(2, '0')} / {String(LEADERS.length).padStart(2, '0')}

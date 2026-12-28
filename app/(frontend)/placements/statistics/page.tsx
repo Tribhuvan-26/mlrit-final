@@ -1,28 +1,26 @@
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { getRows } from '@/lib/content/rows';
 import { getSection } from '@/lib/content/client';
+import { getPageData } from '@/lib/content/page-data';
+import { PLACEMENTS_STATISTICS } from '@/lib/content/pages/placements-data';
 import { trackRecordFrom } from '@/lib/content/track-record';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 import PageHeader from '@/components/PageHeader';
 import PlacementHeadContact from '@/components/placements/PlacementHeadContact';
 import PlacementsQuickNav from '@/components/PlacementsQuickNav';
 import PlacementTrackRecord from '@/components/placements/PlacementTrackRecord';
 import SideQuickNav from '@/components/SideQuickNav';
 import {
-  PLACEMENT_HIGHLIGHTS,
   INFRASTRUCTURE_LIST,
   INFRA_STATS,
 } from '@/lib/placements';
+import { getHighlights } from '../saved';
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
   WebkitBackgroundClip: 'text', backgroundClip: 'text',
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
-
-const NAV_ITEMS = [
-  { id: 'statistics', label: 'Statistics' },
-];
 
 export const revalidate = 60;
 
@@ -36,9 +34,9 @@ export default async function PlacementsStatisticsPage() {
   const row = await getSection('placements', 'statistics').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('placements/statistics', PLACEMENTS_STATISTICS);
+  const highlights = await getHighlights();
 
-  const saved_highlights = await getRows('placements', 'statistics', 'highlights');
-  const PLACEMENT_HIGHLIGHTS_LIVE = saved_highlights.length > 0 ? saved_highlights.map((r) => ({ value: asText(r.value), label: asText(r.label), sub: asText(r.sub) })) : PLACEMENT_HIGHLIGHTS;
   const saved_infrastructure = await getRows('placements', 'statistics', 'infrastructure');
   const INFRASTRUCTURE_LIST_LIVE = saved_infrastructure.length > 0 ? saved_infrastructure.map((r) => asText(r.text)).filter(Boolean) : INFRASTRUCTURE_LIST;
   const saved_infraStats = await getRows('placements', 'statistics', 'infraStats');
@@ -69,8 +67,8 @@ export default async function PlacementsStatisticsPage() {
       <section id="statistics" className="bg-white py-6 md:py-14">
         <div className="w-full px-6 md:px-10 lg:px-12">
           <Stagger className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" delay={0.06}>
-            {PLACEMENT_HIGHLIGHTS_LIVE.map((h) => (
-              <StaggerItem key={h.label}>
+            {highlights.map((h, i) => (
+              <StaggerItem key={i}>
                 <div className="rounded-2xl border border-border bg-warm-light p-4 md:p-6 h-full">
                   <div
                     className="font-sans font-black text-foreground leading-none tracking-tighter-2 text-[clamp(1.4rem,2.4vw,2.2rem)]"
@@ -90,7 +88,7 @@ export default async function PlacementsStatisticsPage() {
       </section>
 
       {/* Year-on-year track record — client component */}
-      <PlacementTrackRecord years={trackRecord} />
+      <PlacementTrackRecord years={trackRecord} d={d} />
 
       {/* Infrastructure */}
       <section className="bg-white py-6 md:py-14">
@@ -110,8 +108,8 @@ export default async function PlacementsStatisticsPage() {
               )}
             </p>
             <ul className="mt-5 md:mt-7 space-y-3.5" aria-label="Infrastructure facilities">
-              {INFRASTRUCTURE_LIST_LIVE.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[1.02rem] text-foreground">
+              {INFRASTRUCTURE_LIST_LIVE.map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[1.02rem] text-foreground">
                   <span className="mt-2 w-2 h-2 rounded-full bg-primary flex-shrink-0" aria-hidden />
                   {item}
                 </li>
@@ -119,8 +117,8 @@ export default async function PlacementsStatisticsPage() {
             </ul>
           </Reveal>
           <Stagger className="grid grid-cols-1 gap-5" delay={0.12}>
-            {INFRA_STATS_LIVE.map((s) => (
-              <StaggerItem key={s.label}>
+            {INFRA_STATS_LIVE.map((s, i) => (
+              <StaggerItem key={i}>
                 <div className="rounded-2xl bg-warm-light border border-border p-4 md:p-7">
                   <div className="font-sans font-black text-foreground text-[clamp(2rem,3vw,2.6rem)] leading-none tracking-tighter-2">{s.num}</div>
                   <div className="mt-2 font-mono font-semibold text-[0.72rem] tracking-[0.16em] uppercase text-muted">{s.label}</div>

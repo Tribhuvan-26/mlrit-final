@@ -3,9 +3,11 @@ import PageHeader from '@/components/PageHeader';
 import { getRows } from '@/lib/content/rows';
 import { getSection } from '@/lib/content/client';
 import { sectionDomId } from '@/lib/preview/dom';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 import { Section, H2, Lede } from '@/components/PageSection';
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { getPageData } from '@/lib/content/page-data';
+import { AQAR } from '@/lib/content/pages/iqac-data';
 
 export const metadata: Metadata = { title: 'AQAR — IQAC — MLRIT' };
 
@@ -37,6 +39,7 @@ const gradientText: React.CSSProperties = {
 export const revalidate = 60;
 
 export default async function AQARPage() {
+  const d = await getPageData('iqac/aqar', AQAR);
   const row = await getSection('iqac', 'aqar').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
@@ -86,8 +89,8 @@ export default async function AQARPage() {
               </Reveal>
               <Reveal preset="up" delay={0.1}>
                 <div className="grid grid-cols-2 gap-4">
-                  {FACTS.map((s) => (
-                    <div key={s.sub} className="rounded-2xl border border-border bg-warm-light p-4 md:p-6">
+                  {FACTS.map((s, i) => (
+                    <div key={i} className="rounded-2xl border border-border bg-warm-light p-4 md:p-6">
                       <div className="font-sans font-black text-secondary tracking-tighter-2 text-[1.8rem] leading-none">{s.val}</div>
                       <div className="mt-2 font-mono text-muted text-[0.7rem] tracking-wide uppercase">{s.sub}</div>
                     </div>
@@ -104,8 +107,8 @@ export default async function AQARPage() {
               {copy('reportsLede', 'Annual Quality Assurance Reports for each academic year. Click to download the PDF.')}
             </Lede>
             <Stagger className="mt-5 md:mt-8 grid md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4" delay={0.06}>
-              {REPORTS.map((r) => (
-                <StaggerItem key={r.year}>
+              {REPORTS.map((r, i) => (
+                <StaggerItem key={i}>
                   {r.available ? (
                     <a
                       href={r.file}
@@ -119,7 +122,7 @@ export default async function AQARPage() {
                       <div className="font-sans font-black text-foreground text-[1.4rem] tracking-tighter-2 group-hover:text-secondary transition-colors">
                         {r.year}
                       </div>
-                      <div className="mt-1 font-mono text-muted text-[0.68rem] tracking-wide uppercase">AQAR</div>
+                      <div className="mt-1 font-mono text-muted text-[0.68rem] tracking-wide uppercase">{d.cardLabel}</div>
                       <div className="mt-4 inline-flex items-center gap-1.5 text-secondary font-bold text-[0.78rem] group-hover:gap-2.5 transition-all">
                         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden>
                           <path d="M6.5 1.5v7M4 6.5l2.5 2.5 2.5-2.5M1.5 11h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
@@ -128,7 +131,7 @@ export default async function AQARPage() {
                   ) : (
                     <div className="block rounded-2xl border-2 border-dashed border-border bg-warm-light/40 p-4 md:p-6 text-center opacity-60">
                       <div className="font-sans font-black text-foreground text-[1.4rem] tracking-tighter-2">{r.year}</div>
-                      <div className="mt-1 font-mono text-muted text-[0.68rem] tracking-wide uppercase">AQAR</div>
+                      <div className="mt-1 font-mono text-muted text-[0.68rem] tracking-wide uppercase">{d.cardLabel}</div>
                       <div className="mt-4 font-mono text-muted text-[0.7rem]">{copy('contactIqacOffice', 'Contact IQAC Office')}</div>
                     </div>
                   )}
@@ -143,9 +146,10 @@ export default async function AQARPage() {
                   <path d="M8 7v5M8 5v.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
                 </svg>
                 <p className="text-muted text-[0.88rem] leading-relaxed">
-                  For reports not available for download, please contact the IQAC office at{' '}
-                  <a href="mailto:coe@mlrinstitutions.ac.in" className="text-secondary font-semibold hover:underline">{copy('coeMlrinstitutionsAcIn', 'coe@mlrinstitutions.ac.in')}</a>{' '}
-                  or call <a href="tel:+919652226061" className="text-secondary font-semibold hover:underline">+91 96522 26061</a>.
+                  {d.helpText}{' '}
+                  <a href={`mailto:${copy('coeMlrinstitutionsAcIn', 'coe@mlrinstitutions.ac.in')}`} className="text-secondary font-semibold hover:underline">{copy('coeMlrinstitutionsAcIn', 'coe@mlrinstitutions.ac.in')}</a>{' '}
+                  {d.helpCallText}{' '}
+                  <a href={`tel:${d.helpPhone.replace(/\s/g, '')}`} className="text-secondary font-semibold hover:underline">{d.helpPhone}</a>.
                 </p>
               </div>
             </Reveal>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import type { EWB } from '@/lib/content/pages/clubs-data-pages';
 
 import EwbHero          from './components/EwbHero';
 import EwbQuote         from './components/EwbQuote';
@@ -11,7 +12,7 @@ import EwbMemoryLane    from './components/EwbMemoryLane';
 import EwbAtmosphere    from './components/EwbAtmosphere';
 import EwbGlow          from './components/EwbGlow';
 
-export default function EWBClubPage() {
+export default function EWBClubPage({ content }: { content: typeof EWB }) {
   useEffect(() => {
     window.history.scrollRestoration = 'manual';
     return () => { window.history.scrollRestoration = 'auto'; };
@@ -26,12 +27,12 @@ export default function EWBClubPage() {
       <EwbAtmosphere />
       <EwbGlow endRef={howItWorksRef} />
 
-      <EwbHero />
-      <EwbQuote />
-      <EwbAbout />
-      <EwbHowItWorks sectionRef={howItWorksRef} />
-      <EwbCollectionGallery />
-      <EwbMemoryLane />
+      <EwbHero content={content} />
+      <EwbQuote content={content} />
+      <EwbAbout content={content} />
+      <EwbHowItWorks content={content} sectionRef={howItWorksRef} />
+      <EwbCollectionGallery content={content} />
+      <EwbMemoryLane content={content} />
     </div>
   );
 }

@@ -4,7 +4,7 @@
  * can render every page consistently.
  */
 
-import { DEFAULT_BROCHURE } from '@/lib/content/documents-shared';
+import { DEFAULT_BROCHURE } from './content/documents-shared';
 
 export type InfoBlock =
   | { kind: 'lead'; text: string }

@@ -3,7 +3,8 @@ import PageHeader from '@/components/PageHeader';
 import { Section, H2, Lede } from '@/components/PageSection';
 import Reveal from '@/components/motion/Reveal';
 import IQACQuickNav from '@/components/IQACQuickNav';
-import { IQAC_COMPOSITION, IQAC_COMPOSITION_INTRO } from '@/lib/iqac-content';
+import { getPageData } from '@/lib/content/page-data';
+import { COMPOSITION } from '@/lib/content/pages/iqac-data';
 
 export const metadata: Metadata = {
   title: 'IQAC Composition — IQAC — MLRIT',
@@ -13,8 +14,13 @@ export const metadata: Metadata = {
 const TH = 'px-3 md:px-5 py-2.5 md:py-3 font-mono text-[0.68rem] font-bold tracking-[0.18em] uppercase text-muted';
 const TD = 'px-3 md:px-5 py-2.5 md:py-3 text-foreground text-[0.93rem] align-top';
 
-export default function CompositionPage() {
+export default async function CompositionPage() {
+  const d = await getPageData('iqac/composition', COMPOSITION);
   let sno = 0;
+  const groups = [...new Set(d.members.map((m) => m.group))].map((heading) => ({
+    heading,
+    rows: d.members.filter((m) => m.group === heading),
+  }));
   return (
     <>
       <PageHeader
@@ -28,21 +34,21 @@ export default function CompositionPage() {
       <IQACQuickNav active="/iqac/composition" />
 
       <Section compact>
-        <H2 italic="">IQAC Composition</H2>
-        <Lede>{IQAC_COMPOSITION_INTRO}</Lede>
+        <H2 italic="">{d.heading}</H2>
+        <Lede>{d.intro}</Lede>
         <Reveal preset="up" delay={0.08}>
           <div className="mt-5 md:mt-8 overflow-x-auto rounded-2xl border border-border">
             <table className="w-full text-left min-w-[640px]">
               <caption className="sr-only">IQAC member composition</caption>
               <thead>
                 <tr className="bg-warm-light border-b border-border">
-                  <th scope="col" className={`${TH} w-14`}>S.No</th>
-                  <th scope="col" className={TH}>Name</th>
-                  <th scope="col" className={TH}>Designation</th>
-                  <th scope="col" className={TH}>Role in IQAC</th>
+                  <th scope="col" className={`${TH} w-14`}>{d.serialColumn}</th>
+                  <th scope="col" className={TH}>{d.nameColumn}</th>
+                  <th scope="col" className={TH}>{d.designationColumn}</th>
+                  <th scope="col" className={TH}>{d.roleColumn}</th>
                 </tr>
               </thead>
-              {IQAC_COMPOSITION.map((group) => (
+              {groups.map((group) => (
                 <tbody key={group.heading} className="divide-y divide-border border-t border-border">
                   <tr className="bg-green-50/60">
                     <th colSpan={4} scope="colgroup" className="px-3 md:px-5 py-2 text-center font-sans font-bold text-secondary text-[0.85rem]">
@@ -52,7 +58,7 @@ export default function CompositionPage() {
                   {group.rows.map((r) => {
                     sno += 1;
                     return (
-                      <tr key={r.name} className="bg-white hover:bg-warm-light/40 transition-colors">
+                      <tr key={sno} className="bg-white hover:bg-warm-light/40 transition-colors">
                         <td className={`${TD} font-mono text-muted text-[0.82rem]`}>{sno}</td>
                         <td className={`${TD} font-semibold`}>{r.name}</td>
                         <td className={TD}>{r.designation}</td>

@@ -1,4 +1,4 @@
-import { asRepeaterItems, asText, type RepeaterItem } from './sections';
+import { asRepeaterItems, asText, type RepeaterItem } from './values';
 import { resolveAssetUrl } from '../cdn/url';
 
 export type Row = RepeaterItem;

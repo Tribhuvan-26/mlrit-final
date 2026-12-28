@@ -1,5 +1,5 @@
 import { resolveAssetUrl } from '../cdn/url';
-import { asRepeaterItems, asText } from './sections';
+import { asRepeaterItems, asText } from './values';
 
 export type DownloadItem = { id: string; title: string; href?: string };
 

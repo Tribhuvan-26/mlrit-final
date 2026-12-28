@@ -4,21 +4,9 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import PlacementHeadContact from '@/components/placements/PlacementHeadContact';
+import type { PLACEMENTS_HERO } from '@/lib/content/pages/placements-data';
 
-const HIGHLIGHTS = [
-  { val: '81%',     lbl: 'Placement Rate',       sub: 'Consistently, every year' },
-  { val: '621',     lbl: 'Offers · Batch 2026',  sub: 'From 37 companies'         },
-  { val: '₹58 LPA', lbl: 'Highest Package',      sub: 'Palo Alto Networks · 2023' },
-  { val: '7,000+',  lbl: 'Alumni in MNCs',       sub: 'Across the globe'          },
-];
-
-const TOP_RECRUITERS = [
-  'Microsoft', 'Amazon', 'ServiceNow', 'Palo Alto Networks', 'Boeing',
-  'TCS', 'Infosys', 'Capgemini', 'Wipro', 'HCL Tech', 'Tata Technologies',
-  'Virtusa', 'EPAM', 'Cognizant', 'Accenture',
-];
-
-export default function PlacementsWall() {
+export default function PlacementsWall({ d }: { d: typeof PLACEMENTS_HERO }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -105,7 +93,7 @@ export default function PlacementsWall() {
           transition={{ duration: 0.5 }}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.08] border border-white/20 backdrop-blur-md text-warm font-sans font-extrabold text-[0.72rem] tracking-[0.24em] uppercase mb-8"
         >
-          Training &amp; Placement Cell
+          {d.eyebrow}
         </motion.span>
 
         <motion.h1
@@ -114,7 +102,7 @@ export default function PlacementsWall() {
           transition={{ duration: 0.75, delay: 0.1 }}
           className="font-sans font-black tracking-tighter-2 leading-[0.94] text-white text-[clamp(3rem,8vw,7.5rem)] max-w-[1250px]"
         >
-          Where{' '}
+          {d.headingLead}{' '}
           <span
             className="font-display italic font-medium"
             style={{
@@ -123,10 +111,10 @@ export default function PlacementsWall() {
               WebkitTextFillColor: 'transparent',
             }}
           >
-            careers
+            {d.headingItalic}
           </span>
           <br />
-          take flight.
+          {d.headingEnd}
         </motion.h1>
 
         <motion.p
@@ -135,9 +123,7 @@ export default function PlacementsWall() {
           transition={{ duration: 0.6, delay: 0.28 }}
           className="mt-8 text-white/78 leading-relaxed text-[clamp(1.05rem,1.35vw,1.45rem)] max-w-[900px]"
         >
-          Twenty-one years. Thousands of alumni across Fortune-500 companies, global MNCs and
-          high-growth startups. Every year, MLRIT places <strong className="text-warm">81%+ of its graduates</strong> —
-          this is what makes it possible.
+          {d.introLead} <strong className="text-warm">{d.introBold}</strong> {d.introTail}
         </motion.p>
 
         <motion.div
@@ -156,9 +142,9 @@ export default function PlacementsWall() {
           transition={{ duration: 0.7, delay: 0.4 }}
           className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-[1200px]"
         >
-          {HIGHLIGHTS.map((s, i) => (
+          {d.stats.map((s, i) => (
             <motion.div
-              key={s.lbl}
+              key={i}
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
               className="relative rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-5 md:p-6 overflow-hidden group"
@@ -171,13 +157,13 @@ export default function PlacementsWall() {
               </span>
               <div className="relative">
                 <div className="font-mono text-[0.6rem] font-bold tracking-[0.22em] text-warm/80 uppercase">
-                  {String(i + 1).padStart(2, '0')} · Highlight
+                  {String(i + 1).padStart(2, '0')} · {d.statWord}
                 </div>
                 <div className="mt-2 font-sans font-black tracking-tighter-2 text-white text-[clamp(1.6rem,2.8vw,2.3rem)] leading-none">
-                  {s.val}
+                  {s.value}
                 </div>
                 <div className="mt-2 font-sans font-bold text-white/95 text-[0.95rem] tracking-tight">
-                  {s.lbl}
+                  {s.label}
                 </div>
                 <div className="mt-1 font-mono text-[0.66rem] tracking-[0.14em] uppercase text-white/50 leading-tight">
                   {s.sub}
@@ -195,7 +181,7 @@ export default function PlacementsWall() {
           className="mt-14 relative overflow-hidden"
         >
           <div className="font-mono text-[0.68rem] font-extrabold tracking-[0.24em] uppercase text-white/45 mb-4">
-            Recent Recruiters
+            {d.recruitersHeading}
           </div>
           <div className="relative">
             <div
@@ -207,9 +193,9 @@ export default function PlacementsWall() {
               className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-ink to-transparent z-10 pointer-events-none"
             />
             <div className="flex gap-3 flex-wrap">
-              {TOP_RECRUITERS.map((c) => (
+              {d.recruiters.map((c, i) => (
                 <span
-                  key={c}
+                  key={i}
                   className="inline-block px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-md font-sans font-semibold text-[0.86rem] text-white/85 hover:border-warm/40 hover:text-warm transition-colors"
                 >
                   {c}
@@ -227,16 +213,16 @@ export default function PlacementsWall() {
           className="mt-12 flex flex-wrap gap-3"
         >
           <Link
-            href="/placements/statistics"
+            href={d.primaryButtonLink}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-warm text-ink font-sans font-bold text-[0.95rem] hover:bg-white transition-colors"
           >
-            View Placement Statistics →
+            {d.primaryButton}
           </Link>
           <Link
-            href="/placements/support"
+            href={d.secondaryButtonLink}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 border border-white/25 backdrop-blur-md text-white font-sans font-semibold text-[0.95rem] hover:bg-white/15 transition-colors"
           >
-            Reach Placements Cell
+            {d.secondaryButton}
           </Link>
         </motion.div>
       </div>

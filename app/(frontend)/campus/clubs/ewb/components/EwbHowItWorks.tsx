@@ -1,7 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useAnimationControls } from 'framer-motion';
+import { useLeafControls } from '../../useLeafControls';
+import type { EWB } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof EWB;
 
 const EWB_GREEN = '#3FAE5C';
 
@@ -15,66 +19,44 @@ interface PageContent {
   bg: string;
 }
 
-const PAGES: PageContent[] = [
-  {
-    type: 'cover',
-    color: EWB_GREEN,
-    bg: 'linear-gradient(145deg, #020d05 0%, #061a0a 45%, #020d05 100%)',
-  },
-  {
-    type: 'domain', n: '01',
-    title: 'Sustainability\nProjects',
-    sub: 'Bio-Brick · UpPETure · AI Drone',
-    body: 'Real engineering builds addressing environmental and community challenges — Bio-Brick (eco-fuel briquettes from organic waste), UpPETure (upcycling plastic bottles), AI Climate Drone (aerial deforestation tracking), Propulsion System, and Fusion 360 AI.',
-    color: '#3FAE5C',
-    bg: 'linear-gradient(145deg, #020d05 0%, #061a0a 55%, #020d05 100%)',
-  },
-  {
-    type: 'domain', n: '02',
-    title: 'Events &\nCompetitions',
-    sub: 'Eloqvent · ESF-R',
-    body: 'Eloqvent (communication and business model pitching) and ESF-R (Engineers Student Forum Regional — collaborative platform for real-world business model development).',
-    color: '#6FBF3F',
-    bg: 'linear-gradient(145deg, #061402 0%, #0a2406 55%, #061402 100%)',
-  },
-  {
-    type: 'domain', n: '03',
-    title: 'Global\nNetworks',
-    sub: 'IEEE · IUCEE Summits',
-    body: 'Access to IEEE global technical network, IUCEE leadership summits, international conferences, multidisciplinary research, and industry mentorship through global chapter partnerships.',
-    color: '#1F7A3D',
-    bg: 'linear-gradient(145deg, #030e07 0%, #081a0f 55%, #030e07 100%)',
-  },
-  {
-    type: 'domain', n: '04',
-    title: 'Innovation\n& Design',
-    sub: 'Design Thinking · Mentorship',
-    body: 'Continuous project work, mentorship programs, and on-field sustainability challenges applying design thinking and entrepreneurship to real-world engineering problems.',
-    color: '#C0392B',
-    bg: 'linear-gradient(145deg, #140302 0%, #260706 55%, #140302 100%)',
-  },
-  {
-    type: 'blank',
-    color: EWB_GREEN,
-    bg: 'linear-gradient(145deg, #010802 0%, #031006 100%)',
-  },
+// One look per domain page, repeated when there are more domains than looks.
+const DOMAIN_STYLES = [
+  { color: EWB_GREEN, bg: 'linear-gradient(145deg, #020d05 0%, #061a0a 55%, #020d05 100%)' },
+  { color: '#6FBF3F', bg: 'linear-gradient(145deg, #061402 0%, #0a2406 55%, #061402 100%)' },
+  { color: '#1F7A3D', bg: 'linear-gradient(145deg, #030e07 0%, #081a0f 55%, #030e07 100%)' },
+  { color: '#C0392B', bg: 'linear-gradient(145deg, #140302 0%, #260706 55%, #140302 100%)' },
+];
+const COVER: PageContent = { type: 'cover', color: EWB_GREEN, bg: 'linear-gradient(145deg, #020d05 0%, #061a0a 45%, #020d05 100%)' };
+const BLANKS: PageContent[] = [
+  { type: 'blank', color: EWB_GREEN, bg: 'linear-gradient(145deg, #010802 0%, #031006 100%)' },
 ];
 
-const LEAF_PAIRS: [PageContent, PageContent][] = [];
-const padded = PAGES.length % 2 === 0 ? PAGES : [...PAGES, { type: 'blank' as const, color: EWB_GREEN, bg: '#010802' }];
-for (let i = 0; i < padded.length; i += 2) {
-  LEAF_PAIRS.push([padded[i], padded[i + 1]]);
+/** Pages in reading order, paired as [front, back] of each physical leaf. */
+function buildLeaves(domains: Content['domains']): [PageContent, PageContent][] {
+  const pages: PageContent[] = [
+    COVER,
+    ...domains.map((domain, i) => ({
+      type: 'domain' as const,
+      n: String(i + 1).padStart(2, '0'),
+      ...domain,
+      ...DOMAIN_STYLES[i % DOMAIN_STYLES.length],
+    })),
+    ...BLANKS,
+  ];
+  if (pages.length % 2) pages.push({ type: 'blank', color: EWB_GREEN, bg: '#010802' });
+  const leaves: [PageContent, PageContent][] = [];
+  for (let i = 0; i < pages.length; i += 2) leaves.push([pages[i], pages[i + 1]]);
+  return leaves;
 }
-const TOTAL_LEAVES = LEAF_PAIRS.length;
 
-function PageFace({ page }: { page: PageContent }) {
+function PageFace({ page, copy }: { page: PageContent; copy: Content }) {
   const pad = 'clamp(28px, 4.5vw, 56px)';
 
   if (page.type === 'blank') {
     return (
       <div style={{ position: 'absolute', inset: 0, background: page.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: 'clamp(0.52rem, 0.8vw, 0.65rem)', fontWeight: 900, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.08)', writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
-          EWB · MLRIT
+          {copy.bookMark}
         </span>
       </div>
     );
@@ -89,15 +71,15 @@ function PageFace({ page }: { page: PageContent }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 24, height: 2, background: page.color, borderRadius: 999, opacity: 0.7 }} />
           <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: 'clamp(0.52rem, 0.8vw, 0.65rem)', fontWeight: 900, letterSpacing: '0.26em', textTransform: 'uppercase', color: page.color, opacity: 0.8 }}>
-            EWB · MLRIT
+            {copy.bookMark}
           </span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <h3 style={{ fontSize: 'clamp(1.6rem, 4vw, 3.6rem)', fontWeight: 900, color: '#fff', letterSpacing: '-0.04em', lineHeight: 0.92, margin: 0 }}>
-            What<br />We Do?
+          <h3 style={{ fontSize: 'clamp(1.6rem, 4vw, 3.6rem)', fontWeight: 900, color: '#fff', letterSpacing: '-0.04em', lineHeight: 0.92, whiteSpace: 'pre-line', margin: 0 }}>
+            {copy.coverTitle}
           </h3>
           <p style={{ fontSize: 'clamp(0.7rem, 0.95vw, 0.82rem)', color: 'rgba(255,255,255,0.38)', lineHeight: 1.65, margin: 0, maxWidth: 380 }}>
-            Four domains of sustainable engineering — from real-world builds to global networks.
+            {copy.coverText}
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -129,8 +111,10 @@ function PageFace({ page }: { page: PageContent }) {
 }
 
 export default function EwbHowItWorks({
+  content,
   sectionRef: externalRef,
 }: {
+  content: Content;
   sectionRef?: React.RefObject<HTMLElement | null>;
 }) {
   const internalRef = useRef<HTMLElement>(null);
@@ -143,10 +127,9 @@ export default function EwbHowItWorks({
 
   const bookContainerControls = useAnimationControls();
   const tiltControls = useAnimationControls();
-  const lc0 = useAnimationControls();
-  const lc1 = useAnimationControls();
-  const lc2 = useAnimationControls();
-  const controlsPool = [lc0, lc1, lc2];
+  const leafPairs = useMemo(() => buildLeaves(content.domains), [content.domains]);
+  const totalLeaves = leafPairs.length;
+  const controlsPool = useLeafControls(totalLeaves);
 
   useEffect(() => {
     let cancelled = false;
@@ -183,7 +166,7 @@ export default function EwbHowItWorks({
   const handleNext = async () => {
     const current = flippedRef.current;
     if (current === 0) openBook();
-    if (current < TOTAL_LEAVES) {
+    if (current < totalLeaves) {
       setFlippedCount(current + 1);
       flippedRef.current = current + 1;
       await controlsPool[current].start({
@@ -192,7 +175,7 @@ export default function EwbHowItWorks({
       });
     } else {
       bookContainerControls.start({ x: 0, transition: { duration: 0.8, ease: 'easeInOut' } });
-      for (let i = TOTAL_LEAVES - 1; i >= 0; i--) {
+      for (let i = totalLeaves - 1; i >= 0; i--) {
         controlsPool[i].start({ rotateY: 0, transition: { duration: 0.5, ease: 'easeInOut' } });
         await new Promise<void>(r => setTimeout(r, 80));
       }
@@ -225,11 +208,11 @@ export default function EwbHowItWorks({
         <div className="flex items-center gap-3 mb-4">
           <span aria-hidden className="h-px w-6" style={{ backgroundColor: EWB_GREEN }} />
           <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase" style={{ color: EWB_GREEN }}>
-            How it works
+            {content.howEyebrow}
           </span>
         </div>
         <h2 className="font-sans font-black text-white leading-[1.02]" style={{ fontSize: 'clamp(1.4rem, 2.8vw, 2.4rem)' }}>
-          Four domains. One chapter.
+          {content.howHeading}
         </h2>
       </div>
 
@@ -266,11 +249,11 @@ export default function EwbHowItWorks({
           <div onClick={isBookClosed ? handleNext : handlePrev} style={{ position: 'absolute', inset: 0, right: '50%', zIndex: 200, cursor: isBookClosed ? 'pointer' : flippedCount > 0 ? 'w-resize' : 'default' }} aria-label="Previous page" />
           <div onClick={handleNext} style={{ position: 'absolute', inset: 0, left: '50%', zIndex: 200, cursor: 'e-resize' }} aria-label="Next page" />
 
-          {LEAF_PAIRS.map(([frontPage, backPage], index) => {
+          {leafPairs.map(([frontPage, backPage], index) => {
             const isFlipped  = index < flippedCount;
             const isFlipping = index === flippedCount - 1;
-            const zOffset    = isFlipped ? index * 0.4 : (TOTAL_LEAVES - index) * 0.4;
-            const zIndex     = isFlipping ? 100 : isFlipped ? index : TOTAL_LEAVES - index;
+            const zOffset    = isFlipped ? index * 0.4 : (totalLeaves - index) * 0.4;
+            const zIndex     = isFlipping ? 100 : isFlipped ? index : totalLeaves - index;
             const br         = 12;
 
             return (
@@ -297,7 +280,7 @@ export default function EwbHowItWorks({
                     overflow: 'hidden',
                   }}
                 >
-                  <PageFace page={frontPage} />
+                  <PageFace page={frontPage} copy={content} />
                   <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '12%', background: 'linear-gradient(to right, rgba(0,0,0,0.18), transparent)', pointerEvents: 'none' }} />
                 </div>
 
@@ -311,7 +294,7 @@ export default function EwbHowItWorks({
                     overflow: 'hidden',
                   }}
                 >
-                  <PageFace page={backPage} />
+                  <PageFace page={backPage} copy={content} />
                   <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '12%', background: 'linear-gradient(to left, rgba(0,0,0,0.18), transparent)', pointerEvents: 'none' }} />
                 </div>
               </motion.div>
@@ -323,10 +306,10 @@ export default function EwbHowItWorks({
 
       <div className="flex justify-center gap-8">
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)' }}>
-          {isBookClosed ? 'Click to open' : '← prev'}
+          {isBookClosed ? content.openHint : content.prevHint}
         </span>
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)' }}>
-          {isBookClosed ? '' : flippedCount < TOTAL_LEAVES ? 'next →' : 'close →'}
+          {isBookClosed ? '' : flippedCount < totalLeaves ? content.nextHint : content.closeHint}
         </span>
       </div>
 

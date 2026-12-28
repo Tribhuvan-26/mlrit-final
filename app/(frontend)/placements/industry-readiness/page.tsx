@@ -3,10 +3,11 @@ import Reveal from '@/components/motion/Reveal';
 import PageHeader from '@/components/PageHeader';
 import PlacementHeadContact from '@/components/placements/PlacementHeadContact';
 import PlacementsQuickNav from '@/components/PlacementsQuickNav';
-import { READINESS_MODULES, BRANCH_CURRICULA } from '@/lib/placements';
+import { getPageData } from '@/lib/content/page-data';
+import { PLACEMENTS_READINESS } from '@/lib/content/pages/placements-data';
 import SideQuickNav from '@/components/SideQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 
 const gradientText: React.CSSProperties = {
   backgroundImage: 'linear-gradient(180deg, var(--foreground) 0%, var(--primary) 115%)',
@@ -14,14 +15,11 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-const NAV_ITEMS = [
-  { id: 'industry-readiness', label: 'Industry Readiness' },
-];
-
 export default async function IndustryReadinessPage() {
   const row = await getSection('placements', 'industry-readiness').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('placements/industry-readiness', PLACEMENTS_READINESS);
   return (
     <>
       <PageHeader
@@ -38,7 +36,7 @@ export default async function IndustryReadinessPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'industry-readiness', label: d.sideNavLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -51,7 +49,7 @@ export default async function IndustryReadinessPage() {
             </h2>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-5">
-            {READINESS_MODULES.map((mod, i) => (
+            {d.modules.map((mod, i) => (
               <Reveal key={mod.id} preset="up" delay={i * 0.05}>
                 <div className="flex items-start gap-4 rounded-2xl border border-border bg-warm-light p-4 md:p-6 h-full">
                   <span className="shrink-0 w-8 h-8 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-[0.78rem] font-bold flex items-center justify-center" aria-hidden>
@@ -62,8 +60,8 @@ export default async function IndustryReadinessPage() {
                     <p className="text-muted text-[0.92rem] leading-relaxed">{mod.description}</p>
                     {mod.items && (
                       <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${mod.title} outcomes`}>
-                        {mod.items.map((item) => (
-                          <li key={item} className="px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 font-mono text-[0.68rem] text-primary tracking-wide">
+                        {mod.items.map((item, ii) => (
+                          <li key={ii} className="px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 font-mono text-[0.68rem] text-primary tracking-wide">
                             {item}
                           </li>
                         ))}
@@ -86,8 +84,8 @@ export default async function IndustryReadinessPage() {
             </h2>
           </Reveal>
           <div className="mt-6 md:mt-10 flex flex-col gap-4">
-            {BRANCH_CURRICULA.map((b, i) => (
-              <Reveal key={b.branch} preset="up" delay={i * 0.06}>
+            {d.branches.map((b, i) => (
+              <Reveal key={i} preset="up" delay={i * 0.06}>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 md:p-6 hover:border-warm/30 transition-all">
                   <div className="flex items-start gap-3 md:gap-5">
                     <div className="shrink-0">

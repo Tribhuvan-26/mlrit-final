@@ -1,4 +1,4 @@
-import { asNumber, asRepeaterItems, asText } from '@/lib/content/sections';
+import { asNumber, asRepeaterItems, asText } from '@/lib/content/values';
 import { PLACEMENT_YEARS, type PlacementYearSummary } from '@/lib/placements';
 
 /**

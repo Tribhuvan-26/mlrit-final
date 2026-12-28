@@ -22,6 +22,8 @@ try {
     'lib/content/downloads.test.ts',
     'lib/content/lists.test.ts',
     'lib/content/auto.test.ts',
+    'lib/content/info-blocks.test.ts',
+    'lib/content/menu.test.ts',
     '--outDir',
     outputDir,
     '--module',
@@ -33,7 +35,7 @@ try {
   ]);
 
   writeFileSync(`${outputDir}/package.json`, JSON.stringify({ type: 'commonjs' }));
-  run(['--test', `${outputDir}/content/validate.test.js`, `${outputDir}/content/circulars.test.js`, `${outputDir}/content/schedule.test.js`, `${outputDir}/content/downloads.test.js`, `${outputDir}/content/lists.test.js`, `${outputDir}/content/auto.test.js`, 'tests/font-pipeline.test.mjs']);
+  run(['--test', `${outputDir}/content/validate.test.js`, `${outputDir}/content/circulars.test.js`, `${outputDir}/content/schedule.test.js`, `${outputDir}/content/downloads.test.js`, `${outputDir}/content/lists.test.js`, `${outputDir}/content/auto.test.js`, `${outputDir}/content/info-blocks.test.js`, `${outputDir}/content/menu.test.js`, 'tests/font-pipeline.test.mjs']);
 } finally {
   rmSync(outputDir, { recursive: true, force: true });
 }

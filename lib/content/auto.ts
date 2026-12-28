@@ -1,5 +1,6 @@
 // Types only: sections.ts loads this file while it is itself still loading.
-import type { FieldConfig, RepeaterItem, RepeaterItemField, SectionConfig } from './sections';
+import type { RepeaterItem } from './values';
+import type { FieldConfig, RepeaterItemField, SectionConfig } from './sections';
 
 /**
  * Turns a page's bundled content into an admin form, and the saved form back

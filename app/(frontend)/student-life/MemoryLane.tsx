@@ -2,10 +2,9 @@
 
 import Image from 'next/image';
 import { useRef, useState, useEffect, useCallback } from 'react';
-import type { MemoryLaneItem } from './data';
 
 interface Props {
-  items: MemoryLaneItem[];
+  items: { image: string; alt: string }[];
 }
 
 const CARD_W = 283;
@@ -26,7 +25,8 @@ const ARC = {
   opacityMin:     0.45,
 } as const;
 
-export default function MemoryLane({ items }: Props) {
+export default function MemoryLane({ items: all }: Props) {
+  const items = all.filter((item) => item.image);
   const N = items.length;
   const tripled = [...items, ...items, ...items];
 
@@ -102,6 +102,8 @@ export default function MemoryLane({ items }: Props) {
     scheduleNext();
   };
 
+  if (!N) return null;
+
   return (
     <section
       className="bg-cream pt-10 pb-12 md:pt-20 md:pb-24"
@@ -128,7 +130,7 @@ export default function MemoryLane({ items }: Props) {
             const c = Math.max(-3, Math.min(3, i - activeIdx));
             return (
               <div
-                key={`${item.id}-${i}`}
+                key={i}
                 aria-hidden={i < N || i >= N * 2}
                 className="shrink-0 bg-white"
                 style={{
@@ -145,7 +147,7 @@ export default function MemoryLane({ items }: Props) {
               >
                 <div className="relative w-full h-full overflow-hidden">
                   <Image
-                    src={item.src}
+                    src={item.image}
                     alt={item.alt}
                     fill
                     quality={80}

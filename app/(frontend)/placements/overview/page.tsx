@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
-import { PLACEMENT_HIGHLIGHTS, PLACEMENT_OVERVIEW } from '@/lib/placements';
+import PlacementsWall from '@/components/placements/PlacementsWall';
 import PlacementsQuickNav from '@/components/PlacementsQuickNav';
 import SideQuickNav from '@/components/SideQuickNav';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { getPageData } from '@/lib/content/page-data';
+import { PLACEMENTS_HERO, PLACEMENTS_OVERVIEW } from '@/lib/content/pages/placements-data';
+import { asText } from '@/lib/content/values';
+import { getHighlights } from '../saved';
 
 export const metadata: Metadata = {
   title: 'Placements — Overview — MLRIT',
@@ -18,58 +21,22 @@ const gradientText: React.CSSProperties = {
   WebkitTextFillColor: 'transparent', color: 'transparent',
 };
 
-const WHY_MLRIT = [
-  {
-    heading: 'Industry-Ready Graduates',
-    body: 'The T&P Cell runs a structured, year-round programme that takes students from fundamentals to placement-ready across aptitude, communication, technical depth, and domain expertise.',
-  },
-  {
-    heading: 'Centres of Excellence',
-    body: 'On-campus Centres of Excellence with Virtusa, EPAM Systems, HCL Tech, and Tata Technologies give students hands-on exposure to live industry projects before they graduate.',
-  },
-  {
-    heading: 'Top-Tier Recruiters',
-    body: 'Companies like Amazon, Boeing, ServiceNow, TCS, Infosys, Capgemini, and 200+ others recruit directly from MLRIT every year — spanning IT, product, consulting, and core engineering.',
-  },
-  {
-    heading: 'Consistent Track Record',
-    body: 'Six consecutive years of 500+ placement offers. MLRIT graduates are employed at Fortune 500 companies, global MNCs, and high-growth startups worldwide.',
-  },
-  {
-    heading: 'Dedicated Infrastructure',
-    body: 'A full placement block with 800+ networked systems, a 1,200-seat auditorium, GD rooms, and interview panels ensures large-scale drives run without friction.',
-  },
-  {
-    heading: 'Holistic Development',
-    body: 'Beyond academics, MLRIT invests in soft skills, leadership, and professional etiquette — qualities that distinguish our graduates in competitive hiring processes.',
-  },
-];
-
-const EXPLORE = [
-  { href: '/placements/statistics',           label: 'Year-wise Statistics',  desc: 'Six years of offers, top packages, and recruiter break-downs.',            tone: 'orange' },
-  { href: '/placements/industry-readiness',   label: 'Industry Readiness',    desc: 'The training pipeline that turns first-years into placement-ready seniors.', tone: 'green'  },
-  { href: '/placements/global-certification', label: 'Global Certifications', desc: 'AWS, Google, Microsoft, Cisco and NPTEL certifications embedded into the curriculum.', tone: 'orange' },
-  { href: '/placements/mous',                 label: 'MoUs & Partnerships',   desc: 'Formal industry engagements powering our Centres of Excellence.',           tone: 'green'  },
-  { href: '/placements/alumni',               label: 'Alumni Worldwide',       desc: '7,000+ alumni across Fortune-500 firms and high-growth startups.',         tone: 'orange' },
-  { href: '/placements/support',              label: 'Reach the T&P Cell',    desc: 'Recruiter enquiries, campus drive requests and corporate connect.',       tone: 'green'  },
-];
-
-const NAV_ITEMS = [
-  { id: 'overview', label: 'Overview' },
-];
-
 export default async function PlacementsOverviewPage() {
   const row = await getSection('placements', 'overview').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
+  const d = await getPageData('placements/overview', PLACEMENTS_OVERVIEW);
+  const hero = await getPageData('placements/overview-hero', PLACEMENTS_HERO);
+  const highlights = await getHighlights();
   return (
     <>
+      <PlacementsWall d={hero} />
       <PlacementsQuickNav active="/placements/overview" />
 
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={[{ id: 'overview', label: d.sideNavLabel }]} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -81,7 +48,7 @@ export default async function PlacementsOverviewPage() {
             <Reveal>
               <span className="font-mono text-[0.72rem] font-extrabold tracking-[0.24em] uppercase text-primary">{copy('overview', 'Overview')}</span>
               <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.02]">
-                Where careers{' '}
+                {d.headingLead}{' '}
                 <span className="font-display italic font-medium" style={gradientText}>{copy('begin', 'begin.')}</span>
               </h2>
               <div className="mt-6 border-l-[3px] border-primary pl-6">
@@ -92,8 +59,8 @@ export default async function PlacementsOverviewPage() {
             <Reveal preset="up" delay={0.1}>
               <div className="space-y-5">
                 <p className="text-foreground/85 text-[1.06rem] leading-[1.8]">
-                  <span className="font-display italic font-black text-primary text-[2.4rem] md:text-[3.6rem] leading-[0.7] float-left mr-3 mt-1">M</span>
-                  {PLACEMENT_OVERVIEW}
+                  <span className="font-display italic font-black text-primary text-[2.4rem] md:text-[3.6rem] leading-[0.7] float-left mr-3 mt-1">{d.dropCap}</span>
+                  {d.introText}
                 </p>
               </div>
             </Reveal>
@@ -101,8 +68,8 @@ export default async function PlacementsOverviewPage() {
 
           {/* Highlights */}
           <Stagger className="mt-10 md:mt-16 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" delay={0.06}>
-            {PLACEMENT_HIGHLIGHTS.map((h, i) => (
-              <StaggerItem key={h.label}>
+            {highlights.map((h, i) => (
+              <StaggerItem key={i}>
                 <div className="relative rounded-2xl border border-border bg-warm-light p-4 md:p-6 h-full overflow-hidden group hover:-translate-y-1 hover:border-primary hover:shadow-card-soft transition-all duration-300">
                   <span
                     aria-hidden
@@ -112,7 +79,7 @@ export default async function PlacementsOverviewPage() {
                   </span>
                   <div className="relative">
                     <div className="font-mono text-[0.62rem] font-bold tracking-[0.22em] uppercase text-primary">
-                      {String(i + 1).padStart(2, '0')} · Metric
+                      {String(i + 1).padStart(2, '0')} · {d.metricWord}
                     </div>
                     <div className="mt-3 font-sans font-black text-foreground leading-none tracking-tighter-2 text-[clamp(1.8rem,3vw,2.6rem)]">
                       {h.value}
@@ -142,7 +109,7 @@ export default async function PlacementsOverviewPage() {
             <Reveal>
               <span className="font-mono text-[0.72rem] font-extrabold tracking-[0.24em] uppercase text-warm">{copy('whyMlrit', 'Why MLRIT')}</span>
               <h2 className="mt-3 font-sans font-black tracking-tighter-2 text-white text-[clamp(2rem,4vw,3.4rem)] leading-[1.02]">
-                What sets our{' '}
+                {d.reasonsHeading}{' '}
                 <span
                   className="font-display italic font-medium"
                   style={{
@@ -153,14 +120,14 @@ export default async function PlacementsOverviewPage() {
                 >{copy('placementsApart', 'placements apart.')}</span>
               </h2>
               <p className="mt-4 text-white/70 text-[clamp(1rem,1.15vw,1.15rem)] leading-relaxed max-w-[720px]">
-                Six qualities the T&amp;P Cell has built into the college for over two decades.
+                {d.reasonsIntro}
               </p>
             </Reveal>
           </div>
 
           <Stagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-5" delay={0.06}>
-            {WHY_MLRIT.map((w, i) => (
-              <StaggerItem key={w.heading}>
+            {d.reasons.map((w, i) => (
+              <StaggerItem key={i}>
                 <div className="relative rounded-2xl border border-white/10 bg-white/[0.04] p-4 md:p-7 h-full transition-all duration-500 hover:-translate-y-1.5 hover:border-warm/40 hover:bg-white/[0.07] overflow-hidden">
                   <span
                     aria-hidden
@@ -170,7 +137,7 @@ export default async function PlacementsOverviewPage() {
                   </span>
                   <div className="relative">
                     <span className="font-mono text-[0.66rem] font-bold tracking-[0.22em] uppercase text-warm/85">
-                      {String(i + 1).padStart(2, '0')} · Reason
+                      {String(i + 1).padStart(2, '0')} · {d.reasonWord}
                     </span>
                     <h3 className="mt-3 font-sans font-extrabold text-white text-[1.2rem] tracking-tight leading-snug">
                       {w.heading}
@@ -193,16 +160,16 @@ export default async function PlacementsOverviewPage() {
             <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] font-extrabold tracking-[0.24em] uppercase text-primary">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />{copy('exploreThePlacementsSection', 'Explore the Placements Section')}</span>
             <h2 className="mt-4 font-sans font-black tracking-tighter-2 text-foreground text-[clamp(2rem,4vw,3.4rem)] leading-[1.02]">
-              Six ways to know{' '}
+              {d.exploreHeading}{' '}
               <span className="font-display italic font-medium" style={gradientText}>{copy('mlritPlacements', 'MLRIT placements.')}</span>
             </h2>
           </div>
 
           <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" delay={0.06}>
-            {EXPLORE.map((e, i) => {
-              const green = e.tone === 'green';
+            {d.exploreCards.map((e, i) => {
+              const green = i % 2 === 1;
               return (
-                <StaggerItem key={e.href}>
+                <StaggerItem key={i}>
                   <Link
                     href={e.href}
                     className="group relative block rounded-3xl bg-white border border-border p-4 md:p-7 h-full transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-20px_rgba(0,0,0,0.18)] hover:border-transparent overflow-hidden"
@@ -229,7 +196,7 @@ export default async function PlacementsOverviewPage() {
                             : 'text-secondary group-hover:text-white/85'
                         }`}
                       >
-                        {String(i + 1).padStart(2, '0')} · Explore
+                        {String(i + 1).padStart(2, '0')} · {d.exploreWord}
                       </span>
                       <h3 className="mt-4 font-sans font-extrabold text-foreground text-[1.3rem] tracking-tight leading-snug group-hover:text-white transition-colors duration-500">
                         {e.label}

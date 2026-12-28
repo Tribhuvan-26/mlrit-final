@@ -1953,7 +1953,7 @@ export const SYLLABUS_DATA: Record<string, Record<string, Record<number, Syllabu
         {"code": "A6ME45", "title": "Research Project Phase - I", "pdf": "http://files.mlrit.ac.in/curriculum/MECH/Mech-R22/4-1/RESEARCH_PROJECT PHASE-I.pdf"},
       ],
       "8": [
-        {"code": "A6ME50", "title": "Research Project Phase - II", "pdf": " https://files.mlrit.ac.in/curriculum/MECH/Mech-R22/4-2/RESEARCH_PROJECT_PHASE-II.pdf"},
+        {"code": "A6ME50", "title": "Research Project Phase - II", "pdf": "https://files.mlrit.ac.in/curriculum/MECH/Mech-R22/4-2/RESEARCH_PROJECT_PHASE-II.pdf"},
         {"code": "A6ME51", "title": "DESIGN FOR MANUFACTURING AND ASSEMBLY", "pdf": ""},
         {"code": "A6ME52", "title": "UNCONVENTIONAL MACHINING PROCESSES", "pdf": ""},
         {"code": "A6ME53", "title": "ADDITIVE MANUFACTURING", "pdf": ""},
@@ -2193,18 +2193,3 @@ export const SYLLABUS_DATA: Record<string, Record<string, Record<number, Syllabu
     },
   },
 };
-
-const R25_COMPLETE: Record<string, string> = {
-  cse:  '/syllabus/cse-r25-complete.pdf',
-  aiml: '/syllabus/aiml-r25-syllabus.pdf',
-};
-
-export function getSyllabusCourses(program: string, regulation: string, sem: number): SyllabusCourse[] {
-  const courses = SYLLABUS_DATA[program]?.[regulation]?.[sem] ?? [];
-  // R25 subject-wise PDFs are not published yet. Point those rows at the
-  // programme's complete R25 syllabus instead of leaving href empty (which
-  // just reloaded the page).
-  const complete = regulation === 'r25' ? R25_COMPLETE[program] : undefined;
-  if (!complete) return courses;
-  return courses.map((c) => (c.pdf ? c : { ...c, pdf: complete }));
-}

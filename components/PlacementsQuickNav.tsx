@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useHideOnScroll } from '@/lib/useHideOnScroll';
-import { PLACEMENTS_NAV } from '@/lib/placements';
+import { usePlacementsShared } from '@/components/placements/PlacementsShared';
 
 const PLACEMENTS_SECTIONS: Record<string, { id: string; label: string }[]> = {
   '/placements/overview':             [],
@@ -17,6 +17,7 @@ const PLACEMENTS_SECTIONS: Record<string, { id: string; label: string }[]> = {
 
 export default function PlacementsQuickNav({ active }: { active: string }) {
   const hidden = useHideOnScroll();
+  const { menu } = usePlacementsShared();
   const activeSections = PLACEMENTS_SECTIONS[active] ?? [];
 
   return (
@@ -29,9 +30,9 @@ export default function PlacementsQuickNav({ active }: { active: string }) {
       <span aria-hidden className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
       <div className="w-full px-4 md:px-10 lg:px-12">
         <div className="flex flex-wrap gap-1 py-1.5 lg:hidden">
-          {PLACEMENTS_NAV.map((l) => (
+          {menu.map((l, i) => (
             <Link
-              key={l.href}
+              key={i}
               href={l.href}
               aria-current={l.href === active ? 'page' : undefined}
               className={`px-2.5 py-1 rounded-full text-[0.7rem] leading-tight font-medium border transition-colors whitespace-nowrap ${
@@ -55,11 +56,11 @@ export default function PlacementsQuickNav({ active }: { active: string }) {
         )}
 
         <div className="hidden lg:flex items-center gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-          {PLACEMENTS_NAV.map((l) => {
+          {menu.map((l, i) => {
             const isActive = l.href === active;
             return (
               <Link
-                key={l.href}
+                key={i}
                 href={l.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={`group relative shrink-0 px-4 py-4 font-sans text-[0.9rem] whitespace-nowrap transition-all duration-300 ${

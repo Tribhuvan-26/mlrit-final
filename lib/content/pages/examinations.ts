@@ -1,8 +1,181 @@
-import { auto, type Extra } from '../auto';
+import { auto, type AutoData, type Extra, type Labels } from '../auto';
 import type { SectionConfig } from '../sections';
+import {
+  ANNUAL_REPORTS,
+  CERTIFICATES,
+  CIRCULARS,
+  CITIZEN_CHARTER,
+  COE,
+  DOWNLOADS,
+  EXAM_CONTACT,
+  EXAM_MENU,
+  FEE_RESULTS,
+  NOTIFICATIONS,
+  REGULATIONS,
+  STUDENT_VERIFICATIONS,
+  SYLLABUS,
+} from './examinations-data';
+import { CHRONICLES } from './examinations-data-chronicles';
+import { PYQS } from './examinations-data-pyqs';
+import { TIMETABLE_EXTERNAL, TIMETABLE_INTERNAL } from './examinations-data-timetables';
 
 /** New sections, keyed `page/section`. */
-export const EXAMINATIONS_SECTIONS = {} as const satisfies Record<string, SectionConfig>;
+export const EXAMINATIONS_SECTIONS = {
+  'examinations/menu': auto('Examinations — Page tabs (all examinations pages)', '/examinations/coe', EXAM_MENU, { items: 'Tabs' }),
+} as const satisfies Record<string, SectionConfig>;
+
+/** Field names the examinations pages share. */
+const SHARED: Labels = {
+  sideLabel: 'Side menu label',
+  headingLead: 'Main heading, first part',
+  countUnit: 'Word after the count (e.g. 12 Notifications)',
+  noteIntro: 'Bottom note, start',
+  noteMiddle: 'Bottom note, middle',
+  noteEnd: 'Bottom note, end',
+  emailLink: 'Email link (mailto: and the address)',
+  contactLink: 'Contact page link',
+  portalLink: 'Exam portal link',
+};
+const extra = (data: AutoData, labels: Labels = {}): Extra => ({ data, labels: { ...SHARED, ...labels } });
+
+const TIMETABLE_LABELS: Labels = {
+  tabInternal: 'Internal tab text',
+  internalLink: 'Internal tab link',
+  tabExternal: 'External tab text',
+  externalLink: 'External tab link',
+  countLead: 'Text above the heading, before the count',
+  'timetables.isCurrent': 'Show the Current badge',
+  coeLink: 'COE office link',
+};
 
 /** Content added to a section already declared in sections.ts. */
-export const EXAMINATIONS_EXTRA: Record<string, Extra> = {};
+export const EXAMINATIONS_EXTRA: Record<string, Extra> = {
+  'examinations/coe': extra(COE, {
+    frameworkLead: 'Framework heading, first part',
+    introText: 'Introduction (the first letter is shown as a large initial)',
+    functionsLead: 'Functions heading, first part',
+    functionLabel: 'Word after each function number',
+    functionList: 'Functions',
+    milestonesLead: 'Milestones heading, first part',
+    milestoneList: 'Milestones',
+  }),
+  'examinations/circulars': extra(CIRCULARS),
+  'examinations/fee-results': extra(FEE_RESULTS, {
+    stepsLead: 'Steps heading, first part',
+    steps: 'Payment steps',
+    resultsLead: 'Results heading, first part',
+    resultsLink: 'View results button link',
+  }),
+  'examinations/student-verifications': extra(STUDENT_VERIFICATIONS, {
+    submitText: 'Step 2 text, before the email address',
+    useCases: 'Verification is accepted for (list)',
+    wesNote: 'Bottom note, before the contact link',
+    officeLink: 'Contact page link',
+  }),
+  'examinations/citizen-charter': extra(CITIZEN_CHARTER, {
+    serviceList: 'Services and timelines',
+    escalateIntro: 'Grievance text, before the email address',
+    escalateOutro: 'Grievance text, after the email address',
+  }),
+  'examinations/certificates': extra(CERTIFICATES, { certificateList: 'Certificates' }),
+  'examinations/downloads': extra(DOWNLOADS, {
+    formsLead: 'Forms heading, first part',
+    formList: 'Forms',
+    policyEyebrow: 'Policy section label',
+    policyLead: 'Policy heading, first part',
+    policyList: 'Policy documents',
+    calendarsLead: 'Calendars heading, first part',
+    calendarList: 'Academic calendars',
+    'calendarList.isCurrent': 'Show the Current badge',
+  }),
+  'examinations/pyqs': extra(PYQS, {
+    btechHeading: 'B.Tech heading, first part',
+    btechPapers: 'B.Tech papers (grouped by year)',
+    pgHeading: 'PG heading, first part',
+    pgPapers: 'PG papers (grouped by year)',
+    setSingular: 'Word after a count of 1',
+    setPlural: 'Word after other counts',
+    fileNote: 'Text under each paper',
+    noteExtractor: 'Bottom note, before the WinRAR link',
+    noteOr: 'Bottom note, between the two links',
+  }),
+  'examinations/annual-reports': extra(ANNUAL_REPORTS, {
+    reportList: 'Annual reports',
+    'reportList.link': 'Link (a page, or the PDF address)',
+    'reportList.isExternal': 'Open in a new tab',
+    'reportList.isLatest': 'Show the Latest badge',
+    requestLabel: 'Report link text',
+    requestExternal: 'Report link text when it opens in a new tab',
+  }),
+  'examinations/contact': extra(EXAM_CONTACT, { 'contacts.isTollFree': 'Toll-free number', tollFreeNote: 'Text after a toll-free number' }),
+  'examinations/notifications': extra(NOTIFICATIONS, {
+    notificationList: 'Notifications',
+    'notificationList.category': 'Category (Results, Revaluation, Verification or Notice)',
+    'notificationList.isNew': 'Show the New badge',
+    phoneLink: 'Phone link (tel: and the number)',
+  }),
+  'examinations/regulations': extra(REGULATIONS, {
+    regulationList: 'Regulations',
+    'regulationList.status': 'Status (Current, Active or Phasing Out)',
+    documentList: 'Regulation PDFs',
+    'documentList.regulation': 'Regulation code (must match a code in the list above)',
+    'documentList.badge': 'Programme badge',
+    policyPdf: 'Examination policy PDF',
+    supportLink: 'Examinations support link',
+  }),
+  'examinations/syllabus': extra(SYLLABUS, {
+    'departments.code': 'Code used by the course list (do not change)',
+    soonLabel: 'Text on a department with no syllabus yet',
+    'regulations.code': 'Code used by the course list (do not change)',
+    'semesters.number': 'Semester number (1 to 8)',
+    fullSyllabuses: 'Departments with one complete syllabus file',
+    'fullSyllabuses.department': 'Department code',
+    fullSyllabusText: 'Complete syllabus, text under the heading',
+    subjectsHint: 'Text after the subject count',
+  }),
+  'examinations/timetable-external': extra(TIMETABLE_EXTERNAL, TIMETABLE_LABELS),
+  'examinations/timetable-internal': extra(TIMETABLE_INTERNAL, TIMETABLE_LABELS),
+  'chronicles/overview': {
+    data: CHRONICLES,
+    labels: {
+      tickerLabel: 'Headline ticker label',
+      menu: 'Section menu',
+      leadSection: 'Cover story category (used only when there is no live news)',
+      leadTitle: 'Cover story title',
+      leadSummary: 'Cover story summary',
+      leadByline: 'Cover story byline',
+      leadImage: 'Cover story image',
+      leadLink: 'Cover story link',
+      leadBody: 'Cover story paragraphs',
+      briefItems: 'In Brief items',
+      'briefItems.body': 'Text (up to the first dash is bold)',
+      liveStatus: 'Live Wire status',
+      liveEmptyStatus: 'Live Wire status when there is no news',
+      liveEmptyText: 'Live Wire text when there is no news',
+      mostReadStories: 'Most Read stories',
+      'mostReadStories.section': 'Category',
+      'mostReadStories.href': 'Link',
+      recentStories: 'Recent stories (used only when there is no live news)',
+      'recentStories.section': 'Category',
+      'recentStories.dek': 'Summary',
+      'recentStories.meta': 'Byline',
+      'recentStories.img': 'Image',
+      'recentStories.href': 'Link',
+      issueHeading: 'More stories heading',
+      issueStories: 'More stories (used only when there is no live news)',
+      'issueStories.section': 'Category',
+      'issueStories.meta': 'Byline',
+      'issueStories.img': 'Image',
+      'issueStories.href': 'Link',
+      'photoEssay.tag': 'Date and topic',
+      'photoEssay.img': 'Image',
+      'photoEssay.href': 'Link',
+      archiveStories: 'Archive stories (used only when the archive feed is empty)',
+      'archiveStories.section': 'Category',
+      'archiveStories.meta': 'Byline',
+      'archiveStories.img': 'Image',
+      'archiveStories.href': 'Link',
+      newsletterKicker: 'Small text on each newsletter',
+    },
+  },
+};

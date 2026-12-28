@@ -7,22 +7,11 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from 'framer-motion';
+import type { CODE } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof CODE;
 
 const CODE_GREEN = '#3DDC5A';
-
-const ABOUT_TEXT =
-  'CODE Club is the department-level programming home for every year — ' +
-  'from a first "Hello, World" to final-year system design interviews. ' +
-  'Syntax and system design live years apart in the syllabus, so CODE Club ' +
-  'exists to keep them connected — through weekly problem sets, peer ' +
-  'debugging, and placement-focused prep.';
-
-const FACTS = [
-  ['Members', '93'],
-  ['Location', 'MLRIT · Dundigal'],
-  ['Focus', 'DSA · System Design'],
-  ['Format', 'Weekly Problem Sets'],
-] as const;
 
 const DIM  = 'rgba(255,255,255,0.18)';
 const FULL = 'rgba(255,255,255,1.00)';
@@ -32,25 +21,27 @@ const REVEAL_END   = 0.92;
 const SPAN         = REVEAL_END - REVEAL_START;
 const WINDOW       = 0.018;
 
-export default function CodeAbout() {
+export default function CodeAbout({ content }: { content: Content }) {
   const sectionRef   = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const factsRef     = useRef<HTMLDivElement>(null);
   const reduced      = !!useReducedMotion();
 
+  const { aboutText } = content;
+
   // Per-character metadata: index in the flat string → scroll thresholds
   // Spaces are included as plain chars so natural text flow is preserved
   const chars = useMemo(() => {
-    const totalNonSpace = ABOUT_TEXT.replace(/ /g, '').length;
+    const totalNonSpace = aboutText.replace(/ /g, '').length;
     let nonSpaceIdx = 0;
-    return Array.from(ABOUT_TEXT).map((ch) => {
+    return Array.from(aboutText).map((ch) => {
       if (ch === ' ') return { ch, start: 0, end: 0, isSpace: true };
       const t     = nonSpaceIdx / (totalNonSpace - 1);
       const start = REVEAL_START + t * (SPAN - WINDOW);
       nonSpaceIdx++;
       return { ch, start, end: start + WINDOW, isSpace: false };
     });
-  }, []);
+  }, [aboutText]);
 
   const spanRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -130,7 +121,7 @@ export default function CodeAbout() {
           >
             <span aria-hidden className="h-px w-6" style={{ backgroundColor: CODE_GREEN }} />
             <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase" style={{ color: CODE_GREEN }}>
-              What is CODE Club?
+              {content.aboutHeading}
             </span>
           </div>
 
@@ -140,7 +131,7 @@ export default function CodeAbout() {
           <p
             className="font-sans font-semibold leading-[1.75]"
             style={{ fontSize: 'clamp(1.05rem, 2vw, 1.5rem)' }}
-            aria-label={ABOUT_TEXT}
+            aria-label={aboutText}
           >
             {chars.map((c, i) =>
               c.isSpace ? (
@@ -165,10 +156,10 @@ export default function CodeAbout() {
             className="mt-14 border-t border-white/10 pt-8 grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-8"
             style={{ opacity: 0, transform: 'translateY(16px)', willChange: 'opacity, transform' }}
           >
-            {FACTS.map(([k, v]) => (
-              <div key={k}>
-                <div className="font-mono text-[0.6rem] font-bold tracking-[0.22em] uppercase text-white/30">{k}</div>
-                <div className="mt-1.5 text-white/80 text-[0.9rem] leading-snug">{v}</div>
+            {content.facts.map(({ label, value }, i) => (
+              <div key={i}>
+                <div className="font-mono text-[0.6rem] font-bold tracking-[0.22em] uppercase text-white/30">{label}</div>
+                <div className="mt-1.5 text-white/80 text-[0.9rem] leading-snug">{value}</div>
               </div>
             ))}
           </div>

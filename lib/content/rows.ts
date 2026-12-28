@@ -1,4 +1,4 @@
-import { asRepeaterItems, type RepeaterItem } from '@/lib/content/sections';
+import { asRepeaterItems, type RepeaterItem } from '@/lib/content/values';
 
 /**
  * One list field from any section, for server components.

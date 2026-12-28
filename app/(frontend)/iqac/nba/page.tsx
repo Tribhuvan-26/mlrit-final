@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import { getRows } from '@/lib/content/rows';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 import { Section, H2, Lede } from '@/components/PageSection';
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { getPageData } from '@/lib/content/page-data';
+import { NBA } from '@/lib/content/pages/iqac-data';
 
 export const metadata: Metadata = { title: 'NBA — MLRIT' };
 
@@ -27,6 +29,7 @@ const PROGRAMMES = [
 export const revalidate = 60;
 
 export default async function NBAPage() {
+  const d = await getPageData('iqac/nba', NBA);
   const row = await getSection('iqac', 'nba').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
@@ -58,25 +61,20 @@ export default async function NBAPage() {
 
           {/* About NBA */}
           <Section compact id="about">
-            <H2 italic="NBA">{copy('about', 'About')}</H2>
+            <H2 italic={d.aboutAccent}>{copy('about', 'About')}</H2>
             <div className="mt-4 md:mt-6 grid md:grid-cols-2 gap-4 md:gap-8">
               <Reveal preset="right">
                 <p className="text-foreground leading-relaxed text-[1.05rem]">
-                  The National Board of Accreditation (NBA) is an autonomous body that evaluates the quality of technical programmes in India. NBA accreditation signifies that a programme meets the defined standards of quality in terms of curriculum, infrastructure, faculty, and outcomes.
+                  {d.aboutBody1}
                 </p>
                 <p className="mt-4 text-muted leading-relaxed text-[1rem]">
-                  MLRIT holds NBA accreditation for multiple engineering programmes under the Tier-1 framework — affirming the institution&apos;s commitment to outcome-based education (OBE) and continuous quality improvement.
+                  {d.aboutBody2}
                 </p>
               </Reveal>
               <Reveal preset="up" delay={0.1}>
                 <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { val: '6',       sub: 'Accredited Programmes' },
-                    { val: 'Tier-I',  sub: 'NBA Framework'         },
-                    { val: 'OBE',     sub: 'Outcome Based Edu.'    },
-                    { val: '2025',    sub: 'Current Cycle End'      },
-                  ].map((s) => (
-                    <div key={s.sub} className="rounded-2xl border border-border bg-warm-light p-4 md:p-6">
+                  {d.facts.map((s, i) => (
+                    <div key={i} className="rounded-2xl border border-border bg-warm-light p-4 md:p-6">
                       <div className="font-sans font-black text-secondary tracking-tighter-2 text-[1.8rem] leading-none">{s.val}</div>
                       <div className="mt-2 font-mono text-muted text-[0.7rem] tracking-wide uppercase">{s.sub}</div>
                     </div>
@@ -88,7 +86,7 @@ export default async function NBAPage() {
 
           {/* Accredited Programmes */}
           <Section compact id="programmes" surface>
-            <H2 italic="programmes">{copy('accredited', 'Accredited')}</H2>
+            <H2 italic={d.programmesAccent}>{copy('accredited', 'Accredited')}</H2>
             <Lede>{copy('theFollowingBTech', 'The following B.Tech programmes at MLRIT are currently accredited by the National Board of Accreditation under the Tier-1 framework.')}</Lede>
             <div className="mt-5 md:mt-8 overflow-hidden rounded-2xl border border-border bg-white shadow-card-soft">
               <table className="w-full text-left">
@@ -101,7 +99,7 @@ export default async function NBAPage() {
                 </thead>
                 <tbody>
                   {programmes.map((p, i) => (
-                    <tr key={p.code} className={`border-t border-border ${i % 2 === 0 ? '' : 'bg-warm-light/20'}`}>
+                    <tr key={i} className={`border-t border-border ${i % 2 === 0 ? '' : 'bg-warm-light/20'}`}>
                       <td className="px-3 md:px-6 py-3 md:py-4">
                         <div className="font-sans font-bold text-foreground">{p.dept}</div>
                         <div className="font-mono text-muted text-[0.7rem] tracking-wide mt-0.5">{p.code}</div>
@@ -122,11 +120,11 @@ export default async function NBAPage() {
 
           {/* DCP Reports */}
           <Section compact id="dcp">
-            <H2 italic="Reports">DCP</H2>
-            <Lede>Departmental Compliance Profile (DCP) documents for each NBA-accredited programme at MLRIT.</Lede>
+            <H2 italic={d.dcpAccent}>{d.dcpHeading}</H2>
+            <Lede>{d.dcpLede}</Lede>
             <Stagger className="mt-5 md:mt-8 grid md:grid-cols-3 gap-3 md:gap-5" delay={0.07}>
-              {programmes.map((p) => (
-                <StaggerItem key={p.code}>
+              {programmes.map((p, i) => (
+                <StaggerItem key={i}>
                   <a
                     href={p.dcp}
                     target="_blank"
@@ -141,7 +139,7 @@ export default async function NBAPage() {
                     </div>
                     <div className="font-mono text-[0.65rem] font-bold tracking-[0.2em] uppercase text-secondary mb-2">{p.code}</div>
                     <h3 className="font-sans font-extrabold text-foreground text-[0.95rem] leading-snug group-hover:text-secondary transition-colors">{p.dept}</h3>
-                    <p className="mt-2 text-muted text-[0.82rem]">DCP — {p.cycle}</p>
+                    <p className="mt-2 text-muted text-[0.82rem]">{d.dcpCycleLabel} {p.cycle}</p>
                     <div className="mt-4 inline-flex items-center gap-1.5 text-secondary font-semibold text-[0.8rem] group-hover:gap-2.5 transition-all">
                       <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden>
                         <path d="M6.5 1.5v7M4 6.5l2.5 2.5 2.5-2.5M1.5 11h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>

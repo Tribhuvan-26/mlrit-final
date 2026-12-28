@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { NAV_PRIMARY, NAV_RIGHT } from '@/lib/nav';
 import { ChevronRight, Menu, X, ChevronDown } from './icons';
 import { Search } from 'lucide-react';
-import SearchOverlay from './SearchOverlay';
+import SearchOverlay, { type SearchText } from './SearchOverlay';
 import ChroniclesAttentionButton from './ChroniclesAttentionButton';
 import { getClubTheme, type ClubTheme } from '@/lib/club-themes';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import type { MenuItem } from '@/lib/content/menu';
+import type { SITE_MENU } from '@/lib/content/pages/site-data';
 import type { NavItem } from '@/lib/nav';
 
 /** True when the current route lives under this top-level nav item. */
@@ -22,54 +23,9 @@ function isNavItemActive(item: NavItem, pathname: string | null): boolean {
   return hrefs.some((h) => pathname === h || pathname.startsWith(`${h}/`));
 }
 
-/** Copy and photo for each section's mega panel. */
-const MEGA_INFO: Record<string, { blurb: string; img: string; caption: string }> = {
-  About: {
-    blurb: 'Two decades of engineering education in Dundigal, Hyderabad — our story, vision and the people who lead it.',
-    img: '/images/campus/campus-building-front.png',
-    caption: 'Our campus, Dundigal',
-  },
-  Admissions: {
-    blurb: 'Counselling, fees, scholarships and the support to get you through every step of joining MLRIT.',
-    img: '/images/campus/entrance.png',
-    caption: 'Your first day starts here',
-  },
-  'Life at MLR': {
-    blurb: 'Clubs, sport, hostels and the everyday moments that make twenty acres feel like home.',
-    img: '/images/campus/campus-life-collage.png',
-    caption: 'Life beyond the classroom',
-  },
-  Academics: {
-    blurb: 'Undergraduate and postgraduate programmes shaped with industry and taught by practitioners.',
-    img: '/images/campus/conference-room.png',
-    caption: 'Where learning happens',
-  },
-  Research: {
-    blurb: 'Centres, sponsored projects, patents and publications — research that leaves the lab.',
-    img: '/images/campus/SBS_1131.JPG',
-    caption: 'Research at MLRIT',
-  },
-  IQAC: {
-    blurb: 'How we measure, review and keep raising the quality of everything we teach.',
-    img: '/images/campus/directors-office.png',
-    caption: 'Quality, assured',
-  },
-  Examinations: {
-    blurb: 'Circulars, timetables, results and certificates from the Office of the Controller of Examinations.',
-    img: '/images/campus/campus-aerial.png',
-    caption: 'Office of the COE',
-  },
-  Placements: {
-    blurb: 'Recruiters, records and the training that turns graduates into hires.',
-    img: '/images/campus/graduation.png',
-    caption: 'From campus to career',
-  },
-};
-function megaInfo(label: string) {
-  return MEGA_INFO[label] ?? { blurb: '', img: '/images/campus/SBS_1131.JPG', caption: label };
-}
+export type HeaderText = Omit<typeof SITE_MENU, 'menus' | 'links'>;
 
-export default function Header() {
+export default function Header({ menu, text, search }: { menu: MenuItem[]; text: HeaderText; search: SearchText }) {
   const [hidden, setHidden] = useState(false);
   /** True while the page is scrolled (almost) to the top. */
   const [atTop, setAtTop] = useState(true);
@@ -101,10 +57,15 @@ export default function Header() {
 
   const pathname = usePathname();
   const isHome = pathname === '/';
-  const clubTheme: ClubTheme | null = getClubTheme(pathname);
+  const baseTheme = getClubTheme(pathname);
+  const club = text.clubs.find((c) => c.slug === baseTheme?.slug);
+  const clubTheme: ClubTheme | null = baseTheme && {
+    ...baseTheme,
+    ...(club && { name: club.name || baseTheme.name, logo: club.logo, initials: club.initials || baseTheme.initials }),
+  };
   /** Brand orange for hover / active nav text (matches the Contact button). */
   const accent = '#e85d04';
-  const openItem = NAV_PRIMARY.find((i) => i.label === openMenu) ?? null;
+  const openItem = menu.find((i) => i.label === openMenu) ?? null;
   // Homepage, scrolled to the top, nothing open: the header is see-through
   // and floats over the hero photo with light text. Anything else (scroll,
   // a menu, search) brings back the solid cream bar.
@@ -212,7 +173,7 @@ export default function Header() {
           transition: 'background-color 0.6s ease, box-shadow 0.6s ease, transform 0.3s cubic-bezier(0.22,1,0.36,1)',
         }}
       >
-        <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+        <SearchOverlay text={search} isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 
 
 
@@ -224,7 +185,7 @@ export default function Header() {
             <div className="flex items-center gap-5 lg:gap-6">
               <Link href="/" aria-label="MLRIT Home" className="flex-shrink-0">
                 <img
-                  src="/legacy/mlrit-logo-main.png"
+                  src={text.logo}
                   alt="MLRIT Logo"
                   className="h-11 lg:h-14 w-auto"
                 />
@@ -242,7 +203,7 @@ export default function Header() {
                     color: clubTheme ? 'rgba(255,255,255,0.80)' : overHero ? '#ffffff' : undefined,
                   }}
                 >
-                  MLR Institute of Technology
+                  {text.instituteName}
                 </span>
               </div>
             </div>
@@ -281,7 +242,7 @@ export default function Header() {
                       className="text-[0.78rem] font-semibold tracking-[0.04em]"
                       style={{ color: `${clubTheme.primary}cc` }}
                     >
-                      Club
+                      {text.clubLabel}
                     </span>
                   </div>
                 </div>
@@ -290,11 +251,11 @@ export default function Header() {
 
               {/* Contact — in the masthead, opposite the logo */}
               <Link
-                href="/admissions/support"
+                href={text.contactHref}
                 style={{ backgroundColor: '#e85d04', color: '#ffffff', borderColor: '#e85d04' }}
                 className="group inline-flex items-center gap-2 h-[44px] pl-5 pr-4 border hover:-translate-y-[1px] transition-all duration-300 ease-out-quart hover:shadow-primary-glow rounded-full g2 font-semibold tracking-[-0.005em] text-[0.85rem]"
               >
-                Contact
+                {text.contactLabel}
                 <ChevronRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -363,7 +324,7 @@ export default function Header() {
                     />
                   </>
                 )}
-                {NAV_PRIMARY.map((item) => {
+                {menu.map((item) => {
                   const active = isNavItemActive(item, pathname);
                   const isOpen = openMenu === item.label;
                   const lit = active || isOpen || hoveredNav === item.label;
@@ -472,7 +433,7 @@ export default function Header() {
                 <Search className="w-[18px] h-[18px]" />
               </button>
 
-              <ChroniclesAttentionButton href={NAV_RIGHT.href ?? '/chronicles'} />
+              <ChroniclesAttentionButton href={text.chroniclesHref} label={text.chroniclesLabel} badge={text.chroniclesBadge} />
 
             </div>
           </div>
@@ -506,7 +467,7 @@ export default function Header() {
                     {/* Intro */}
                     <div className="col-span-3 flex flex-col">
                       <span className="font-mono text-[0.68rem] font-bold tracking-[0.22em] uppercase text-foreground/45">
-                        {String(NAV_PRIMARY.indexOf(openItem) + 1).padStart(2, '0')} / {String(NAV_PRIMARY.length).padStart(2, '0')}
+                        {String(menu.indexOf(openItem) + 1).padStart(2, '0')} / {String(menu.length).padStart(2, '0')}
                       </span>
                       <h3
                         className="mt-4 font-display italic font-medium leading-[0.95] text-[clamp(2.4rem,3.4vw,3.4rem)] pb-[0.06em]"
@@ -519,14 +480,14 @@ export default function Header() {
                         {openItem.label}
                       </h3>
                       <p className="mt-4 text-[0.95rem] leading-[1.65] text-foreground/65 max-w-[300px]">
-                        {megaInfo(openItem.label).blurb}
+                        {openItem.blurb}
                       </p>
                       <Link
                         href={openItem.href ?? openItem.cols[0]?.links[0]?.href ?? '/'}
                         onClick={() => setOpenMenu(null)}
                         className="group/cta mt-auto pt-8 inline-flex items-center gap-2 self-start text-[0.9rem] font-semibold text-foreground hover:text-primary transition-colors"
                       >
-                        <span className="border-b border-current pb-0.5">Explore {openItem.label}</span>
+                        <span className="border-b border-current pb-0.5">{text.exploreLabel} {openItem.label}</span>
                         <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
                       </Link>
                     </div>
@@ -542,10 +503,10 @@ export default function Header() {
                             {col.heading}
                           </h4>
                           <ul>
-                            {col.links.map((link) => {
+                            {col.links.map((link, i) => {
                               const here = pathname === link.href;
                               return (
-                                <li key={link.label}>
+                                <li key={i}>
                                   <Link
                                     href={link.href}
                                     target={link.external ? '_blank' : undefined}
@@ -578,7 +539,7 @@ export default function Header() {
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={megaInfo(openItem.label).img}
+                        src={openItem.image}
                         alt=""
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/img:scale-[1.05]"
                       />
@@ -588,10 +549,10 @@ export default function Header() {
                       />
                       <span className="absolute left-5 right-5 bottom-5 text-white">
                         <span className="block font-mono text-[0.62rem] font-bold tracking-[0.22em] uppercase text-white/70">
-                          MLRIT
+                          {text.photoTag}
                         </span>
                         <span className="mt-1 block font-display italic text-[1.35rem] leading-tight">
-                          {megaInfo(openItem.label).caption}
+                          {openItem.caption}
                         </span>
                       </span>
                     </Link>
@@ -636,7 +597,7 @@ export default function Header() {
         aria-label="Main menu"
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-border flex-shrink-0">
-          <span className="editorial-eyebrow">Menu</span>
+          <span className="editorial-eyebrow">{text.mobileTitle}</span>
           <button
             type="button"
             onClick={closeMobileMenu}
@@ -649,7 +610,7 @@ export default function Header() {
 
         <nav className="flex-1 overflow-y-auto px-2 py-2" aria-label="Mobile main">
           <ul>
-            {NAV_PRIMARY.map((item) => (
+            {menu.map((item) => (
               <li key={item.label} className="border-b border-border/60 last:border-0">
                 {item.href && !item.cols ? (
                   <Link
@@ -685,8 +646,8 @@ export default function Header() {
                               {col.heading}
                             </h4>
                             <ul className="space-y-0.5">
-                              {col.links.map((link) => (
-                                <li key={link.label}>
+                              {col.links.map((link, i) => (
+                                <li key={i}>
                                   <Link
                                     href={link.href}
                                     target={link.external ? '_blank' : undefined}
@@ -709,11 +670,11 @@ export default function Header() {
             ))}
             <li className="border-b border-border/60">
               <Link
-                href={NAV_RIGHT.href ?? '#'}
+                href={text.chroniclesHref}
                 onClick={closeMobileMenu}
                 className="flex items-center min-h-[52px] px-3 text-[0.95rem] font-semibold text-foreground hover:text-primary transition-colors"
               >
-                {NAV_RIGHT.label}
+                {text.chroniclesLabel}
               </Link>
             </li>
           </ul>
@@ -744,16 +705,16 @@ export default function Header() {
                 </span>
               )}
               <span className="text-[0.82rem] font-medium text-foreground/70">
-                {clubTheme.name} Club
+                {clubTheme.name} {text.clubLabel}
               </span>
             </div>
           )}
           <Link
-            href="/admissions/support"
+            href={text.contactHref}
             onClick={closeMobileMenu}
             className="flex items-center justify-center gap-2.5 h-12 rounded-full bg-ink text-white font-semibold text-[0.92rem] border border-ink hover:bg-ink-2 transition-all duration-300 ease-out-quart"
           >
-            Contact the Institute
+            {text.contactLabelMobile}
             <ChevronRight className="w-3.5 h-3.5 opacity-80" />
           </Link>
         </div>

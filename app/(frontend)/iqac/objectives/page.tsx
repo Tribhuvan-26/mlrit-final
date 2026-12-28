@@ -2,21 +2,18 @@ import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import { getRows } from '@/lib/content/rows';
 import { getSection } from '@/lib/content/client';
-import { asText } from '@/lib/content/sections';
+import { asText } from '@/lib/content/values';
 import { Section, H2, Lede } from '@/components/PageSection';
 import Reveal, { Stagger, StaggerItem } from '@/components/motion/Reveal';
 import IQACQuickNav from '@/components/IQACQuickNav';
 import SideQuickNav from '@/components/SideQuickNav';
+import { getPageData } from '@/lib/content/page-data';
+import { OBJECTIVES_PAGE } from '@/lib/content/pages/iqac-data';
 
 export const metadata: Metadata = {
   title: 'Objectives — IQAC — MLRIT',
   description: 'Strategic goals and quality policy of the Internal Quality Assurance Cell at MLR Institute of Technology.',
 };
-
-const NAV_ITEMS = [
-  { id: 'goals', label: 'Strategic Goals' },
-  { id: 'quality-policy', label: 'Quality Policy' },
-];
 
 /** Fallback, used until the CMS section is saved. */
 const FALLBACK_OBJECTIVES = [
@@ -89,6 +86,7 @@ const FALLBACK_QUALITY_POLICY_COMMITMENTS = [
 export const revalidate = 60;
 
 export default async function ObjectivesPage() {
+  const d = await getPageData('iqac/objectives', OBJECTIVES_PAGE);
   const row = await getSection('iqac', 'objectives').catch(() => null);
   const c = (row?.content ?? {}) as Record<string, unknown>;
   const copy = (key: string, fallback: string) => asText(c[key], fallback);
@@ -97,6 +95,11 @@ export default async function ObjectivesPage() {
   const OBJECTIVES = saved_objectives.length > 0 ? saved_objectives.map((r) => ({ n: asText(r.n), t: asText(r.t), d: asText(r.d) })) : FALLBACK_OBJECTIVES;
   const saved_commitments = await getRows('iqac', 'objectives', 'commitments');
   const QUALITY_POLICY_COMMITMENTS = saved_commitments.length > 0 ? saved_commitments.map((r) => asText(r.text)).filter(Boolean) : FALLBACK_QUALITY_POLICY_COMMITMENTS;
+
+  const navItems = [
+    { id: 'goals', label: d.navGoals },
+    { id: 'quality-policy', label: copy('qualityPolicy', 'Quality Policy') },
+  ];
 
   return (
     <>
@@ -113,7 +116,7 @@ export default async function ObjectivesPage() {
       <div className="lg:flex lg:gap-0 items-start">
         <aside className="hidden lg:block lg:w-56 shrink-0 self-start sticky top-28">
           <div className="pt-12 pl-6">
-            <SideQuickNav items={NAV_ITEMS} />
+            <SideQuickNav items={navItems} />
           </div>
         </aside>
         <div className="flex-1 min-w-0">
@@ -122,8 +125,8 @@ export default async function ObjectivesPage() {
             <H2 italic="">{copy('strategicGoalsOfIqac', 'Strategic Goals of IQAC')}</H2>
             <Lede>{copy('drivingExcellenceThroughContinuous', 'Driving Excellence through Continuous Quality Enhancement — by integrating quality benchmarks into all institutional processes, IQAC ensures that every academic and administrative activity contributes to sustainable growth, stakeholder satisfaction, and national and international recognition.')}</Lede>
             <Stagger className="mt-5 md:mt-8 grid md:grid-cols-2 gap-3 md:gap-5" delay={0.07}>
-              {OBJECTIVES.map((o) => (
-                <StaggerItem key={o.n}>
+              {OBJECTIVES.map((o, i) => (
+                <StaggerItem key={i}>
                   <div className="rounded-2xl border border-border bg-white p-4 md:p-7 h-full hover:border-secondary transition-colors">
                     <div className="font-mono text-[0.62rem] font-bold tracking-[0.2em] uppercase text-secondary mb-3">{o.n}</div>
                     <h3 className="font-sans font-extrabold text-foreground text-[1rem] mb-2">{o.t}</h3>
@@ -139,7 +142,7 @@ export default async function ObjectivesPage() {
             <Reveal preset="right">
               <p className="mt-4 text-foreground leading-relaxed text-[1.05rem] font-semibold">{copy('committedToAcademicExcellence', 'Committed to Academic Excellence and Continuous Improvement')}</p>
               <p className="mt-3 text-muted leading-relaxed text-[1rem]">
-                MLR Institute of Technology (Autonomous) is committed to providing quality technical education by fostering an environment of academic excellence, innovation, research, ethical values, inclusiveness, and continuous improvement. The Internal Quality Assurance Cell (IQAC) serves as the institutional catalyst in implementing and sustaining quality assurance systems that align with national standards and global best practices.
+                {d.policyBody}
               </p>
               <p className="mt-3 text-muted leading-relaxed text-[1rem]">{copy('theInstituteStrivesTo', 'The Institute strives to continuously enhance academic and administrative processes by adopting transparent governance, learner-centric education, industry engagement, digital transformation, and evidence-based decision-making to produce competent professionals and responsible citizens.')}</p>
             </Reveal>

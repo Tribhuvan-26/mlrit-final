@@ -1,12 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { usePrefersReducedMotion } from './TransportRouteMap';
 import { Info, Phone, Search } from 'lucide-react';
-import type { BusRoute } from '@/lib/transport-routes';
+import type { TRANSPORT } from '@/lib/content/pages/campus-data';
 import { searchRoutes, viaSummary } from '@/lib/transport-routes';
+import { fillText } from '@/lib/fill-text';
 import { routeKm } from '@/lib/transport-geo';
 import TransportRouteMap from './TransportRouteMap';
+
+type Data = typeof TRANSPORT;
+export type Route = Data['routes'][number] & { id: string };
 
 /* ── constants ── */
 const GREEN      = '#16a34a';
@@ -17,13 +21,15 @@ const ORANGE     = '#e85d04';
 
 function RouteRow({
   route,
+  viaLabel,
   selected,
   onSelect,
   registerRef,
 }: {
-  route: BusRoute;
+  route: Route;
+  viaLabel: string;
   selected: boolean;
-  onSelect: (n: number) => void;
+  onSelect: (id: string) => void;
   registerRef: (el: HTMLButtonElement | null) => void;
 }) {
   return (
@@ -31,7 +37,7 @@ function RouteRow({
       <button
         type="button"
         ref={registerRef}
-        onClick={() => onSelect(route.routeNumber)}
+        onClick={() => onSelect(route.id)}
         aria-current={selected ? 'true' : undefined}
         aria-label={`Route ${route.routeNumber} from ${route.stops[0]} to MLRIT, ${route.stops.length} stops`}
         className={`group flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16a34a]/50 ${
@@ -65,7 +71,7 @@ function RouteRow({
               selected ? 'text-white/60' : 'text-[#64748b]'
             }`}
           >
-            via {viaSummary(route.stops)}
+            {viaLabel} {viaSummary(route.stops)}
           </span>
         </span>
       </button>
@@ -76,6 +82,7 @@ function RouteRow({
 /* ══════════════════════════════════════ CONTACT CARD ════════════ */
 
 function ContactCard({ label, name, contact }: { label: string; name: string; contact: string }) {
+  if (!name && !contact) return null;
   return (
     <a
       href={`tel:${contact.replace(/\s/g, '')}`}
@@ -102,38 +109,39 @@ function ContactCard({ label, name, contact }: { label: string; name: string; co
 
 /* ══════════════════════════════════════ MAIN COMPONENT ══════════ */
 
-export default function TransportRoutes({ routes }: { routes: BusRoute[] }) {
+export default function TransportRoutes({ d }: { d: Data }) {
+  const routes = useMemo<Route[]>(() => d.routes.map((route, i) => ({ ...route, id: String(i) })), [d.routes]);
   const prefersReduced = usePrefersReducedMotion();
   const [query,      setQuery]      = useState('');
-  const [selectedNo, setSelectedNo] = useState(routes[0]?.routeNumber ?? 1);
+  const [selectedId, setSelectedId] = useState('0');
   const detailRef  = useRef<HTMLDivElement>(null);
-  const itemRefs   = useRef(new Map<number, HTMLButtonElement>());
+  const itemRefs   = useRef(new Map<string, HTMLButtonElement>());
 
-  const filtered = query.trim() ? searchRoutes(query) : routes;
-  const selected = filtered.find(r => r.routeNumber === selectedNo) ?? filtered[0] ?? routes[0];
+  const filtered = query.trim() ? searchRoutes(query, routes) : routes;
+  const selected = filtered.find(r => r.id === selectedId) ?? filtered[0] ?? routes[0];
   const km       = selected ? routeKm(selected.routeNumber) : undefined;
 
   useEffect(() => {
-    if (filtered.length && !filtered.some(r => r.routeNumber === selectedNo))
-      setSelectedNo(filtered[0].routeNumber);
-  }, [filtered, selectedNo]);
+    if (filtered.length && !filtered.some(r => r.id === selectedId))
+      setSelectedId(filtered[0].id);
+  }, [filtered, selectedId]);
 
   useEffect(() => {
     if (!window.matchMedia('(max-width: 1023px)').matches) return;
     detailRef.current?.scrollIntoView({
       behavior: prefersReduced ? 'auto' : 'smooth', block: 'start',
     });
-  }, [selectedNo, prefersReduced]);
+  }, [selectedId, prefersReduced]);
 
   const onListKey = (e: KeyboardEvent<HTMLUListElement>) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
-    const i    = filtered.findIndex(r => r.routeNumber === selected?.routeNumber);
+    const i    = filtered.findIndex(r => r.id === selected?.id);
     const next = e.key === 'ArrowDown' ? Math.min(i + 1, filtered.length - 1) : Math.max(i - 1, 0);
     const route = filtered[next];
     if (!route) return;
-    setSelectedNo(route.routeNumber);
-    itemRefs.current.get(route.routeNumber)?.focus();
+    setSelectedId(route.id);
+    itemRefs.current.get(route.id)?.focus();
   };
 
   return (
@@ -157,7 +165,7 @@ export default function TransportRoutes({ routes }: { routes: BusRoute[] }) {
               value={query}
               onChange={e => setQuery(e.target.value)}
               onKeyDown={e => { if (e.key === 'Escape') setQuery(''); }}
-              placeholder="Search your area or stop, e.g. Miyapur"
+              placeholder={d.searchPlaceholder}
               className="w-full rounded-2xl border border-[#e5e7eb] bg-white py-3 pl-11 pr-4 text-sm text-[#14532d] outline-none transition placeholder:text-[#94a3b8] focus:border-[#16a34a]"
             />
           </label>
@@ -165,7 +173,7 @@ export default function TransportRoutes({ routes }: { routes: BusRoute[] }) {
           {/* Route count */}
           <p className="mt-3 px-1 text-xs font-semibold uppercase tracking-wider text-[#64748b]">
             <span role="status" aria-live="polite">
-              {filtered.length} of {routes.length} routes
+              {fillText(d.routeCount, { shown: filtered.length, total: routes.length })}
             </span>
           </p>
 
@@ -178,18 +186,18 @@ export default function TransportRoutes({ routes }: { routes: BusRoute[] }) {
               <RouteRow
                 key={route.id}
                 route={route}
-                selected={route.routeNumber === selected?.routeNumber}
-                onSelect={setSelectedNo}
+                viaLabel={d.viaLabel}
+                selected={route.id === selected?.id}
+                onSelect={setSelectedId}
                 registerRef={btn => {
-                  if (btn) itemRefs.current.set(route.routeNumber, btn);
-                  else     itemRefs.current.delete(route.routeNumber);
+                  if (btn) itemRefs.current.set(route.id, btn);
+                  else     itemRefs.current.delete(route.id);
                 }}
               />
             ))}
             {!filtered.length && (
               <li className="px-1 py-3.5 text-sm text-[#64748b]">
-                No route stops at &ldquo;{query.trim()}&rdquo;. Try an area name such as Miyapur,
-                Uppal or Ameerpet.
+                {fillText(d.noResults, { search: query.trim() })}
               </li>
             )}
           </ul>
@@ -208,7 +216,7 @@ export default function TransportRoutes({ routes }: { routes: BusRoute[] }) {
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div className="min-w-0">
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#16a34a]">
-                    Route {String(selected.routeNumber).padStart(2, '0')}
+                    {d.routeLabel} {String(selected.routeNumber).padStart(2, '0')}
                   </p>
                   <h2
                     id={`route-${selected.routeNumber}-heading`}
@@ -216,23 +224,23 @@ export default function TransportRoutes({ routes }: { routes: BusRoute[] }) {
                   >
                     {selected.stops[0]}{' '}
                     <span className="text-[#94a3b8]">→</span>{' '}
-                    <span style={{ color: ORANGE }}>MLRIT</span>
+                    <span style={{ color: ORANGE }}>{d.destination}</span>
                   </h2>
                   <p className="mt-1 text-sm text-[#596d86]">
-                    {selected.stops.length} stops
-                    {km ? ` · approx. ${Math.round(km)} km by road` : ''}
+                    {fillText(d.stopCount, { count: selected.stops.length })}
+                    {km ? ` · ${fillText(d.distance, { km: Math.round(km) })}` : ''}
                   </p>
                 </div>
 
                 {/* Contact cards */}
                 <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 sm:flex sm:shrink-0">
                   <ContactCard
-                    label="Route Incharge"
+                    label={d.inchargeLabel}
                     name={selected.inchargeName}
                     contact={selected.inchargeContact}
                   />
                   <ContactCard
-                    label="Driver"
+                    label={d.driverLabel}
                     name={selected.driverName}
                     contact={selected.driverContact}
                   />
@@ -240,13 +248,12 @@ export default function TransportRoutes({ routes }: { routes: BusRoute[] }) {
               </div>
 
               {/* Map + controls + stop list */}
-              <TransportRouteMap key={selected.routeNumber} route={selected} />
+              <TransportRouteMap key={selected.id} route={selected} d={d} />
 
               {/* Disclaimer */}
               <p className="mt-4 flex gap-2 px-1 text-xs leading-relaxed text-[#64748b]">
                 <Info className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                The map is an animated preview of the route, not live GPS tracking. Stop positions are
-                approximate — for pick-up timings, call the route incharge.
+                {d.mapNote}
               </p>
             </div>
           </section>
@@ -263,24 +270,20 @@ export default function TransportRoutes({ routes }: { routes: BusRoute[] }) {
             color: GREEN_DARK,
           }}
         >
-          Transport Incharges
+          {d.inchargesHeading}
         </h2>
         <div className="flex flex-wrap gap-3">
-          {[
-            { name: 'Mr. J Pradeep', phone: '97039 95722' },
-            { name: 'Mr. Hanmandhulu', phone: '91604 04652' },
-          ].map(({ name, phone }) => (
+          {d.incharges.map(({ name, phone }, i) => (
             <ContactCard
-              key={name}
-              label="Transport Incharge"
+              key={i}
+              label={d.inchargesLabel}
               name={name}
               contact={phone}
             />
           ))}
         </div>
         <p className="mt-5 text-xs text-[#94a3b8]">
-          Routes and contacts verified from mlrit.ac.in/campus-life/transport-facility/ ·
-          Confirm current details with the transport office.
+          {d.footnote}
         </p>
       </div>
     </div>

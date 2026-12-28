@@ -24,6 +24,7 @@ export interface BusRoute {
 const SOURCE = 'https://mlrit.ac.in/campus-life/transport-facility/';
 const VERIFIED = '2026-07-20';
 
+// Default content of the campus/transport section, and what site search indexes.
 export const BUS_ROUTES: BusRoute[] = [
   {
     id: 'route-1',
@@ -448,10 +449,10 @@ export function viaSummary(stops: string[]): string {
     .join(' · ');
 }
 
-export function searchRoutes(query: string): BusRoute[] {
+export function searchRoutes<T extends Omit<BusRoute, 'source' | 'lastVerified'>>(query: string, routes: readonly T[]): readonly T[] {
   const q = query.trim().toLowerCase().replace(/\s+/g, ' ');
-  if (!q) return BUS_ROUTES;
-  return BUS_ROUTES.filter((r) => {
+  if (!q) return routes;
+  return routes.filter((r) => {
     if (r.routeNumber.toString().includes(q)) return true;
     if (r.driverName.toLowerCase().includes(q)) return true;
     if (r.inchargeName.toLowerCase().includes(q)) return true;

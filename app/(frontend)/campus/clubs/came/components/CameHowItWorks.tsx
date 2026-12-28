@@ -1,18 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useAnimationControls } from 'framer-motion';
+import { useLeafControls } from '../../useLeafControls';
+import type { CAME } from '@/lib/content/pages/clubs-data-pages';
+
+type Content = typeof CAME;
 
 const CAME_ORANGE = '#F5760A';
 
-// Pages in reading order: cover, domain 01, domain 02, domain 03, domain 04, back.
-// The Framer impl pairs them as leaf pairs: [front, back] per physical leaf.
-// Leaf 0: [cover, domain01-back]   — front=cover, back shows after flip
-// Leaf 1: [domain01, domain02-back]
-// Leaf 2: [domain03, domain04-back]
-// But we want: open → cover | d01 | d02 | d03 | d04 | back
-// So pages array = [cover, d01, d02, d03, d04, back(blank)]
-// Leaf pairs (i+=2): leaf0=[cover, d01], leaf1=[d02, d03], leaf2=[d04, blank]
 
 interface PageContent {
   type: 'cover' | 'domain' | 'blank';
@@ -24,68 +20,45 @@ interface PageContent {
   bg: string;
 }
 
-const PAGES: PageContent[] = [
-  {
-    type: 'cover',
-    color: CAME_ORANGE,
-    bg: 'linear-gradient(145deg, #0f0400 0%, #2a0d00 45%, #1a0700 100%)',
-  },
-  {
-    type: 'domain', n: '01',
-    title: 'Cultural\nPerformances',
-    sub: 'Dance · Music · Drama',
-    body: 'Dance, music, drama, and skits addressing patriotism, social responsibility, cultural heritage, and student life — performed before large institutional audiences.',
-    color: '#DC2626',
-    bg: 'linear-gradient(145deg, #1a0404 0%, #3d0a0a 55%, #1a0404 100%)',
-  },
-  {
-    type: 'domain', n: '02',
-    title: 'Event\nCoordination',
-    sub: 'Ceremonies · Programmes',
-    body: 'Active contribution to Graduation Day, Orientation Day, Independence Day, Republic Day, and Annual Day — supporting smooth conduct of ceremonies and cultural segments.',
-    color: '#F5760A',
-    bg: 'linear-gradient(145deg, #1a0800 0%, #3d1a00 55%, #1a0800 100%)',
-  },
-  {
-    type: 'domain', n: '03',
-    title: 'Cultural\nCelebrations',
-    sub: 'Festivals · Traditions',
-    body: "Navrat Naveli (Bathukamma, Garba, traditional performances), Kite Fest, Traditional Day, and other festive programmes celebrating India's diverse cultural traditions.",
-    color: '#F59E0B',
-    bg: 'linear-gradient(145deg, #1a1000 0%, #3d2800 55%, #1a1000 100%)',
-  },
-  {
-    type: 'domain', n: '04',
-    title: 'Hellenic &\nEcstacy',
-    sub: 'Signature Events',
-    body: 'High-energy campus events featuring student performances, skits, stand-up, live music, and invited artists — including the Ecstacy concert night and the themed Hellenic programme.',
-    color: '#FBBF24',
-    bg: 'linear-gradient(145deg, #1a1400 0%, #3d3000 55%, #1a1400 100%)',
-  },
-  {
-    type: 'blank',
-    color: CAME_ORANGE,
-    bg: 'linear-gradient(145deg, #0a0200 0%, #140600 100%)',
-  },
+// One look per domain page, repeated when there are more domains than looks.
+const DOMAIN_STYLES = [
+  { color: '#DC2626', bg: 'linear-gradient(145deg, #1a0404 0%, #3d0a0a 55%, #1a0404 100%)' },
+  { color: CAME_ORANGE, bg: 'linear-gradient(145deg, #1a0800 0%, #3d1a00 55%, #1a0800 100%)' },
+  { color: '#F59E0B', bg: 'linear-gradient(145deg, #1a1000 0%, #3d2800 55%, #1a1000 100%)' },
+  { color: '#FBBF24', bg: 'linear-gradient(145deg, #1a1400 0%, #3d3000 55%, #1a1400 100%)' },
+];
+const COVER: PageContent = { type: 'cover', color: CAME_ORANGE, bg: 'linear-gradient(145deg, #0f0400 0%, #2a0d00 45%, #1a0700 100%)' };
+const BLANKS: PageContent[] = [
+  { type: 'blank', color: CAME_ORANGE, bg: 'linear-gradient(145deg, #0a0200 0%, #140600 100%)' },
 ];
 
-// Pair pages into leaf [front, back] exactly like the Framer source
-const LEAF_PAIRS: [PageContent, PageContent][] = [];
-const padded = PAGES.length % 2 === 0 ? PAGES : [...PAGES, { type: 'blank' as const, color: CAME_ORANGE, bg: '#0a0200' }];
-for (let i = 0; i < padded.length; i += 2) {
-  LEAF_PAIRS.push([padded[i], padded[i + 1]]);
+/** Pages in reading order, paired as [front, back] of each physical leaf. */
+function buildLeaves(domains: Content['domains']): [PageContent, PageContent][] {
+  const pages: PageContent[] = [
+    COVER,
+    ...domains.map((domain, i) => ({
+      type: 'domain' as const,
+      n: String(i + 1).padStart(2, '0'),
+      ...domain,
+      ...DOMAIN_STYLES[i % DOMAIN_STYLES.length],
+    })),
+    ...BLANKS,
+  ];
+  if (pages.length % 2) pages.push({ type: 'blank', color: CAME_ORANGE, bg: '#0a0200' });
+  const leaves: [PageContent, PageContent][] = [];
+  for (let i = 0; i < pages.length; i += 2) leaves.push([pages[i], pages[i + 1]]);
+  return leaves;
 }
-const TOTAL_LEAVES = LEAF_PAIRS.length;
 
 // ── Page face renderer ────────────────────────────────────────────────────────
-function PageFace({ page, side }: { page: PageContent; side: 'front' | 'back' }) {
+function PageFace({ page, copy }: { page: PageContent; copy: Content }) {
   const pad = 'clamp(28px, 4.5vw, 56px)';
 
   if (page.type === 'blank') {
     return (
       <div style={{ position: 'absolute', inset: 0, background: page.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: 'clamp(0.52rem, 0.8vw, 0.65rem)', fontWeight: 900, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.08)', writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
-          CAME · MLRIT
+          {copy.bookMark}
         </span>
       </div>
     );
@@ -100,15 +73,15 @@ function PageFace({ page, side }: { page: PageContent; side: 'front' | 'back' })
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 24, height: 2, background: page.color, borderRadius: 999, opacity: 0.7 }} />
           <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: 'clamp(0.52rem, 0.8vw, 0.65rem)', fontWeight: 900, letterSpacing: '0.26em', textTransform: 'uppercase', color: page.color, opacity: 0.8 }}>
-            CAME · MLRIT
+            {copy.bookMark}
           </span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <h3 style={{ fontSize: 'clamp(1.6rem, 4vw, 3.6rem)', fontWeight: 900, color: '#fff', letterSpacing: '-0.04em', lineHeight: 0.92, margin: 0 }}>
-            What<br />We Do?
+          <h3 style={{ fontSize: 'clamp(1.6rem, 4vw, 3.6rem)', fontWeight: 900, color: '#fff', letterSpacing: '-0.04em', lineHeight: 0.92, whiteSpace: 'pre-line', margin: 0 }}>
+            {copy.coverTitle}
           </h3>
           <p style={{ fontSize: 'clamp(0.7rem, 0.95vw, 0.82rem)', color: 'rgba(255,255,255,0.38)', lineHeight: 1.65, margin: 0, maxWidth: 380 }}>
-            Four domains of cultural action — from stage performances to institutional ceremonies.
+            {copy.coverText}
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -142,8 +115,10 @@ function PageFace({ page, side }: { page: PageContent; side: 'front' | 'back' })
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 export default function CameHowItWorks({
+  content,
   sectionRef: externalRef,
 }: {
+  content: Content;
   sectionRef?: React.RefObject<HTMLElement | null>;
 }) {
   const internalRef = useRef<HTMLElement>(null);
@@ -156,10 +131,9 @@ export default function CameHowItWorks({
 
   const bookContainerControls = useAnimationControls();
   const tiltControls = useAnimationControls();
-  const lc0 = useAnimationControls();
-  const lc1 = useAnimationControls();
-  const lc2 = useAnimationControls();
-  const controlsPool = [lc0, lc1, lc2];
+  const leafPairs = useMemo(() => buildLeaves(content.domains), [content.domains]);
+  const totalLeaves = leafPairs.length;
+  const controlsPool = useLeafControls(totalLeaves);
 
   // Book dimensions — responsive
   const BOOK_W = 'min(420px, 88vw)';
@@ -200,7 +174,7 @@ export default function CameHowItWorks({
   const handleNext = async () => {
     const current = flippedRef.current;
     if (current === 0) openBook();
-    if (current < TOTAL_LEAVES) {
+    if (current < totalLeaves) {
       setFlippedCount(current + 1);
       flippedRef.current = current + 1;
       await controlsPool[current].start({
@@ -209,7 +183,7 @@ export default function CameHowItWorks({
       });
     } else {
       bookContainerControls.start({ x: 0, transition: { duration: 0.8, ease: 'easeInOut' } });
-      for (let i = TOTAL_LEAVES - 1; i >= 0; i--) {
+      for (let i = totalLeaves - 1; i >= 0; i--) {
         controlsPool[i].start({ rotateY: 0, transition: { duration: 0.5, ease: 'easeInOut' } });
         await new Promise<void>(r => setTimeout(r, 80));
       }
@@ -243,11 +217,11 @@ export default function CameHowItWorks({
         <div className="flex items-center gap-3 mb-4">
           <span aria-hidden className="h-px w-6" style={{ backgroundColor: CAME_ORANGE }} />
           <span className="font-mono text-[0.68rem] font-bold tracking-[0.3em] uppercase" style={{ color: CAME_ORANGE }}>
-            How it works
+            {content.howEyebrow}
           </span>
         </div>
         <h2 className="font-sans font-black text-white leading-[1.02]" style={{ fontSize: 'clamp(1.4rem, 2.8vw, 2.4rem)' }}>
-          Four domains. One stage.
+          {content.howHeading}
         </h2>
       </div>
 
@@ -294,11 +268,11 @@ export default function CameHowItWorks({
             aria-label="Next page"
           />
 
-          {LEAF_PAIRS.map(([frontPage, backPage], index) => {
+          {leafPairs.map(([frontPage, backPage], index) => {
             const isFlipped  = index < flippedCount;
             const isFlipping = index === flippedCount - 1;
-            const zOffset    = isFlipped ? index * 0.4 : (TOTAL_LEAVES - index) * 0.4;
-            const zIndex     = isFlipping ? 100 : isFlipped ? index : TOTAL_LEAVES - index;
+            const zOffset    = isFlipped ? index * 0.4 : (totalLeaves - index) * 0.4;
+            const zIndex     = isFlipping ? 100 : isFlipped ? index : totalLeaves - index;
             const br         = 12; // border radius
 
             return (
@@ -326,7 +300,7 @@ export default function CameHowItWorks({
                     overflow: 'hidden',
                   }}
                 >
-                  <PageFace page={frontPage} side="front" />
+                  <PageFace page={frontPage} copy={content} />
                   {/* Spine gradient — left edge shadow */}
                   <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '12%', background: 'linear-gradient(to right, rgba(0,0,0,0.18), transparent)', pointerEvents: 'none' }} />
                 </div>
@@ -342,7 +316,7 @@ export default function CameHowItWorks({
                     overflow: 'hidden',
                   }}
                 >
-                  <PageFace page={backPage} side="back" />
+                  <PageFace page={backPage} copy={content} />
                   {/* Spine gradient — right edge (mirrored) */}
                   <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '12%', background: 'linear-gradient(to left, rgba(0,0,0,0.18), transparent)', pointerEvents: 'none' }} />
                 </div>
@@ -356,10 +330,10 @@ export default function CameHowItWorks({
       {/* Hint */}
       <div className="flex justify-center gap-8">
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)' }}>
-          {isBookClosed ? 'Click to open' : '← prev'}
+          {isBookClosed ? content.openHint : content.prevHint}
         </span>
         <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)' }}>
-          {isBookClosed ? '' : flippedCount < TOTAL_LEAVES ? 'next →' : 'close →'}
+          {isBookClosed ? '' : flippedCount < totalLeaves ? content.nextHint : content.closeHint}
         </span>
       </div>
 

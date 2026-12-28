@@ -1,5 +1,5 @@
 import { resolveAssetUrl } from '../cdn/url';
-import { asRepeaterItems, asText } from './sections';
+import { asRepeaterItems, asText } from './values';
 import { CIRCULAR_CATEGORIES, DEFAULT_CIRCULARS, type CircularCategory } from './circulars-data';
 
 export type Circular = {

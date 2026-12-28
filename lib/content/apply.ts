@@ -1,6 +1,6 @@
 import { resolveAssetUrl } from '../cdn/url';
 import { cellsOf, columnsOf, isStrings, mediaType, nestedKeys, type AutoData, type AutoRow, type Nested, type Scalar } from './auto';
-import { asRepeaterItems, asText } from './sections';
+import { asRepeaterItems, asText } from './values';
 
 const media = (value: string): string => resolveAssetUrl(value) ?? value;
 
