@@ -75,7 +75,7 @@ const BASE_SECTIONS = {
           },
           {
             id: 'placement-rate',
-            target: 98,
+            target: 90,
             suffix: '%',
             label: 'Placement Rate',
             caption: 'Batch of 2025',
@@ -534,7 +534,7 @@ const BASE_SECTIONS = {
           },
           {
             id: 'rate',
-            value: '98 %',
+            value: '90 %',
             label: 'Placement Rate',
             note: 'Batch of 2025 \u00b7 Verified',
           },
