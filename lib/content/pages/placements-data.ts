@@ -27,11 +27,11 @@ export const PLACEMENTS_HERO = {
   headingEnd: 'take flight.',
   introLead:
     'Twenty-one years. Thousands of alumni across Fortune-500 companies, global MNCs and high-growth startups. Every year, MLRIT places',
-  introBold: '81%+ of its graduates',
+  introBold: '90%+ of its graduates',
   introTail: '— this is what makes it possible.',
   statWord: 'Highlight',
   stats: [
-    { value: '81%', label: 'Placement Rate', sub: 'Consistently, every year' },
+    { value: '90%', label: 'Placement Rate', sub: 'Consistently, every year' },
     { value: '621', label: 'Offers · Batch 2026', sub: 'From 37 companies' },
     { value: '₹58 LPA', label: 'Highest Package', sub: 'Palo Alto Networks · 2023' },
     { value: '7,000+', label: 'Alumni in MNCs', sub: 'Across the globe' },

@@ -13,7 +13,7 @@ export interface PlacementHighlight {
 }
 
 export const PLACEMENT_HIGHLIGHTS: PlacementHighlight[] = [
-  { value: '81%',     label: 'Students getting placed',             sub: 'Consistently every year'   },
+  { value: '90%',     label: 'Students getting placed',             sub: 'Consistently every year'   },
   { value: '21',      label: 'Years of experience',                 sub: 'Since inception'            },
   { value: '7000+',   label: 'Alumni placed in MNCs',               sub: 'Across industries'          },
   { value: '200+',    label: 'Campus visiting partners',             sub: 'MNCs to startups'          },
@@ -23,7 +23,7 @@ export const PLACEMENT_HIGHLIGHTS: PlacementHighlight[] = [
 // ─── Overview paragraph ──────────────────────────────────────────────────────
 
 export const PLACEMENT_OVERVIEW =
-  'MLR Institute of Technology, in its journey of 21 years, has become a locus yielding academic excellence — consistently achieving 81% and above placements every year in various reputed MNCs across the globe. The Training & Placement Cell transforms an amateur engineering student into a self-motivated professional with versatile domain expertise and multi-tasking abilities, ensuring every graduate is career-ready for the demands of modern industry.';
+  'MLR Institute of Technology, in its journey of 21 years, has become a locus yielding academic excellence — consistently achieving 90% and above placements every year in various reputed MNCs across the globe. The Training & Placement Cell transforms an amateur engineering student into a self-motivated professional with versatile domain expertise and multi-tasking abilities, ensuring every graduate is career-ready for the demands of modern industry.';
 
 // ─── Placement year type definitions ─────────────────────────────────────────
 

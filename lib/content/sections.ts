@@ -660,7 +660,7 @@ const BASE_SECTIONS = {
           { name: 'sub', label: 'Sub-label' },
         ],
         defaultItems: [
-          { id: "students-getting-placed", value: "81%", label: "Students getting placed", sub: "Consistently every year" },
+          { id: "students-getting-placed", value: "90%", label: "Students getting placed", sub: "Consistently every year" },
           { id: "years-of-experience", value: "21", label: "Years of experience", sub: "Since inception" },
           { id: "alumni-placed-in-mncs", value: "7000+", label: "Alumni placed in MNCs", sub: "Across industries" },
           { id: "campus-visiting-partners", value: "200+", label: "Campus visiting partners", sub: "MNCs to startups" },
