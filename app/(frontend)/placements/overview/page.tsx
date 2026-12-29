@@ -52,7 +52,7 @@ export default async function PlacementsOverviewPage() {
                 <span className="font-display italic font-medium" style={gradientText}>{copy('begin', 'begin.')}</span>
               </h2>
               <div className="mt-6 border-l-[3px] border-primary pl-6">
-                <p className="font-display italic font-medium text-foreground text-[clamp(1.15rem,1.5vw,1.5rem)] leading-[1.45]">{copy('twentyOneYearsOf', 'Twenty-one years of building industry-ready professionals — every year, MLRIT places 81%+ of its graduating class.')}</p>
+                <p className="font-display italic font-medium text-foreground text-[clamp(1.15rem,1.5vw,1.5rem)] leading-[1.45]">{copy('twentyOneYearsOf', 'Twenty-one years of building industry-ready professionals — every year, MLRIT places 90%+ of its graduating class.')}</p>
               </div>
             </Reveal>
 

@@ -35,7 +35,7 @@ const MINI_STATS: MiniStat[] = [
   { value: '5,000+', label: 'Students Placed',      note: 'in Top MNCs since 2005' },
   { value: '200+',   label: 'Recruiters on Campus', note: 'incl. IIT / IIM / NIT hirers' },
   { value: '18 LPA', label: 'Average · Top Quartile', note: 'Placed batch of 2025' },
-  { value: '98 %',   label: 'Placement Rate',        note: 'Batch of 2025 · Verified' },
+  { value: '90 %',   label: 'Placement Rate',        note: 'Batch of 2025 · Verified' },
 ];
 
 /**

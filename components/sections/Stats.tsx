@@ -15,7 +15,7 @@ type Stat = { target: number; suffix: string; label: string; caption: string; fo
 const STATS: Stat[] = [
   { target: 20,  suffix: '+',   label: 'Years of Excellence',   caption: 'Est · 2005',                  footnote: 'Autonomous under UGC since 2015' },
   { target: 11,  suffix: 'K+',  label: 'Students Enrolled',     caption: 'UG · PG · Research',          footnote: 'Across 8 engineering programmes' },
-  { target: 98,  suffix: '%',   label: 'Placement Rate',        caption: 'Batch of 2025',               footnote: 'Verified · Placement Cell records' },
+  { target: 90,  suffix: '%',   label: 'Placement Rate',        caption: 'Batch of 2025',               footnote: 'Verified · Placement Cell records' },
   { target: 200, suffix: '+',   label: 'Recruiting Companies',  caption: 'Incl. IIT / IIM / NIT hirers', footnote: 'Fortune 500 · Startups · MNCs' },
 ];
 
