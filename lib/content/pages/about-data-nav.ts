@@ -7,7 +7,7 @@ export const ABOUT_NAV = {
     { label: 'Timeline', href: '/about/timeline' },
     { label: 'Rankings & Awards', href: '/about/rankings-awards' },
     { label: 'Internal Governance', href: '/about/internal-governance' },
-    { label: 'Composition', href: '/about/composition' },
+    { label: 'Council of Deans and Heads', href: '/about/composition' },
   ],
   jumpLinks: [
     { page: '/about', label: 'Our Story', anchor: 'story' },

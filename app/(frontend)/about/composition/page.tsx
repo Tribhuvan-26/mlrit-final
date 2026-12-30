@@ -7,7 +7,7 @@ import { COMPOSITION } from '@/lib/content/pages/about-data';
 import CompositionView from './CompositionView';
 
 export const metadata: Metadata = {
-  title: 'Composition — MLRIT',
+  title: 'Council of Deans and Heads — MLRIT',
   description: 'The Deans, Associate Deans and Heads of Department of MLR Institute of Technology.',
 };
 
@@ -23,7 +23,7 @@ export default async function CompositionPage() {
         title={d.headerTitle}
         italic={d.headerItalic}
         dek={d.headerIntro}
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: 'Composition' }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: 'Council of Deans and Heads' }]}
         variant="green"
       />
       <AboutQuickNav active="/about/composition" />

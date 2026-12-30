@@ -103,7 +103,7 @@ const INCHARGE = 'In-charge Heads of Department';
 export const COMPOSITION = {
   headerEyebrow: 'About MLRIT',
   headerTitle: 'Our',
-  headerItalic: 'Composition.',
+  headerItalic: 'Council of Deans and Heads.',
   headerIntro: 'The Deans, Associate Deans and Heads of Department who lead MLR Institute of Technology.',
   eyebrow: 'Administration',
   titleLead: 'Deans, Associate Deans',
