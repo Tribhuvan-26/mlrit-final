@@ -7,7 +7,7 @@ import { ABOUT_NAV } from './about-data-nav';
 
 /** New sections, keyed `page/section`. */
 export const ABOUT_SECTIONS = {
-  'about/composition': auto('About — Composition (Deans and HoDs)', '/about/composition', COMPOSITION, {
+  'about/composition': auto('About — Council of Deans and Heads', '/about/composition', COMPOSITION, {
     headerEyebrow: 'Page header: small heading',
     headerTitle: 'Page header: title',
     headerItalic: 'Page header: title, italic part',

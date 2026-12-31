@@ -6,10 +6,13 @@ import { getPageData } from '@/lib/content/page-data';
 import { COMPOSITION } from '@/lib/content/pages/about-data';
 import CompositionView from './CompositionView';
 
-export const metadata: Metadata = {
-  title: 'Council of Deans and Heads — MLRIT',
-  description: 'The Deans, Associate Deans and Heads of Department of MLR Institute of Technology.',
-};
+/** The page's name in the breadcrumb and browser tab follows the editable title. */
+const pageName = (title: string) => title.replace(/\.$/, '');
+
+export async function generateMetadata(): Promise<Metadata> {
+  const d = await getPageData('about/composition', COMPOSITION);
+  return { title: `${pageName(d.headerItalic)} — MLRIT`, description: d.headerIntro };
+}
 
 export default async function CompositionPage() {
   const [d, faculty] = await Promise.all([getPageData('about/composition', COMPOSITION), getAllFaculty()]);
@@ -23,7 +26,7 @@ export default async function CompositionPage() {
         title={d.headerTitle}
         italic={d.headerItalic}
         dek={d.headerIntro}
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: 'Council of Deans and Heads' }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: pageName(d.headerItalic) }]}
         variant="green"
       />
       <AboutQuickNav active="/about/composition" />
